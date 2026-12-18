@@ -1,0 +1,1312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1500" viewBox="0 0 2100 1500" role="img" aria-labelledby="title desc">
+<title id="title">Farm Loop — Breadboard Wiring Blueprint (Sheet 1: Physical Layout)</title>
+<desc id="desc">Beginner breadboard layout: power rails, MCP23017 across the centre channel, decoupling, I2C bus and LCD, switch inputs, relay pull-down bank, bring-up order.</desc>
+<defs>
+<style>text { font-family: Manrope, "Segoe UI", Arial, sans-serif; }</style>
+<marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B6B4F"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6FA5"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B7781E"/></marker>
+<marker id="arrK" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14302B"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="2100.0" height="1500.0" rx="0" fill="#F6F7F2" stroke="none" stroke-width="1" />
+<rect x="0.0" y="0.0" width="2100.0" height="86.0" rx="0" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="0.0" y="86.0" width="2100.0" height="4.0" rx="0" fill="#D99A2B" stroke="none" stroke-width="1" />
+<text x="32.0" y="40.0" font-size="26" font-weight="800" fill="#FFFFFF" text-anchor="start" >FARM LOOP · BREADBOARD WIRING BLUEPRINT — SHEET 1: PHYSICAL LAYOUT</text>
+<text x="32.0" y="64.0" font-size="12.4" font-weight="600" fill="#CFE6DD" text-anchor="start" >Rev B AGRI_SYNC · ESP32-WROOM-32 + MCP23017 (0x20) + 16×2 I²C LCD + 4 soil · 4 IR · DHT11 · DS18B20 + 8-ch relay · board seen from above · rows numbered 1–30 for this drawing (any free rows on a 63-row board work the same)</text>
+<rect x="1646.0" y="20.0" width="430.0" height="42.0" rx="21.0" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.3" />
+<text x="1861.0" y="45.1" font-size="11.5" font-weight="800" fill="#B3261E" text-anchor="middle" >⚠ 3.3 V LOGIC ONLY ON THE BOARD · 12 V OFF-BOARD</text>
+<rect x="24.0" y="108.0" width="276.0" height="424.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="40.0" y="134.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >A · BREADBOARD BOOT CAMP</text>
+<rect x="40.0" y="146.0" width="244.0" height="13.0" rx="4" fill="#FDEBE9" stroke="#E0A39B" stroke-width="1" />
+<circle cx="48.0" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="64.2" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="80.4" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="96.6" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="112.8" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="129.0" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="145.2" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="161.4" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="177.6" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="193.8" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="210.0" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="226.2" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="242.4" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="258.6" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<circle cx="274.8" cy="152.5" r="1.3" fill="#FFFFFF" stroke="#E0A39B" stroke-width="0.6" />
+<text x="279.0" y="156.0" font-size="7.2" font-weight="800" fill="#C0392B" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >+3.3 V</text>
+<rect x="40.0" y="161.0" width="244.0" height="13.0" rx="4" fill="#E3F0FA" stroke="#9CC4E0" stroke-width="1" />
+<circle cx="48.0" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="64.2" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="80.4" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="96.6" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="112.8" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="129.0" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="145.2" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="161.4" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="177.6" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="193.8" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="210.0" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="226.2" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="242.4" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="258.6" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="274.8" cy="167.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<text x="279.0" y="171.0" font-size="7.2" font-weight="800" fill="#1D6FA5" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >GND</text>
+<rect x="46.0" y="190.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="166.0" y="190.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="54.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="78.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="102.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="126.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="150.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="176.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="200.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="224.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="248.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="272.0" cy="196.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="46.0" y="207.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="166.0" y="207.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="54.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="78.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="102.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="126.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="150.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="176.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="200.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="224.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="248.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="272.0" cy="213.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="46.0" y="224.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="166.0" y="224.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="54.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="78.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="102.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="126.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="150.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="176.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="200.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="224.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="248.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="272.0" cy="230.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="46.0" y="241.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="166.0" y="241.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="54.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="78.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="102.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="126.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="150.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="176.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="200.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="224.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="248.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="272.0" cy="247.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="46.0" y="258.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="166.0" y="258.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="54.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="78.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="102.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="126.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="150.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="176.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="200.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="224.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="248.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="272.0" cy="264.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="46.0" y="275.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="166.0" y="275.0" width="110.0" height="12.0" rx="3" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="54.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="78.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="102.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="126.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="150.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="176.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="200.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="224.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="248.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="272.0" cy="281.0" r="1.3" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="40.0" y="296.0" width="244.0" height="13.0" rx="4" fill="#E3F0FA" stroke="#9CC4E0" stroke-width="1" />
+<circle cx="48.0" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="64.2" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="80.4" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="96.6" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="112.8" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="129.0" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="145.2" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="161.4" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="177.6" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="193.8" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="210.0" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="226.2" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="242.4" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="258.6" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<circle cx="274.8" cy="302.5" r="1.3" fill="#FFFFFF" stroke="#9CC4E0" stroke-width="0.6" />
+<text x="279.0" y="306.0" font-size="7.2" font-weight="800" fill="#1D6FA5" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >GND</text>
+<rect x="40.0" y="311.0" width="244.0" height="13.0" rx="4" fill="#FFF3D9" stroke="#E0BE7A" stroke-width="1" />
+<circle cx="48.0" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="64.2" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="80.4" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="96.6" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="112.8" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="129.0" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="145.2" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="161.4" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="177.6" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="193.8" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="210.0" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="226.2" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="242.4" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="258.6" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<circle cx="274.8" cy="317.5" r="1.3" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="0.6" />
+<text x="279.0" y="321.0" font-size="7.2" font-weight="800" fill="#B7781E" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >+5 V</text>
+<text x="162.0" y="342.0" font-size="7.8" font-weight="800" fill="#5B6F69" text-anchor="middle" >each row (a–e / f–j) = ONE node</text>
+<text x="162.0" y="354.0" font-size="7.8" font-weight="800" fill="#8C5A2B" text-anchor="middle" >rails run along the board — check for a split!</text>
+<text x="40.0" y="378.0" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >• Same row = same point. Rows don&#x27;t</text>
+<text x="40.0" y="389.8" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >  connect up/down; a–e is NOT joined</text>
+<text x="40.0" y="401.6" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >  to f–j (centre gap).</text>
+<text x="40.0" y="413.4" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >• Rails run along the top &amp; bottom.</text>
+<text x="40.0" y="425.2" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >  Many boards split each rail in the</text>
+<text x="40.0" y="437.0" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >  middle — bridge the halves with a</text>
+<text x="40.0" y="448.8" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >  jumper and test with a meter.</text>
+<text x="40.0" y="460.6" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >• &quot;Named row&quot; trick: pick row 10 =</text>
+<text x="40.0" y="472.4" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >  SDA, plug every SDA wire there.</text>
+<text x="40.0" y="484.2" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >  Out of holes? Jumper to row 11.</text>
+<text x="40.0" y="496.0" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >• Resistor legs go in two DIFFERENT</text>
+<text x="40.0" y="507.8" font-size="8.5" font-weight="500" fill="#334A44" text-anchor="start" >  rows. 100 nF: one leg node, one GND.</text>
+<rect x="24.0" y="544.0" width="276.0" height="350.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="40.0" y="570.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >B · SIX GOLDEN RULES</text>
+<circle cx="43.0" cy="594.8" r="8" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="43.0" y="598.0" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" >1</text>
+<text x="57.0" y="598.0" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >Unplug USB + 12 V before moving</text>
+<text x="57.0" y="609.8" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >any wire. No exceptions.</text>
+<circle cx="43.0" cy="625.9" r="8" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="43.0" y="629.1" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" >2</text>
+<text x="57.0" y="629.1" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >ESP32 pins are 3.3 V ONLY.</text>
+<text x="57.0" y="640.9" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >5 V or 12 V on a GPIO kills it.</text>
+<circle cx="43.0" cy="657.0" r="8" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="43.0" y="660.2" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" >3</text>
+<text x="57.0" y="660.2" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >ONE common GND: ESP32, MCP, LCD,</text>
+<text x="57.0" y="672.0" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >sensors, floats, relay, buck and</text>
+<text x="57.0" y="683.8" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >PSU − all meet.</text>
+<circle cx="43.0" cy="699.9" r="8" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="43.0" y="703.1" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" >4</text>
+<text x="57.0" y="703.1" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >ESP32 never powers a load. Pins go</text>
+<text x="57.0" y="714.9" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >only to relay inputs IN1–IN8.</text>
+<text x="57.0" y="726.7" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >Coils get 5 V from the buck; pumps</text>
+<text x="57.0" y="738.5" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >get 12 V through relay contacts.</text>
+<circle cx="43.0" cy="754.6" r="8" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="43.0" y="757.8" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" >5</text>
+<text x="57.0" y="757.8" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >No 12 V on the breadboard rails.</text>
+<text x="57.0" y="769.6" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >12 V lives on screw terminals /</text>
+<text x="57.0" y="781.4" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >WAGO beside the relay board.</text>
+<circle cx="43.0" cy="797.5" r="8" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="43.0" y="800.7" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" >6</text>
+<text x="57.0" y="800.7" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >Build in order 0 → 8 (bottom strip).</text>
+<text x="57.0" y="812.5" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >Alarms are EXPECTED until their</text>
+<text x="57.0" y="824.3" font-size="8.6" font-weight="500" fill="#334A44" text-anchor="start" >step is wired.</text>
+<rect x="36.0" y="846.0" width="252.0" height="36.0" rx="7" fill="#FFF3D9" stroke="#B7781E" stroke-width="1.2" />
+<text x="162.0" y="861.0" font-size="8.2" font-weight="800" fill="#8C5A2B" text-anchor="middle" >Smells hot, wire warm, ESP32 resets?</text>
+<text x="162.0" y="874.0" font-size="7.9" font-weight="600" fill="#8C5A2B" text-anchor="middle" >Unplug everything and re-check before powering again.</text>
+<rect x="24.0" y="906.0" width="276.0" height="528.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="40.0" y="932.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >C · COLOUR, PART &amp; SYMBOL CODES</text>
+<text x="40.0" y="954.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="start" >WIRE COLOURS (this blueprint)</text>
+<line x1="40.0" y1="967.0" x2="72.0" y2="967.0" stroke="#C0392B" stroke-width="3" stroke-linecap="round" />
+<text x="80.0" y="970.0" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >+3.3 V — logic, sensors, MCP, LCD</text>
+<line x1="40.0" y1="981.6" x2="72.0" y2="981.6" stroke="#14302B" stroke-width="3" stroke-linecap="round" />
+<text x="80.0" y="984.6" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >GND — common 0 V</text>
+<line x1="40.0" y1="996.2" x2="72.0" y2="996.2" stroke="#1D6FA5" stroke-width="3" stroke-linecap="round" />
+<text x="80.0" y="999.2" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >I²C bus (SDA / SCL)</text>
+<line x1="40.0" y1="1010.8" x2="72.0" y2="1010.8" stroke="#0B6B4F" stroke-width="3" stroke-linecap="round" />
+<text x="80.0" y="1013.8" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >GPIO / relay signal</text>
+<line x1="40.0" y1="1025.4" x2="72.0" y2="1025.4" stroke="#B7781E" stroke-width="3" stroke-linecap="round" />
+<text x="80.0" y="1028.4" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >+5 V — relay coils ONLY (buck)</text>
+<text x="40.0" y="1052.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="start" >RESISTORS (4-band)</text>
+<line x1="40.0" y1="1068.0" x2="47.0" y2="1068.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="67.0" y1="1068.0" x2="74.0" y2="1068.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="47.0" y="1063.5" width="20.0" height="9.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="82.0" y="1071.0" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >10 kΩ = brown · black · orange · gold</text>
+<line x1="40.0" y1="1087.0" x2="47.0" y2="1087.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="67.0" y1="1087.0" x2="74.0" y2="1087.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="47.0" y="1082.5" width="20.0" height="9.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="82.0" y="1090.0" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >4.7 kΩ = yellow · violet · red · gold</text>
+<text x="40.0" y="1105.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="start" >When in doubt, measure with the meter (Ω).</text>
+<text x="40.0" y="1124.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="start" >CAPACITORS</text>
+<text x="40.0" y="1138.0" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >100 nF ceramic: marked “104”, no polarity.</text>
+<text x="40.0" y="1152.0" font-size="8.4" font-weight="600" fill="#334A44" text-anchor="start" >10 µF electrolytic: long leg = +, stripe = −.</text>
+<text x="40.0" y="1172.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="start" >SWITCHES &amp; DRAWING SYMBOLS</text>
+<text x="40.0" y="1187.0" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >NC = closed when released. E-stop pressed → open → alarm.</text>
+<text x="40.0" y="1200.2" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >Float switches: closed when UP / water OK.</text>
+<text x="40.0" y="1213.4" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >● dot = wires joined. Plain crossing = NOT joined.</text>
+<text x="40.0" y="1226.6" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >Faint pads = unused holes. “n/c” = leave empty.</text>
+<text x="40.0" y="1248.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="start" >THE FIVE RECIPES (full drawings on Sheet 2)</text>
+<rect x="40.0" y="1255.0" width="15.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="47.5" y="1264.3" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >A</text>
+<text x="61.0" y="1265.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >Switch input: 10k↑ + 100nF↓ + switch→GND</text>
+<text x="61.0" y="1278.2" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="start" >  (SUMP / E-STOP / RAIN)</text>
+<rect x="40.0" y="1280.4" width="15.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="47.5" y="1289.7" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >B</text>
+<text x="61.0" y="1290.4" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >Soil analog: 10k in series + 100nF→GND</text>
+<rect x="40.0" y="1293.6" width="15.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="47.5" y="1302.9" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >C</text>
+<text x="61.0" y="1303.6" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >I²C bus: 4.7k↑ on SDA &amp; SCL (once)</text>
+<rect x="40.0" y="1306.8" width="15.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="47.5" y="1316.1" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >D</text>
+<text x="61.0" y="1316.8" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >Relay input: 10k↓ to GND on every INx</text>
+<rect x="40.0" y="1320.0" width="15.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="47.5" y="1329.3" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >E</text>
+<text x="61.0" y="1330.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >DS18B20: 4.7k↑   ·   DHT11: 10k↑</text>
+<rect x="36.0" y="1342.0" width="252.0" height="74.0" rx="7" fill="#FDEBE9" stroke="#C0392B" stroke-width="1.3" />
+<text x="46.0" y="1360.0" font-size="8.2" font-weight="800" fill="#C0392B" text-anchor="start" >NEVER CONNECT</text>
+<text x="46.0" y="1375.0" font-size="7.7" font-weight="600" fill="#C0392B" text-anchor="start" >GPIO 0, 2, 12–15 (boot) · 1, 3 (USB) · 6–11 (flash)</text>
+<text x="46.0" y="1389.0" font-size="7.7" font-weight="600" fill="#C0392B" text-anchor="start" >5 V or 12 V into ANY GPIO or into the 3.3 V rail</text>
+<text x="46.0" y="1403.0" font-size="7.7" font-weight="600" fill="#C0392B" text-anchor="start" >230 V mains anywhere inside the box</text>
+<rect x="460.0" y="150.0" width="490.0" height="870.0" rx="12" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="2" />
+<rect x="468.0" y="168.0" width="474.0" height="24.0" rx="6" fill="#FDEBE9" stroke="#E0A39B" stroke-width="1.2" />
+<circle cx="482.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="500.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="518.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="536.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="554.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="572.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="590.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="608.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="626.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="644.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="662.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="680.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="698.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="716.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="734.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="752.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="770.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="788.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="806.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="824.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="842.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="860.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="878.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="896.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<circle cx="914.0" cy="180.0" r="1.9" fill="#FFFFFF" stroke="#C0392B" stroke-width="0.7" />
+<rect x="468.0" y="198.0" width="474.0" height="24.0" rx="6" fill="#E3F0FA" stroke="#9CC4E0" stroke-width="1.2" />
+<circle cx="482.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="500.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="518.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="536.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="554.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="572.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="590.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="608.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="626.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="644.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="662.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="680.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="698.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="716.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="734.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="752.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="770.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="788.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="806.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="824.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="842.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="860.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="878.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="896.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="914.0" cy="210.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<rect x="468.0" y="950.0" width="474.0" height="24.0" rx="6" fill="#E3F0FA" stroke="#9CC4E0" stroke-width="1.2" />
+<circle cx="482.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="500.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="518.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="536.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="554.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="572.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="590.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="608.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="626.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="644.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="662.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="680.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="698.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="716.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="734.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="752.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="770.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="788.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="806.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="824.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="842.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="860.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="878.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="896.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<circle cx="914.0" cy="962.0" r="1.9" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="0.7" />
+<rect x="468.0" y="980.0" width="474.0" height="24.0" rx="6" fill="#FFF3D9" stroke="#E0BE7A" stroke-width="1.2" />
+<circle cx="482.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="500.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="518.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="536.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="554.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="572.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="590.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="608.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="626.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="644.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="662.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="680.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="698.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="716.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="734.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="752.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="770.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="788.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="806.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="824.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="842.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="860.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="878.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="896.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<circle cx="914.0" cy="992.0" r="1.9" fill="#FFFFFF" stroke="#B7781E" stroke-width="0.7" />
+<text x="572.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >a</text>
+<text x="602.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >b</text>
+<text x="632.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >c</text>
+<text x="662.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >d</text>
+<text x="692.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >e</text>
+<text x="732.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >f</text>
+<text x="762.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >g</text>
+<text x="792.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >h</text>
+<text x="822.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >i</text>
+<text x="852.0" y="252.0" font-size="8.2" font-weight="800" fill="#5B6F69" text-anchor="middle" >j</text>
+<rect x="558.0" y="282.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="282.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="290.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="558.0" y="304.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="304.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="312.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="558.0" y="326.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="326.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="334.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="336.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >3</text>
+<rect x="558.0" y="348.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="348.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="356.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="358.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >4</text>
+<rect x="558.0" y="370.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="370.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="378.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="380.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >5</text>
+<rect x="558.0" y="392.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="392.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="400.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="402.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >6</text>
+<rect x="558.0" y="414.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="414.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="422.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="424.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >7</text>
+<rect x="558.0" y="436.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="436.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="444.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="446.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >8</text>
+<rect x="558.0" y="458.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="458.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="466.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="468.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >9</text>
+<rect x="558.0" y="480.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="480.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="488.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="490.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >10</text>
+<rect x="558.0" y="502.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="502.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="510.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="512.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >11</text>
+<rect x="558.0" y="524.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="524.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="532.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="558.0" y="546.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="546.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="554.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<rect x="558.0" y="568.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="568.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="576.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="578.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >14</text>
+<rect x="558.0" y="590.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="590.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="598.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="600.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >15</text>
+<rect x="558.0" y="612.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="612.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="620.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="622.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >16</text>
+<rect x="558.0" y="634.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="634.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="642.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="644.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >17</text>
+<rect x="558.0" y="656.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="656.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="664.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="666.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >18</text>
+<rect x="558.0" y="678.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="678.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="686.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="688.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >19</text>
+<rect x="558.0" y="700.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="700.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="708.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="710.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >20</text>
+<rect x="558.0" y="722.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="722.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="730.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="732.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >21</text>
+<rect x="558.0" y="744.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="744.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="752.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="754.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >22</text>
+<rect x="558.0" y="766.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="766.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="774.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="776.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >23</text>
+<rect x="558.0" y="788.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="788.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="796.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="798.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >24</text>
+<rect x="558.0" y="810.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="810.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="818.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="820.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >25</text>
+<rect x="558.0" y="832.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="832.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="840.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="842.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >26</text>
+<rect x="558.0" y="854.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="854.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="862.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="864.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >27</text>
+<rect x="558.0" y="876.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="876.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="884.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="886.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >28</text>
+<rect x="558.0" y="898.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="898.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="906.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="908.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >29</text>
+<rect x="558.0" y="920.0" width="144.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<rect x="722.0" y="920.0" width="146.0" height="16.0" rx="4" fill="#F2F6F1" stroke="#DFE8E2" stroke-width="0.8" />
+<circle cx="572.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="602.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="632.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="662.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="692.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="762.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="792.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="822.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<circle cx="852.0" cy="928.0" r="1.5" fill="#B9C7C0" stroke="none" stroke-width="1" />
+<text x="549.0" y="930.6" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >30</text>
+<rect x="696.0" y="280.0" width="32.0" height="306.0" rx="4" fill="#2E3D38" stroke="#1B2623" stroke-width="1.5" />
+<circle cx="712.0" cy="280.0" r="5" fill="#FFFFFF" stroke="#1B2623" stroke-width="1" />
+<text x="714.0" y="433.0" font-size="7.6" font-weight="800" fill="#D5E4DC" text-anchor="middle" transform="rotate(-90 714 433.0)">MCP23017 · DIP-28</text>
+<line x1="692.0" y1="290.0" x2="696.0" y2="290.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="290.0" x2="732.0" y2="290.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="312.0" x2="696.0" y2="312.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="312.0" x2="732.0" y2="312.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="334.0" x2="696.0" y2="334.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="334.0" x2="732.0" y2="334.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="356.0" x2="696.0" y2="356.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="356.0" x2="732.0" y2="356.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="378.0" x2="696.0" y2="378.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="378.0" x2="732.0" y2="378.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="400.0" x2="696.0" y2="400.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="400.0" x2="732.0" y2="400.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="422.0" x2="696.0" y2="422.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="422.0" x2="732.0" y2="422.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="444.0" x2="696.0" y2="444.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="444.0" x2="732.0" y2="444.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="466.0" x2="696.0" y2="466.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="466.0" x2="732.0" y2="466.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="488.0" x2="696.0" y2="488.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="488.0" x2="732.0" y2="488.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="510.0" x2="696.0" y2="510.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="510.0" x2="732.0" y2="510.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="532.0" x2="696.0" y2="532.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="532.0" x2="732.0" y2="532.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="554.0" x2="696.0" y2="554.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="554.0" x2="732.0" y2="554.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="692.0" y1="576.0" x2="696.0" y2="576.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<line x1="728.0" y1="576.0" x2="732.0" y2="576.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="448.0" y="293.0" font-size="8.4" font-weight="800" fill="#8C5A2B" text-anchor="end" >GPB0 · pin 1 → SUMP float node</text>
+<text x="448.0" y="315.0" font-size="8.4" font-weight="800" fill="#C0392B" text-anchor="end" >GPB1 · pin 2 → E-STOP NC2</text>
+<text x="448.0" y="337.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="end" >GPB2 · pin 3 · n/c</text>
+<text x="448.0" y="359.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="end" >GPB3 · pin 4 · n/c</text>
+<text x="448.0" y="381.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="end" >GPB4 · pin 5 · n/c</text>
+<text x="448.0" y="403.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="end" >GPB5 · pin 6 · n/c</text>
+<text x="448.0" y="425.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="end" >GPB6 · pin 7 · n/c</text>
+<text x="448.0" y="447.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="end" >GPB7 · pin 8 · n/c</text>
+<text x="448.0" y="469.0" font-size="8.4" font-weight="800" fill="#C0392B" text-anchor="end" >VDD · pin 9 → +3.3 V rail</text>
+<text x="448.0" y="491.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="end" >VSS · pin 10 → GND rail</text>
+<text x="448.0" y="513.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="end" >NC · pin 11 (leave empty)</text>
+<text x="448.0" y="535.0" font-size="8.4" font-weight="800" fill="#1D6FA5" text-anchor="end" >SCL · pin 12 → I²C bus → GPIO22</text>
+<text x="448.0" y="557.0" font-size="8.4" font-weight="800" fill="#1D6FA5" text-anchor="end" >SDA · pin 13 → I²C bus → GPIO21</text>
+<text x="448.0" y="579.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="end" >NC · pin 14 (leave empty)</text>
+<text x="984.0" y="293.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="start" >pin 28 · GPA7 · n/c</text>
+<text x="984.0" y="315.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="start" >pin 27 · GPA6 · n/c</text>
+<text x="984.0" y="337.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="start" >pin 26 · GPA5 · n/c</text>
+<text x="984.0" y="359.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="start" >pin 25 · GPA4 · n/c</text>
+<text x="984.0" y="381.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="start" >pin 24 · GPA3 · n/c</text>
+<text x="984.0" y="403.0" font-size="8.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >pin 23 · GPA2 → on-board wire to IN8 row 29</text>
+<text x="984.0" y="425.0" font-size="8.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >pin 22 · GPA1 → on-board wire to IN7 row 27</text>
+<text x="984.0" y="447.0" font-size="8.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >pin 21 · GPA0 → on-board wire to IN6 row 25</text>
+<text x="984.0" y="469.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="start" >pin 20 · NC</text>
+<text x="984.0" y="491.0" font-size="8.4" font-weight="500" fill="#5B6F69" text-anchor="start" >pin 19 · NC</text>
+<text x="984.0" y="513.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="start" >pin 18 · RESET → 10 kΩ ↑3V3 + 100 nF ↓GND (card F)</text>
+<text x="984.0" y="535.0" font-size="8.4" font-weight="700" fill="#14302B" text-anchor="start" >pin 17 · A2 → GND</text>
+<text x="984.0" y="557.0" font-size="8.4" font-weight="700" fill="#14302B" text-anchor="start" >pin 16 · A1 → GND</text>
+<text x="984.0" y="579.0" font-size="8.4" font-weight="700" fill="#14302B" text-anchor="start" >pin 15 · A0 → GND</text>
+<polyline points="662.0,466.0 671.0,466.0 671.0,180.0" fill="none" stroke="#C0392B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="671.0" cy="180.0" r="3.0" fill="#C0392B" stroke="none" stroke-width="1" />
+<polyline points="662.0,488.0 683.0,488.0 683.0,210.0" fill="none" stroke="#14302B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="683.0" cy="210.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<line x1="572.0" y1="466.0" x2="572.0" y2="474.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="572.0" y1="479.5" x2="572.0" y2="488.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="563.5" y1="474.5" x2="580.5" y2="474.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="563.5" y1="479.5" x2="580.5" y2="479.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="602.0" y1="466.0" x2="602.0" y2="474.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="602.0" y1="479.5" x2="602.0" y2="488.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="593.5" y1="474.5" x2="610.5" y2="474.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="593.5" y1="479.5" x2="610.5" y2="479.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="613.0" y="471.0" font-size="8" font-weight="800" fill="#C0392B" text-anchor="start" >+</text>
+<polyline points="488.0,290.0 572.0,290.0" fill="none" stroke="#B7781E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="488.0" cy="290.0" r="3.0" fill="#B7781E" stroke="none" stroke-width="1" />
+<polyline points="488.0,312.0 572.0,312.0" fill="none" stroke="#C0392B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="488.0" cy="312.0" r="3.0" fill="#C0392B" stroke="none" stroke-width="1" />
+<polyline points="488.0,532.0 572.0,532.0" fill="none" stroke="#1D6FA5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="488.0" cy="532.0" r="3.0" fill="#1D6FA5" stroke="none" stroke-width="1" />
+<polyline points="488.0,554.0 572.0,554.0" fill="none" stroke="#1D6FA5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="488.0" cy="554.0" r="3.0" fill="#1D6FA5" stroke="none" stroke-width="1" />
+<text x="549.0" y="283.0" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >1</text>
+<text x="549.0" y="305.0" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >2</text>
+<text x="549.0" y="525.0" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >12</text>
+<text x="549.0" y="547.0" font-size="7.4" font-weight="700" fill="#7C8D86" text-anchor="end" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:3.2px;stroke-linejoin:round" >13</text>
+<line x1="852.0" y1="532.0" x2="868.0" y2="532.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="852.0" y1="554.0" x2="868.0" y2="554.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="852.0" y1="576.0" x2="868.0" y2="576.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<polyline points="868.0,532.0 868.0,576.0" fill="none" stroke="#14302B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="868.0,532.0 868.0,210.0" fill="none" stroke="#14302B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="868.0" cy="210.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<circle cx="868.0" cy="532.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<circle cx="868.0" cy="554.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<circle cx="868.0" cy="576.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<polyline points="852.0,444.0 904.0,444.0 904.0,818.0 852.0,818.0" fill="none" stroke="#8C5A2B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="852.0,422.0 892.0,422.0 892.0,862.0 852.0,862.0" fill="none" stroke="#8C5A2B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="852.0,400.0 880.0,400.0 880.0,906.0 852.0,906.0" fill="none" stroke="#8C5A2B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" />
+<text x="448.0" y="601.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="end" >← ESP32 GPIO16</text>
+<text x="984.0" y="601.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >IN1 → relay K1 · pump Z1</text>
+<line x1="762.0" y1="598.0" x2="762.0" y2="603.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="762.0" y1="615.0" x2="762.0" y2="620.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="757.5" y="603.0" width="9.0" height="12.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="770.0" y="614.0" font-size="6.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >10k</text>
+<text x="448.0" y="623.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="end" >GND tie</text>
+<line x1="792.0" y1="620.0" x2="803.0" y2="620.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="803.0" cy="620.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="448.0" y="645.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="end" >← ESP32 GPIO17</text>
+<text x="984.0" y="645.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >IN2 → relay K2 · pump Z2</text>
+<line x1="762.0" y1="642.0" x2="762.0" y2="647.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="762.0" y1="659.0" x2="762.0" y2="664.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="757.5" y="647.0" width="9.0" height="12.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="770.0" y="658.0" font-size="6.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >10k</text>
+<text x="448.0" y="667.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="end" >GND tie</text>
+<line x1="792.0" y1="664.0" x2="803.0" y2="664.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="803.0" cy="664.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="448.0" y="689.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="end" >← ESP32 GPIO18</text>
+<text x="984.0" y="689.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >IN3 → relay K3 · pump Z3</text>
+<line x1="762.0" y1="686.0" x2="762.0" y2="691.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="762.0" y1="703.0" x2="762.0" y2="708.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="757.5" y="691.0" width="9.0" height="12.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="770.0" y="702.0" font-size="6.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >10k</text>
+<text x="448.0" y="711.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="end" >GND tie</text>
+<line x1="792.0" y1="708.0" x2="803.0" y2="708.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="803.0" cy="708.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="448.0" y="733.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="end" >← ESP32 GPIO19</text>
+<text x="984.0" y="733.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >IN4 → relay K4 · pump Z4</text>
+<line x1="762.0" y1="730.0" x2="762.0" y2="735.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="762.0" y1="747.0" x2="762.0" y2="752.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="757.5" y="735.0" width="9.0" height="12.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="770.0" y="746.0" font-size="6.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >10k</text>
+<text x="448.0" y="755.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="end" >GND tie</text>
+<line x1="792.0" y1="752.0" x2="803.0" y2="752.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="803.0" cy="752.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="448.0" y="777.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="end" >← ESP32 GPIO23</text>
+<text x="984.0" y="777.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >IN5 → relay K5 · mist maker</text>
+<line x1="762.0" y1="774.0" x2="762.0" y2="779.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="762.0" y1="791.0" x2="762.0" y2="796.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="757.5" y="779.0" width="9.0" height="12.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="770.0" y="790.0" font-size="6.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >10k</text>
+<text x="448.0" y="799.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="end" >GND tie</text>
+<line x1="792.0" y1="796.0" x2="803.0" y2="796.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="803.0" cy="796.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="448.0" y="821.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="end" >← GPA0 · row 8 · J-wire</text>
+<text x="984.0" y="821.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >IN6 → relay K6 · return pump</text>
+<line x1="762.0" y1="818.0" x2="762.0" y2="823.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="762.0" y1="835.0" x2="762.0" y2="840.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="757.5" y="823.0" width="9.0" height="12.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="770.0" y="834.0" font-size="6.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >10k</text>
+<text x="448.0" y="843.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="end" >GND tie</text>
+<line x1="792.0" y1="840.0" x2="803.0" y2="840.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="803.0" cy="840.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="448.0" y="865.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="end" >← GPA1 · row 7 · J-wire</text>
+<text x="984.0" y="865.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >IN7 → relay K7 · aerator (NC)</text>
+<line x1="762.0" y1="862.0" x2="762.0" y2="867.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="762.0" y1="879.0" x2="762.0" y2="884.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="757.5" y="867.0" width="9.0" height="12.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="770.0" y="878.0" font-size="6.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >10k</text>
+<text x="448.0" y="887.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="end" >GND tie</text>
+<line x1="792.0" y1="884.0" x2="803.0" y2="884.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="803.0" cy="884.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="448.0" y="909.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="end" >← GPA2 · row 6 · J-wire</text>
+<text x="984.0" y="909.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >IN8 → relay K8 · spare</text>
+<line x1="762.0" y1="906.0" x2="762.0" y2="911.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="762.0" y1="923.0" x2="762.0" y2="928.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="757.5" y="911.0" width="9.0" height="12.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="770.0" y="922.0" font-size="6.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >10k</text>
+<text x="448.0" y="931.0" font-size="7.8" font-weight="600" fill="#5B6F69" text-anchor="end" >GND tie</text>
+<line x1="792.0" y1="928.0" x2="803.0" y2="928.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="803.0" cy="928.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<polyline points="803.0,620.0 803.0,962.0" fill="none" stroke="#14302B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="803.0" cy="962.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<polyline points="938.0,210.0 964.0,210.0 964.0,962.0 938.0,962.0" fill="none" stroke="#14302B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="938.0" cy="210.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<circle cx="938.0" cy="962.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<circle cx="964.0" cy="586.0" r="0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="448.0" y="183.0" font-size="8.4" font-weight="800" fill="#C0392B" text-anchor="end" >← ESP32 3V3 pin</text>
+<text x="448.0" y="213.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="end" >← ESP32 GND pin</text>
+<text x="448.0" y="965.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="end" >← buck OUT− &amp; relay GND</text>
+<text x="448.0" y="995.0" font-size="8.4" font-weight="800" fill="#B7781E" text-anchor="end" >← buck OUT+ (5 V, via F1 2 A)</text>
+<text x="1004.0" y="183.0" font-size="8.4" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail — sensors · MCP · LCD · pull-ups (from ESP32 3V3 pin over USB)</text>
+<text x="1004.0" y="213.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="start" >GND rail — common 0 V</text>
+<text x="1004.0" y="965.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="start" >GND rail — same net, bridged to top GND rail by the black jumper at right</text>
+<text x="1004.0" y="995.0" font-size="8.4" font-weight="800" fill="#B7781E" text-anchor="start" >+5 V rail — RELAY COILS ONLY · buck via F1 2 A · NOT the ESP32 5V pin</text>
+<rect x="460.0" y="1034.0" width="872.0" height="116.0" rx="14" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="476.0" y="1056.0" font-size="9.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >BOARD KEY</text>
+<text x="476.0" y="1074.0" font-size="7.9" font-weight="500" fill="#334A44" text-anchor="start" >• Rows 1–14 = MCP23017 DIP-28 straddling the centre channel (pin 1 top-left, pin 28 top-right). If yours is a wide breakout module, park it beside the board and F-M jumper to the same pins.</text>
+<text x="476.0" y="1091.5" font-size="7.9" font-weight="500" fill="#334A44" text-anchor="start" >• Rows 9–10 bridge (col a = 100 nF ceramic, col b = 10 µF electrolytic: + leg in row 9/VDD, stripe in row 10/GND) · jumper row 9 → +3.3 V rail · jumper row 10 → GND rail.</text>
+<text x="476.0" y="1109.0" font-size="7.9" font-weight="500" fill="#334A44" text-anchor="start" >• Rows 15–30 = relay input pull-down bank: odd row = INx signal, even row below = GND, 10 kΩ bridges each pair (col g); GND chain runs at col h down to the bottom GND rail.</text>
+<text x="476.0" y="1126.5" font-size="7.9" font-weight="500" fill="#334A44" text-anchor="start" >• ● dot = wires joined. Plain crossing = NOT joined. Faint pads = unused holes. “n/c” = leave empty. Sensors, LCD, switches and ESP32 are off-board: full schematics on Sheet 2.</text>
+<rect x="1346.0" y="108.0" width="730.0" height="314.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="1362.0" y="134.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >D · SWITCH INPUTS — Recipe A (×3)</text>
+<text x="1362.0" y="150.0" font-size="8.5" font-weight="600" fill="#5B6F69" text-anchor="start" >LOW at the pin = OK (switch closed to GND) · HIGH = alarm (switch open, wire broken or unplugged)</text>
+<rect x="1362.0" y="166.0" width="224.0" height="240.0" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.1" />
+<text x="1372.0" y="184.0" font-size="8.8" font-weight="800" fill="#8C5A2B" text-anchor="start" >SUMP float → GPB0 (row 1, left)</text>
+<line x1="1374.0" y1="210.0" x2="1574.0" y2="210.0" stroke="#C0392B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1376.0" y="205.0" font-size="7.2" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail</text>
+<line x1="1420.0" y1="210.0" x2="1420.0" y2="228.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1420.0" y1="252.0" x2="1420.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="1415.5" y="228.0" width="9.0" height="24.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="1429.0" y="244.7" font-size="7.4" font-weight="700" fill="#8C5A2B" text-anchor="start" >10 kΩ</text>
+<circle cx="1420.0" cy="270.0" r="3.2" fill="#14302B" stroke="none" stroke-width="1" />
+<line x1="1420.0" y1="270.0" x2="1420.0" y2="305.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1420.0" y1="310.5" x2="1420.0" y2="346.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1411.5" y1="305.5" x2="1428.5" y2="305.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="1411.5" y1="310.5" x2="1428.5" y2="310.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1432.0" y="311.7" font-size="7.4" font-weight="700" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<line x1="1374.0" y1="346.0" x2="1574.0" y2="346.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1376.0" y="341.0" font-size="7.2" font-weight="800" fill="#14302B" text-anchor="start" >GND rail</text>
+<line x1="1420.0" y1="270.0" x2="1444.0" y2="270.0" stroke="#14302B" stroke-width="1.6" stroke-linecap="round" />
+<line x1="1444.0" y1="270.0" x2="1448.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<circle cx="1448.0" cy="270.0" r="2.0" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<circle cx="1478.0" cy="270.0" r="2.0" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<line x1="1449.0" y1="269.0" x2="1479.0" y2="259.0" stroke="#14302B" stroke-width="1.7" stroke-linecap="round" />
+<line x1="1478.0" y1="270.0" x2="1482.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<text x="1461.0" y="255.0" font-size="7.4" font-weight="800" fill="#8C5A2B" text-anchor="middle" >float</text>
+<text x="1463.0" y="284.0" font-size="6.8" font-weight="700" fill="#5B6F69" text-anchor="middle" >switch</text>
+<line x1="1482.0" y1="270.0" x2="1574.0" y2="270.0" stroke="#14302B" stroke-width="1.6" stroke-linecap="round" />
+<rect x="1488.0" y="236.0" width="86.0" height="19.0" rx="9.5" fill="#FFF3D9" stroke="#B7781E" stroke-width="1.3" />
+<text x="1531.0" y="248.2" font-size="7.6" font-weight="800" fill="#8C5A2B" text-anchor="middle" >→ GPB0 · row 1</text>
+<line x1="1531.0" y1="255.0" x2="1531.0" y2="270.0" stroke="#B7781E" stroke-width="1.5" stroke-linecap="round" />
+<text x="1374.0" y="380.0" font-size="7.6" font-weight="700" fill="#334A44" text-anchor="start" >float UP = closed = OK</text>
+<text x="1374.0" y="394.0" font-size="7.6" font-weight="700" fill="#8C5A2B" text-anchor="start" >down / open wire = SUMP_LOW</text>
+<rect x="1595.0" y="166.0" width="224.0" height="240.0" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.1" />
+<text x="1605.0" y="184.0" font-size="8.8" font-weight="800" fill="#C0392B" text-anchor="start" >E-STOP NC2 → GPB1 (row 2, left)</text>
+<line x1="1607.0" y1="210.0" x2="1807.0" y2="210.0" stroke="#C0392B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1609.0" y="205.0" font-size="7.2" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail</text>
+<line x1="1653.0" y1="210.0" x2="1653.0" y2="228.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1653.0" y1="252.0" x2="1653.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="1648.5" y="228.0" width="9.0" height="24.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="1662.0" y="244.7" font-size="7.4" font-weight="700" fill="#8C5A2B" text-anchor="start" >10 kΩ</text>
+<circle cx="1653.0" cy="270.0" r="3.2" fill="#14302B" stroke="none" stroke-width="1" />
+<line x1="1653.0" y1="270.0" x2="1653.0" y2="305.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1653.0" y1="310.5" x2="1653.0" y2="346.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1644.5" y1="305.5" x2="1661.5" y2="305.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="1644.5" y1="310.5" x2="1661.5" y2="310.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1665.0" y="311.7" font-size="7.4" font-weight="700" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<line x1="1607.0" y1="346.0" x2="1807.0" y2="346.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1609.0" y="341.0" font-size="7.2" font-weight="800" fill="#14302B" text-anchor="start" >GND rail</text>
+<line x1="1653.0" y1="270.0" x2="1677.0" y2="270.0" stroke="#14302B" stroke-width="1.6" stroke-linecap="round" />
+<line x1="1677.0" y1="270.0" x2="1681.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<circle cx="1681.0" cy="270.0" r="2.0" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<circle cx="1711.0" cy="270.0" r="2.0" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<line x1="1682.0" y1="269.0" x2="1712.0" y2="259.0" stroke="#14302B" stroke-width="1.7" stroke-linecap="round" />
+<line x1="1711.0" y1="270.0" x2="1715.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<text x="1694.0" y="255.0" font-size="7.4" font-weight="800" fill="#8C5A2B" text-anchor="middle" >NC2</text>
+<text x="1696.0" y="284.0" font-size="6.8" font-weight="700" fill="#5B6F69" text-anchor="middle" >switch</text>
+<line x1="1715.0" y1="270.0" x2="1807.0" y2="270.0" stroke="#14302B" stroke-width="1.6" stroke-linecap="round" />
+<rect x="1721.0" y="236.0" width="86.0" height="19.0" rx="9.5" fill="#FDEBE9" stroke="#C0392B" stroke-width="1.3" />
+<text x="1764.0" y="248.2" font-size="7.6" font-weight="800" fill="#C0392B" text-anchor="middle" >→ GPB1 · row 2</text>
+<line x1="1764.0" y1="255.0" x2="1764.0" y2="270.0" stroke="#C0392B" stroke-width="1.5" stroke-linecap="round" />
+<text x="1607.0" y="380.0" font-size="7.6" font-weight="700" fill="#334A44" text-anchor="start" >released = NC2 closed = OK</text>
+<text x="1607.0" y="394.0" font-size="7.6" font-weight="700" fill="#C0392B" text-anchor="start" >pressed / latched = E_STOP_ENGAGED</text>
+<rect x="1828.0" y="166.0" width="224.0" height="240.0" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.1" />
+<text x="1838.0" y="184.0" font-size="8.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >RAIN float → GPIO36 (ESP32)</text>
+<line x1="1840.0" y1="210.0" x2="2040.0" y2="210.0" stroke="#C0392B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1842.0" y="205.0" font-size="7.2" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail</text>
+<line x1="1886.0" y1="210.0" x2="1886.0" y2="228.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1886.0" y1="252.0" x2="1886.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="1881.5" y="228.0" width="9.0" height="24.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="1895.0" y="244.7" font-size="7.4" font-weight="700" fill="#8C5A2B" text-anchor="start" >10 kΩ</text>
+<circle cx="1886.0" cy="270.0" r="3.2" fill="#14302B" stroke="none" stroke-width="1" />
+<line x1="1886.0" y1="270.0" x2="1886.0" y2="305.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1886.0" y1="310.5" x2="1886.0" y2="346.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1877.5" y1="305.5" x2="1894.5" y2="305.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="1877.5" y1="310.5" x2="1894.5" y2="310.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1898.0" y="311.7" font-size="7.4" font-weight="700" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<line x1="1840.0" y1="346.0" x2="2040.0" y2="346.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1842.0" y="341.0" font-size="7.2" font-weight="800" fill="#14302B" text-anchor="start" >GND rail</text>
+<line x1="1886.0" y1="270.0" x2="1910.0" y2="270.0" stroke="#14302B" stroke-width="1.6" stroke-linecap="round" />
+<line x1="1910.0" y1="270.0" x2="1914.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<circle cx="1914.0" cy="270.0" r="2.0" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<circle cx="1944.0" cy="270.0" r="2.0" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<line x1="1915.0" y1="269.0" x2="1945.0" y2="259.0" stroke="#14302B" stroke-width="1.7" stroke-linecap="round" />
+<line x1="1944.0" y1="270.0" x2="1948.0" y2="270.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<text x="1927.0" y="255.0" font-size="7.4" font-weight="800" fill="#8C5A2B" text-anchor="middle" >float</text>
+<text x="1929.0" y="284.0" font-size="6.8" font-weight="700" fill="#5B6F69" text-anchor="middle" >switch</text>
+<line x1="1948.0" y1="270.0" x2="2040.0" y2="270.0" stroke="#14302B" stroke-width="1.6" stroke-linecap="round" />
+<rect x="1954.0" y="236.0" width="86.0" height="19.0" rx="9.5" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1997.0" y="248.2" font-size="7.6" font-weight="800" fill="#0B6B4F" text-anchor="middle" >→ ESP32 GPIO36</text>
+<line x1="1997.0" y1="255.0" x2="1997.0" y2="270.0" stroke="#0B6B4F" stroke-width="1.5" stroke-linecap="round" />
+<text x="1840.0" y="380.0" font-size="7.6" font-weight="700" fill="#334A44" text-anchor="start" >float UP = closed = OK</text>
+<text x="1840.0" y="394.0" font-size="7.6" font-weight="700" fill="#0B6B4F" text-anchor="start" >down / open wire = LOW_RAIN_WATER</text>
+<rect x="1346.0" y="434.0" width="730.0" height="268.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="1362.0" y="460.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >E · I²C BUS + 16×2 LCD (PCF8574 backpack)</text>
+<line x1="1370.0" y1="496.0" x2="1686.0" y2="496.0" stroke="#C0392B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1372.0" y="491.0" font-size="7.4" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail</text>
+<line x1="1370.0" y1="530.0" x2="1686.0" y2="530.0" stroke="#1D6FA5" stroke-width="2.2" stroke-linecap="round" />
+<line x1="1370.0" y1="564.0" x2="1686.0" y2="564.0" stroke="#1D6FA5" stroke-width="2.2" stroke-linecap="round" />
+<text x="1372.0" y="525.0" font-size="7.9" font-weight="800" fill="#1D6FA5" text-anchor="start" >SDA · GPIO21 → MCP pin 13 + LCD</text>
+<text x="1372.0" y="559.0" font-size="7.9" font-weight="800" fill="#1D6FA5" text-anchor="start" >SCL · GPIO22 → MCP pin 12 + LCD</text>
+<line x1="1561.0" y1="496.0" x2="1561.0" y2="503.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1561.0" y1="523.0" x2="1561.0" y2="530.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="1556.5" y="503.0" width="9.0" height="20.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="1572.0" y="519.0" font-size="7.2" font-weight="700" fill="#8C5A2B" text-anchor="start" >4.7 kΩ</text>
+<circle cx="1561.0" cy="530.0" r="3.0" fill="#1D6FA5" stroke="none" stroke-width="1" />
+<line x1="1636.0" y1="496.0" x2="1636.0" y2="520.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1636.0" y1="540.0" x2="1636.0" y2="564.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="1631.5" y="520.0" width="9.0" height="20.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="1647.0" y="548.0" font-size="7.2" font-weight="700" fill="#8C5A2B" text-anchor="start" >4.7 kΩ</text>
+<circle cx="1636.0" cy="564.0" r="3.0" fill="#1D6FA5" stroke="none" stroke-width="1" />
+<text x="1362.0" y="604.0" font-size="8.0" font-weight="600" fill="#334A44" text-anchor="start" >Pull SDA / SCL up to 3.3 V ONLY — never 5 V. One pair of 4.7 kΩ</text>
+<text x="1362.0" y="618.0" font-size="8.0" font-weight="600" fill="#334A44" text-anchor="start" >for the whole bus (skip if both modules already have pull-ups).</text>
+<text x="1362.0" y="632.0" font-size="8.0" font-weight="600" fill="#334A44" text-anchor="start" >SDA = row 13 left half · SCL = row 12 left half (MCP pins 13 / 12).</text>
+<rect x="1362.0" y="650.0" width="336.0" height="36.0" rx="8" fill="#E3F0FA" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="1530.0" y="671.1" font-size="8.6" font-weight="800" fill="#1D6FA5" text-anchor="middle" >→ to MCP23017 (rows 12–13) AND LCD backpack</text>
+<rect x="1718.0" y="474.0" width="342.0" height="212.0" rx="9" fill="#F4F8FB" stroke="#9CC4E0" stroke-width="1.2" />
+<text x="1730.0" y="494.0" font-size="8.8" font-weight="800" fill="#1D6FA5" text-anchor="start" >LCD BACKPACK — read its silkscreen (pin order varies!)</text>
+<rect x="1730.0" y="502.0" width="34.0" height="13.0" rx="4" fill="#FFFFFF" stroke="#14302B" stroke-width="1.3" />
+<text x="1747.0" y="511.2" font-size="7.6" font-weight="800" fill="#14302B" text-anchor="middle" >GND</text>
+<text x="1772.0" y="513.0" font-size="7.9" font-weight="700" fill="#334A44" text-anchor="start" >→ GND rail (top blue)</text>
+<rect x="1730.0" y="518.0" width="34.0" height="13.0" rx="4" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.3" />
+<text x="1747.0" y="527.2" font-size="7.6" font-weight="800" fill="#C0392B" text-anchor="middle" >VCC</text>
+<text x="1772.0" y="529.0" font-size="7.9" font-weight="700" fill="#334A44" text-anchor="start" >→ +3.3 V rail FIRST</text>
+<rect x="1730.0" y="534.0" width="34.0" height="13.0" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="1747.0" y="543.2" font-size="7.6" font-weight="800" fill="#1D6FA5" text-anchor="middle" >SDA</text>
+<text x="1772.0" y="545.0" font-size="7.9" font-weight="700" fill="#334A44" text-anchor="start" >→ SDA bus (row 13 left)</text>
+<rect x="1730.0" y="550.0" width="34.0" height="13.0" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="1747.0" y="559.2" font-size="7.6" font-weight="800" fill="#1D6FA5" text-anchor="middle" >SCL</text>
+<text x="1772.0" y="561.0" font-size="7.9" font-weight="700" fill="#334A44" text-anchor="start" >→ SCL bus (row 12 left)</text>
+<line x1="1730.0" y1="574.0" x2="2048.0" y2="574.0" stroke="#C9D8D1" stroke-width="1.0" stroke-linecap="round" />
+<text x="1730.0" y="589.0" font-size="7.7" font-weight="600" fill="#5B6F69" text-anchor="start" >Blank? turn the contrast pot, run `i2c` (0x27 / 0x3F).</text>
+<text x="1730.0" y="603.0" font-size="7.7" font-weight="800" fill="#C0392B" text-anchor="start" >Still blank at 3.3 V? ASK before trying 5 V.</text>
+<text x="1730.0" y="617.0" font-size="7.7" font-weight="600" fill="#5B6F69" text-anchor="start" >After reset: boot line `lcd=0x27`, pages rotate 3 s.</text>
+<text x="1730.0" y="631.0" font-size="7.7" font-weight="600" fill="#5B6F69" text-anchor="start" >Other address? LCD_I2C_ADDR in firmware/secrets.py.</text>
+<text x="1730.0" y="649.0" font-size="7.7" font-weight="800" fill="#C0392B" text-anchor="start" >SDA/SCL must never be pulled above 3.3 V.</text>
+<rect x="1346.0" y="714.0" width="730.0" height="218.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="1362.0" y="740.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >F · MCP23017 SUPPORT PARTS — don&#x27;t skip these</text>
+<rect x="1362.0" y="756.0" width="236.0" height="166.0" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.1" />
+<text x="1372.0" y="773.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="start" >RESET · pin 18 (row 11 right half)</text>
+<line x1="1376.0" y1="794.0" x2="1496.0" y2="794.0" stroke="#C0392B" stroke-width="1.8" stroke-linecap="round" />
+<text x="1377.0" y="789.0" font-size="6.8" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V</text>
+<line x1="1418.0" y1="794.0" x2="1418.0" y2="820.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1418.0" y1="842.0" x2="1418.0" y2="868.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="1413.5" y="820.0" width="9.0" height="22.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="1426.0" y="833.5" font-size="7.0" font-weight="700" fill="#8C5A2B" text-anchor="start" >10 kΩ</text>
+<circle cx="1418.0" cy="868.0" r="3" fill="#14302B" stroke="none" stroke-width="1" />
+<line x1="1418.0" y1="868.0" x2="1418.0" y2="878.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1418.0" y1="883.5" x2="1418.0" y2="894.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1409.5" y1="878.5" x2="1426.5" y2="878.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="1409.5" y1="883.5" x2="1426.5" y2="883.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1428.0" y="883.5" font-size="7.0" font-weight="700" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<line x1="1376.0" y1="894.0" x2="1496.0" y2="894.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<text x="1377.0" y="908.0" font-size="6.8" font-weight="800" fill="#14302B" text-anchor="start" >GND</text>
+<rect x="1448.0" y="848.0" width="112.0" height="19.0" rx="9.5" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1504.0" y="860.2" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >→ RESET pin 18</text>
+<line x1="1418.0" y1="868.0" x2="1448.0" y2="868.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<text x="1372.0" y="916.0" font-size="7.4" font-weight="800" fill="#C0392B" text-anchor="start" >Never leave RESET floating!</text>
+<rect x="1608.0" y="756.0" width="220.0" height="166.0" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.1" />
+<text x="1618.0" y="773.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="start" >ADDRESS = 0x20</text>
+<rect x="1618.0" y="788.0" width="100.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#14302B" stroke-width="1.3" />
+<text x="1668.0" y="798.7" font-size="7.4" font-weight="800" fill="#14302B" text-anchor="middle" >A0 · pin 15 · row 14</text>
+<line x1="1718.0" y1="796.0" x2="1760.0" y2="796.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<text x="1766.0" y="799.0" font-size="7.6" font-weight="800" fill="#14302B" text-anchor="start" >GND</text>
+<rect x="1618.0" y="814.0" width="100.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#14302B" stroke-width="1.3" />
+<text x="1668.0" y="824.7" font-size="7.4" font-weight="800" fill="#14302B" text-anchor="middle" >A1 · pin 16 · row 13</text>
+<line x1="1718.0" y1="822.0" x2="1760.0" y2="822.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<text x="1766.0" y="825.0" font-size="7.6" font-weight="800" fill="#14302B" text-anchor="start" >GND</text>
+<rect x="1618.0" y="840.0" width="100.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#14302B" stroke-width="1.3" />
+<text x="1668.0" y="850.7" font-size="7.4" font-weight="800" fill="#14302B" text-anchor="middle" >A2 · pin 17 · row 12</text>
+<line x1="1718.0" y1="848.0" x2="1760.0" y2="848.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<text x="1766.0" y="851.0" font-size="7.6" font-weight="800" fill="#14302B" text-anchor="start" >GND</text>
+<line x1="1760.0" y1="794.0" x2="1760.0" y2="852.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<text x="1618.0" y="882.0" font-size="7.6" font-weight="700" fill="#334A44" text-anchor="start" >All three to GND = 0x20.</text>
+<text x="1618.0" y="896.0" font-size="7.6" font-weight="700" fill="#334A44" text-anchor="start" >Check: `i2c` must list 0x20.</text>
+<text x="1618.0" y="910.0" font-size="7.4" font-weight="600" fill="#5B6F69" text-anchor="start" >If not: VCC, GND, A0–A2, RESET, SDA/SCL.</text>
+<rect x="1838.0" y="756.0" width="222.0" height="166.0" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.1" />
+<text x="1848.0" y="773.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="start" >SUPPLY · VDD pin 9 / VSS pin 10</text>
+<line x1="1852.0" y1="796.0" x2="2046.0" y2="796.0" stroke="#C0392B" stroke-width="1.8" stroke-linecap="round" />
+<line x1="1852.0" y1="838.0" x2="2046.0" y2="838.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<text x="1854.0" y="792.0" font-size="6.8" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail (row 9)</text>
+<text x="1854.0" y="852.0" font-size="6.8" font-weight="800" fill="#14302B" text-anchor="start" >GND rail (row 10)</text>
+<line x1="1888.0" y1="796.0" x2="1888.0" y2="814.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1888.0" y1="819.5" x2="1888.0" y2="838.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1879.5" y1="814.5" x2="1896.5" y2="814.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="1879.5" y1="819.5" x2="1896.5" y2="819.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1900.0" y="821.0" font-size="7.0" font-weight="800" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<line x1="1968.0" y1="796.0" x2="1968.0" y2="814.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1968.0" y1="819.5" x2="1968.0" y2="838.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1959.5" y1="814.5" x2="1976.5" y2="814.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="1959.5" y1="819.5" x2="1976.5" y2="819.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1955.0" y="814.0" font-size="8" font-weight="800" fill="#C0392B" text-anchor="start" >+</text>
+<text x="1980.0" y="821.0" font-size="7.0" font-weight="800" fill="#8C5A2B" text-anchor="start" >10 µF</text>
+<text x="1848.0" y="874.0" font-size="7.4" font-weight="700" fill="#334A44" text-anchor="start" >col a = 100 nF · col b = 10 µF (rows 9–10)</text>
+<text x="1848.0" y="888.0" font-size="7.4" font-weight="700" fill="#334A44" text-anchor="start" >10 µF: long leg to VDD (row 9),</text>
+<text x="1848.0" y="901.0" font-size="7.4" font-weight="700" fill="#334A44" text-anchor="start" >stripe to GND (row 10).</text>
+<text x="1848.0" y="914.0" font-size="7.4" font-weight="600" fill="#5B6F69" text-anchor="start" >Close to the chip.</text>
+<rect x="1346.0" y="944.0" width="730.0" height="206.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="1362.0" y="970.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >G · 8-CHANNEL RELAY BOARD — LOGIC SIDE ONLY (no loads yet)</text>
+<rect x="1362.0" y="978.0" width="30.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1377.0" y="987.2" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN1</text>
+<text x="1400.0" y="989.0" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="start" >← ESP32 GPIO16</text>
+<text x="1530.0" y="989.0" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >K1 · pump Z1</text>
+<rect x="1362.0" y="993.2" width="30.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1377.0" y="1002.4" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN2</text>
+<text x="1400.0" y="1004.2" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="start" >← ESP32 GPIO17</text>
+<text x="1530.0" y="1004.2" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >K2 · pump Z2</text>
+<rect x="1362.0" y="1008.4" width="30.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1377.0" y="1017.6" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN3</text>
+<text x="1400.0" y="1019.4" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="start" >← ESP32 GPIO18</text>
+<text x="1530.0" y="1019.4" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >K3 · pump Z3</text>
+<rect x="1362.0" y="1023.6" width="30.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1377.0" y="1032.8" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN4</text>
+<text x="1400.0" y="1034.6" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="start" >← ESP32 GPIO19</text>
+<text x="1530.0" y="1034.6" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >K4 · pump Z4</text>
+<rect x="1722.0" y="978.0" width="30.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1737.0" y="987.2" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN5</text>
+<text x="1760.0" y="989.0" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="start" >← ESP32 GPIO23</text>
+<text x="1890.0" y="989.0" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >K5 · mist maker</text>
+<rect x="1722.0" y="993.2" width="30.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1737.0" y="1002.4" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN6</text>
+<text x="1760.0" y="1004.2" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="start" >← MCP GPA0 (row 8)</text>
+<text x="1890.0" y="1004.2" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >K6 · return pump</text>
+<rect x="1722.0" y="1008.4" width="30.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1737.0" y="1017.6" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN7</text>
+<text x="1760.0" y="1019.4" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="start" >← MCP GPA1 (row 7)</text>
+<text x="1890.0" y="1019.4" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >K7 · aerator — NC</text>
+<rect x="1722.0" y="1023.6" width="30.0" height="13.0" rx="4" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1737.0" y="1032.8" font-size="7.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN8</text>
+<text x="1760.0" y="1034.6" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="start" >← MCP GPA2 (row 6)</text>
+<text x="1890.0" y="1034.6" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >K8 · spare</text>
+<line x1="1362.0" y1="1046.0" x2="2060.0" y2="1046.0" stroke="#C9D8D1" stroke-width="1.0" stroke-linecap="round" />
+<text x="1362.0" y="1062.0" font-size="7.9" font-weight="500" fill="#334A44" text-anchor="start" >• 10 kΩ pull-down INx→GND on every input (board rows 15–30) keeps all relays OFF while the ESP32 boots.</text>
+<text x="1362.0" y="1077.2" font-size="7.9" font-weight="500" fill="#334A44" text-anchor="start" >• VCC / JD-VCC → bottom +5 V rail (from 12 V→5 V buck via F1 2 A) · relay GND → bottom GND rail · ESP32 stays on USB (JP1 open).</text>
+<text x="1362.0" y="1092.4" font-size="7.9" font-weight="500" fill="#334A44" text-anchor="start" >• Must be ACTIVE-HIGH. At reset: no clicks. `run z1 5`→K1 · `run mist 5`→K5 · `maint` + `pause aerator 60`→K7 energises · `exit-maint` releases.</text>
+<text x="1362.0" y="1107.6" font-size="7.9" font-weight="800" fill="#C0392B" text-anchor="start" >• Relay clicks when the command is OFF? STOP — active-low board. Loads stay disconnected until driver.active_high is fixed.</text>
+<text x="1362.0" y="1138.0" font-size="7.9" font-weight="800" fill="#8C5A2B" text-anchor="start" >K7 is fail-safe NC: de-energised = closed = aerator RUNS (also when E-stop is pressed or on power loss).</text>
+<rect x="316.0" y="1166.0" width="1760.0" height="270.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="332.0" y="1194.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >H · BRING-UP ORDER — wire ONE step, watch the monitor, pass the check, then continue</text>
+<rect x="1790.0" y="1178.0" width="270.0" height="22.0" rx="11" fill="#14302B" stroke="#14302B" stroke-width="1.3" />
+<text x="1925.0" y="1192.0" font-size="8.4" font-weight="700" fill="#D7F2D8" text-anchor="middle" >.\.venv\Scripts\python.exe tools\monitor.py</text>
+<rect x="330.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#F1F4EF" stroke="#C9D8D1" stroke-width="1.2" />
+<rect x="330.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#5B6F69" stroke="none" stroke-width="1" />
+<circle cx="348.0" cy="1230.0" r="10" fill="#5B6F69" stroke="none" stroke-width="1" />
+<text x="348.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >0</text>
+<text x="364.0" y="1229.0" font-size="9.0" font-weight="800" fill="#5B6F69" text-anchor="start" >NOTHING WIRED</text>
+<text x="338.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >USB only; run monitor.</text>
+<text x="338.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Expect: mode=MANUAL,</text>
+<text x="338.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >expander FAULT + DHT_FAULT +</text>
+<text x="338.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >TANK_TEMP_SENSOR_FAULT = normal.</text>
+<rect x="336.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#F4F6F3" stroke="#D5E0DA" stroke-width="1.0" />
+<text x="342.0" y="1362.0" font-size="6.9" font-weight="800" fill="#5B6F69" text-anchor="start" >PASS IF</text>
+<text x="342.0" y="1374.0" font-size="7.8" font-weight="700" fill="#5B6F69" text-anchor="start" >mode=MANUAL · the 3 alarms above are</text>
+<text x="342.0" y="1385.2" font-size="7.8" font-weight="700" fill="#5B6F69" text-anchor="start" >NORMAL</text>
+<rect x="522.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.2" />
+<rect x="522.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<circle cx="540.0" cy="1230.0" r="10" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="540.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >1</text>
+<text x="556.0" y="1229.0" font-size="9.0" font-weight="800" fill="#0B6B4F" text-anchor="start" >ESP32 + RAILS</text>
+<text x="530.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >ESP32 3V3→red rail, GND→blue rail,</text>
+<text x="530.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >bridge top &amp; bottom blue rails,</text>
+<text x="530.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >USB in.</text>
+<text x="530.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >IO_EXPANDER_FAULT is still expected.</text>
+<rect x="528.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#F1F8F4" stroke="#B7D6C9" stroke-width="1.0" />
+<text x="534.0" y="1362.0" font-size="6.9" font-weight="800" fill="#0B6B4F" text-anchor="start" >PASS IF</text>
+<text x="534.0" y="1374.0" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >Boot banner, telemetry every 5 s, help</text>
+<text x="534.0" y="1385.2" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >works</text>
+<rect x="714.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.2" />
+<rect x="714.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<circle cx="732.0" cy="1230.0" r="10" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="732.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >2</text>
+<text x="748.0" y="1229.0" font-size="9.0" font-weight="800" fill="#0B6B4F" text-anchor="start" >MCP23017 + I²C</text>
+<text x="722.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >VCC 3V3, GND, A0–A2→GND,</text>
+<text x="722.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >RESET 10k↑+100nF↓, SDA→GPIO21,</text>
+<text x="722.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >SCL→GPIO22, 4.7k↑ on both.</text>
+<text x="722.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >E_STOP + SUMP alarms now = normal.</text>
+<rect x="720.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#F1F8F4" stroke="#B7D6C9" stroke-width="1.0" />
+<text x="726.0" y="1362.0" font-size="6.9" font-weight="800" fill="#0B6B4F" text-anchor="start" >PASS IF</text>
+<text x="726.0" y="1374.0" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >i2c lists 0x20 · expander: OK</text>
+<rect x="906.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.2" />
+<rect x="906.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<circle cx="924.0" cy="1230.0" r="10" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="924.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >3</text>
+<text x="940.0" y="1229.0" font-size="9.0" font-weight="800" fill="#0B6B4F" text-anchor="start" >E-STOP NC2 + SUMP FLOAT</text>
+<text x="914.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >GPB1 &amp; GPB0 nodes (Recipe A):</text>
+<text x="914.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >10k↑ + 100nF↓ each; E-stop NC2 /</text>
+<text x="914.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >sump float between node and GND.</text>
+<text x="914.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Press E-stop → alarm + return off.</text>
+<rect x="912.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#F1F8F4" stroke="#B7D6C9" stroke-width="1.0" />
+<text x="918.0" y="1362.0" font-size="6.9" font-weight="800" fill="#0B6B4F" text-anchor="start" >PASS IF</text>
+<text x="918.0" y="1374.0" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >estop: OK sump: OK · press E-stop →</text>
+<text x="918.0" y="1385.2" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >E_STOP_ENGAGED + return off</text>
+<rect x="1098.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.2" />
+<rect x="1098.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<circle cx="1116.0" cy="1230.0" r="10" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="1116.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >4</text>
+<text x="1132.0" y="1229.0" font-size="9.0" font-weight="800" fill="#0B6B4F" text-anchor="start" >RAIN FLOAT → GPIO36</text>
+<text x="1106.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Recipe A on GPIO36:</text>
+<text x="1106.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >10k↑ to 3V3 + 100nF↓ to GND;</text>
+<text x="1106.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >float between GPIO36 and GND.</text>
+<text x="1106.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Reconnect → clears after ~5 s.</text>
+<rect x="1104.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#F1F8F4" stroke="#B7D6C9" stroke-width="1.0" />
+<text x="1110.0" y="1362.0" font-size="6.9" font-weight="800" fill="#0B6B4F" text-anchor="start" >PASS IF</text>
+<text x="1110.0" y="1374.0" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >rain: OK · lift float → LOW_RAIN_WATER</text>
+<text x="1110.0" y="1385.2" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >blocks every zone</text>
+<rect x="1290.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.2" />
+<rect x="1290.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<circle cx="1308.0" cy="1230.0" r="10" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="1308.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >5</text>
+<text x="1324.0" y="1229.0" font-size="9.0" font-weight="800" fill="#0B6B4F" text-anchor="start" >16×2 I²C LCD</text>
+<text x="1298.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >GND→GND rail, VCC→3.3V rail FIRST,</text>
+<text x="1298.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >SDA→SDA bus, SCL→SCL bus.</text>
+<text x="1298.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Read the backpack silkscreen!</text>
+<text x="1298.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Blank? contrast pot, run i2c.</text>
+<rect x="1296.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#F1F8F4" stroke="#B7D6C9" stroke-width="1.0" />
+<text x="1302.0" y="1362.0" font-size="6.9" font-weight="800" fill="#0B6B4F" text-anchor="start" >PASS IF</text>
+<text x="1302.0" y="1374.0" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >lcd=0x27 or 0x3F at boot · 5 pages</text>
+<text x="1302.0" y="1385.2" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >rotate every 3 s</text>
+<rect x="1482.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.2" />
+<rect x="1482.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<circle cx="1500.0" cy="1230.0" r="10" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="1500.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >6</text>
+<text x="1516.0" y="1229.0" font-size="9.0" font-weight="800" fill="#0B6B4F" text-anchor="start" >SENSORS</text>
+<text x="1490.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Soil ×4 → GPIO32–35 (10k series</text>
+<text x="1490.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >+ 100nF), IR ×4 → 25–27 &amp; 39,</text>
+<text x="1490.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >DHT11 → GPIO4, DS18B20 → GPIO5.</text>
+<text x="1490.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Soil shows -- ? check 3V3 + 10k.</text>
+<rect x="1488.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#F1F8F4" stroke="#B7D6C9" stroke-width="1.0" />
+<text x="1494.0" y="1362.0" font-size="6.9" font-weight="800" fill="#0B6B4F" text-anchor="start" >PASS IF</text>
+<text x="1494.0" y="1374.0" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >air, tank, soil values appear · DHT +</text>
+<text x="1494.0" y="1385.2" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >TANK faults clear in 6–10 s</text>
+<rect x="1674.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#FFFFFF" stroke="#E0BE7A" stroke-width="1.2" />
+<rect x="1674.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<circle cx="1692.0" cy="1230.0" r="10" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="1692.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >7</text>
+<text x="1708.0" y="1229.0" font-size="9.0" font-weight="800" fill="#0B6B4F" text-anchor="start" >RELAY LOGIC SIDE</text>
+<text x="1682.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >IN1–5 ← GPIO16–19, 23;</text>
+<text x="1682.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >IN6–8 ← GPA0–2; 10k↓ each;</text>
+<text x="1682.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >VCC→+5V buck, GND common.</text>
+<text x="1682.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >NO LOADS yet! Inverted? STOP.</text>
+<rect x="1680.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#F1F8F4" stroke="#B7D6C9" stroke-width="1.0" />
+<text x="1686.0" y="1362.0" font-size="6.9" font-weight="800" fill="#0B6B4F" text-anchor="start" >PASS IF</text>
+<text x="1686.0" y="1374.0" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >no click at reset · run z1 5 → K1 · run</text>
+<text x="1686.0" y="1385.2" font-size="7.8" font-weight="700" fill="#0B6B4F" text-anchor="start" >mist 5 → K5 · pause aerator 60 → K7</text>
+<rect x="1866.0" y="1208.0" width="185.0" height="214.0" rx="9" fill="#FFF3D9" stroke="#E0BE7A" stroke-width="1.2" />
+<rect x="1866.0" y="1208.0" width="185.0" height="4.0" rx="2" fill="#B7781E" stroke="none" stroke-width="1" />
+<circle cx="1884.0" cy="1230.0" r="10" fill="#B7781E" stroke="none" stroke-width="1" />
+<text x="1884.0" y="1233.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle" >8</text>
+<text x="1900.0" y="1229.0" font-size="9.0" font-weight="800" fill="#B7781E" text-anchor="start" >12 V LOADS</text>
+<text x="1900.0" y="1240.0" font-size="7.2" font-weight="700" fill="#B7781E" text-anchor="start" >(screw terminals)</text>
+<text x="1874.0" y="1262.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >F0, E-stop NC1, F2, branch fuses,</text>
+<text x="1874.0" y="1275.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >K1–K7 → pumps / mist / return /</text>
+<text x="1874.0" y="1288.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >aerator, star GND at PSU −.</text>
+<text x="1874.0" y="1301.0" font-size="8.0" font-weight="500" fill="#334A44" text-anchor="start" >Loads in water before power-on.</text>
+<rect x="1872.0" y="1348.0" width="173.0" height="66.0" rx="6" fill="#FFF9EC" stroke="#E0BE7A" stroke-width="1.0" />
+<text x="1878.0" y="1362.0" font-size="6.9" font-weight="800" fill="#B7781E" text-anchor="start" >PASS IF</text>
+<text x="1878.0" y="1374.0" font-size="7.8" font-weight="700" fill="#B7781E" text-anchor="start" >run z1 5 runs Z1 · E-stop kills</text>
+<text x="1878.0" y="1385.2" font-size="7.8" font-weight="700" fill="#B7781E" text-anchor="start" >pumps/mist/return, aerator keeps running</text>
+<text x="24.0" y="1474.0" font-size="8.4" font-weight="600" fill="#5B6F69" text-anchor="start" >Farm Loop · AGRI_SYNC Rev B breadboard blueprint · Sheet 1 of 2 (physical layout) · not to scale — verify with a multimeter · unplug USB + 12 V before changing any wire · power tree and recipes on Sheet 2</text>
+<text x="2076.0" y="1474.0" font-size="8.4" font-weight="800" fill="#5B6F69" text-anchor="end" >BP-05a</text>
+</svg>

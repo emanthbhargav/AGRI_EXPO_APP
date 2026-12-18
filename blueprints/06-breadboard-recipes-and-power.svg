@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1500" viewBox="0 0 2100 1500" role="img" aria-labelledby="title desc">
+<title id="title">Farm Loop — Breadboard Wiring Blueprint (Sheet 2: Schematic, Recipes &amp; Power)</title>
+<desc id="desc">ESP32 pin map, MCP23017 DIP-28 pinout, resistor/capacitor recipes A-F, 12 V load tree with E-stop and aerator fail-safe branch, troubleshooting.</desc>
+<defs>
+<style>text { font-family: Manrope, "Segoe UI", Arial, sans-serif; }</style>
+<marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B6B4F"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6FA5"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B7781E"/></marker>
+<marker id="arrK" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14302B"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="2100.0" height="1500.0" rx="0" fill="#F6F7F2" stroke="none" stroke-width="1" />
+<rect x="0.0" y="0.0" width="2100.0" height="86.0" rx="0" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="0.0" y="86.0" width="2100.0" height="4.0" rx="0" fill="#D99A2B" stroke="none" stroke-width="1" />
+<text x="32.0" y="40.0" font-size="26" font-weight="800" fill="#FFFFFF" text-anchor="start" >FARM LOOP · BREADBOARD WIRING BLUEPRINT — SHEET 2: SCHEMATIC, RECIPES &amp; POWER</text>
+<text x="32.0" y="64.0" font-size="12.4" font-weight="600" fill="#CFE6DD" text-anchor="start" >Rev B AGRI_SYNC · which pin goes where · every resistor and capacitor drawn out · the 12 V load tree that must stay OFF the breadboard</text>
+<rect x="1646.0" y="20.0" width="430.0" height="42.0" rx="21.0" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.3" />
+<text x="1861.0" y="45.1" font-size="11.5" font-weight="800" fill="#B3261E" text-anchor="middle" >⚠ UNPLUG USB + 12 V BEFORE MOVING ANY WIRE</text>
+<rect x="24.0" y="108.0" width="640.0" height="476.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="40.0" y="134.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >1 · ESP32-WROOM-32 PIN MAP — the only pins you use</text>
+<text x="40.0" y="150.0" font-size="8.4" font-weight="600" fill="#5B6F69" text-anchor="start" >Use the silkscreen labels on your DevKit. Unused pins: leave them empty.</text>
+<text x="44.0" y="172.0" font-size="7.8" font-weight="800" fill="#5B6F69" text-anchor="start" >ESP32 PIN</text>
+<text x="132.0" y="172.0" font-size="7.8" font-weight="800" fill="#5B6F69" text-anchor="start" >CONNECT TO</text>
+<text x="398.0" y="172.0" font-size="7.8" font-weight="800" fill="#5B6F69" text-anchor="start" >RESISTOR / CAPACITOR</text>
+<line x1="40.0" y1="178.0" x2="648.0" y2="178.0" stroke="#0B6B4F" stroke-width="1.4" stroke-linecap="round" />
+<rect x="40.0" y="190.0" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="193.0" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.3" />
+<text x="75.0" y="202.6" font-size="7.9" font-weight="800" fill="#C0392B" text-anchor="middle" >3V3</text>
+<text x="114.0" y="203.0" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >+3.3 V red rail (top)</text>
+<text x="398.0" y="203.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >+3.3 V logic supply — from USB on the bench</text>
+<rect x="44.0" y="211.6" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#14302B" stroke-width="1.3" />
+<text x="75.0" y="221.2" font-size="7.9" font-weight="800" fill="#14302B" text-anchor="middle" >GND</text>
+<text x="114.0" y="221.6" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >GND blue rail (top) + bridge to bottom GND rail</text>
+<text x="398.0" y="221.6" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >one common 0 V everywhere</text>
+<rect x="40.0" y="227.2" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="230.2" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="75.0" y="239.8" font-size="7.9" font-weight="800" fill="#1D6FA5" text-anchor="middle" >GPIO21</text>
+<text x="114.0" y="240.2" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >I²C SDA: MCP pin 13 (row 13 L) + LCD SDA</text>
+<text x="398.0" y="240.2" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >4.7 kΩ SDA→3.3 V (once for the bus)</text>
+<rect x="44.0" y="248.8" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="75.0" y="258.4" font-size="7.9" font-weight="800" fill="#1D6FA5" text-anchor="middle" >GPIO22</text>
+<text x="114.0" y="258.8" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >I²C SCL: MCP pin 12 (row 12 L) + LCD SCL</text>
+<text x="398.0" y="258.8" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >4.7 kΩ SCL→3.3 V (once for the bus)</text>
+<rect x="40.0" y="264.4" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="267.4" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="277.0" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO4</text>
+<text x="114.0" y="277.4" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >DHT11 DATA</text>
+<text x="398.0" y="277.4" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ DATA→3.3 V if module lacks one</text>
+<rect x="44.0" y="286.0" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="295.6" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO5</text>
+<text x="114.0" y="296.0" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >DS18B20 DQ (3-wire mode)</text>
+<text x="398.0" y="296.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >4.7 kΩ DQ→3.3 V</text>
+<rect x="40.0" y="301.6" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="304.6" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="314.2" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO16</text>
+<text x="114.0" y="314.6" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >relay IN1 · K1 pump Z1 (row 15)</text>
+<text x="398.0" y="314.6" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ IN1→GND pull-down</text>
+<rect x="44.0" y="323.2" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="332.8" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO17</text>
+<text x="114.0" y="333.2" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >relay IN2 · K2 pump Z2 (row 17)</text>
+<text x="398.0" y="333.2" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ IN2→GND pull-down</text>
+<rect x="40.0" y="338.8" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="341.8" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="351.4" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO18</text>
+<text x="114.0" y="351.8" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >relay IN3 · K3 pump Z3 (row 19)</text>
+<text x="398.0" y="351.8" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ IN3→GND pull-down</text>
+<rect x="44.0" y="360.4" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="370.0" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO19</text>
+<text x="114.0" y="370.4" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >relay IN4 · K4 pump Z4 (row 21)</text>
+<text x="398.0" y="370.4" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ IN4→GND pull-down</text>
+<rect x="40.0" y="376.0" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="379.0" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="388.6" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO23</text>
+<text x="114.0" y="389.0" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >relay IN5 · K5 mist maker (row 23)</text>
+<text x="398.0" y="389.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ IN5→GND pull-down</text>
+<rect x="44.0" y="397.6" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="407.2" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO25</text>
+<text x="114.0" y="407.6" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >IR zone 1 OUT</text>
+<text x="398.0" y="407.6" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >internal pull-up used</text>
+<rect x="40.0" y="413.2" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="416.2" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="425.8" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO26</text>
+<text x="114.0" y="426.2" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >IR zone 2 OUT</text>
+<text x="398.0" y="426.2" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >internal pull-up used</text>
+<rect x="44.0" y="434.8" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="75.0" y="444.4" font-size="7.9" font-weight="800" fill="#0B6B4F" text-anchor="middle" >GPIO27</text>
+<text x="114.0" y="444.8" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >IR zone 3 OUT</text>
+<text x="398.0" y="444.8" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >internal pull-up used</text>
+<rect x="40.0" y="450.4" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="453.4" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="75.0" y="463.0" font-size="7.9" font-weight="800" fill="#1D6FA5" text-anchor="middle" >GPIO32</text>
+<text x="114.0" y="463.4" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >soil Z1 AOUT (off-board)</text>
+<text x="398.0" y="463.4" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ series + 100 nF→GND</text>
+<rect x="44.0" y="472.0" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="75.0" y="481.6" font-size="7.9" font-weight="800" fill="#1D6FA5" text-anchor="middle" >GPIO33</text>
+<text x="114.0" y="482.0" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >soil Z2 AOUT</text>
+<text x="398.0" y="482.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ series + 100 nF→GND</text>
+<rect x="40.0" y="487.6" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="490.6" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="75.0" y="500.2" font-size="7.9" font-weight="800" fill="#1D6FA5" text-anchor="middle" >GPIO34</text>
+<text x="114.0" y="500.6" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >soil Z3 AOUT (input-only)</text>
+<text x="398.0" y="500.6" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ series + 100 nF→GND</text>
+<rect x="44.0" y="509.2" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="75.0" y="518.8" font-size="7.9" font-weight="800" fill="#1D6FA5" text-anchor="middle" >GPIO35</text>
+<text x="114.0" y="519.2" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >soil Z4 AOUT (input-only)</text>
+<text x="398.0" y="519.2" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >10 kΩ series + 100 nF→GND</text>
+<rect x="40.0" y="524.8" width="608.0" height="17.6" rx="3" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<rect x="44.0" y="527.8" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#B7781E" stroke-width="1.3" />
+<text x="75.0" y="537.4" font-size="7.9" font-weight="800" fill="#B7781E" text-anchor="middle" >GPIO36</text>
+<text x="114.0" y="537.8" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >rain cistern float node (input-only)</text>
+<text x="398.0" y="537.8" font-size="8.2" font-weight="600" fill="#8C5A2B" text-anchor="start" >10 kΩ→3.3 V + 100 nF→GND — MANDATORY</text>
+<rect x="44.0" y="546.4" width="62.0" height="13.5" rx="4" fill="#FFFFFF" stroke="#B7781E" stroke-width="1.3" />
+<text x="75.0" y="556.0" font-size="7.9" font-weight="800" fill="#B7781E" text-anchor="middle" >GPIO39</text>
+<text x="114.0" y="556.4" font-size="8.5" font-weight="700" fill="#334A44" text-anchor="start" >IR zone 4 OUT (input-only)</text>
+<text x="398.0" y="556.4" font-size="8.2" font-weight="600" fill="#8C5A2B" text-anchor="start" >10 kΩ→3.3 V + 100 nF→GND — MANDATORY</text>
+<rect x="40.0" y="566.0" width="608.0" height="8.0" rx="0" fill="none" stroke="none" stroke-width="1" />
+<text x="40.0" y="574.0" font-size="8.2" font-weight="800" fill="#C0392B" text-anchor="start" >NEVER USE: GPIO 0, 2, 12, 13, 14, 15 (boot/strapping) · GPIO 1, 3 (USB serial) · GPIO 6–11 (flash).  GPIO34–39 are input-only.</text>
+<rect x="680.0" y="108.0" width="630.0" height="476.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="696.0" y="134.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >2 · MCP23017 DIP-28 PINOUT &amp; SETTINGS (0x20)</text>
+<text x="696.0" y="150.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >A0 = A1 = A2 = GND → 0x20 · RESET never floating · VDD 3.3 V only · pins shown as on the breadboard (pin 1 top-left)</text>
+<rect x="950.0" y="168.0" width="90.0" height="396.0" rx="6" fill="#2E3D38" stroke="#1B2623" stroke-width="1.5" />
+<circle cx="995.0" cy="168.0" r="6" fill="#FFFFFF" stroke="#1B2623" stroke-width="1" />
+<text x="970.0" y="366.0" font-size="8.6" font-weight="800" fill="#D5E4DC" text-anchor="middle" transform="rotate(-90 970 366.0)">MCP23017 · 0x20</text>
+<line x1="934.0" y1="193.0" x2="950.0" y2="193.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="196.0" font-size="8.3" font-weight="800" fill="#8C5A2B" text-anchor="end" >1 · GPB0 → sump float node</text>
+<line x1="934.0" y1="219.4" x2="950.0" y2="219.4" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="222.4" font-size="8.3" font-weight="800" fill="#C0392B" text-anchor="end" >2 · GPB1 → E-stop NC2 node</text>
+<line x1="934.0" y1="245.8" x2="950.0" y2="245.8" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="248.8" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="end" >3 · GPB2 n/c</text>
+<line x1="934.0" y1="272.2" x2="950.0" y2="272.2" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="275.2" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="end" >4 · GPB3 n/c</text>
+<line x1="934.0" y1="298.6" x2="950.0" y2="298.6" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="301.6" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="end" >5 · GPB4 n/c</text>
+<line x1="934.0" y1="325.0" x2="950.0" y2="325.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="328.0" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="end" >6 · GPB5 n/c</text>
+<line x1="934.0" y1="351.4" x2="950.0" y2="351.4" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="354.4" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="end" >7 · GPB6 n/c</text>
+<line x1="934.0" y1="377.8" x2="950.0" y2="377.8" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="380.8" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="end" >8 · GPB7 n/c</text>
+<line x1="934.0" y1="404.2" x2="950.0" y2="404.2" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="407.2" font-size="8.3" font-weight="800" fill="#C0392B" text-anchor="end" >9 · VDD → +3.3 V · 100 nF + 10 µF → GND</text>
+<line x1="934.0" y1="430.6" x2="950.0" y2="430.6" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="433.6" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="end" >10 · VSS → GND</text>
+<line x1="934.0" y1="457.0" x2="950.0" y2="457.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="460.0" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="end" >11 · NC leave empty</text>
+<line x1="934.0" y1="483.4" x2="950.0" y2="483.4" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="486.4" font-size="8.3" font-weight="800" fill="#1D6FA5" text-anchor="end" >12 · SCL → GPIO22 (+ LCD SCL)</text>
+<line x1="934.0" y1="509.8" x2="950.0" y2="509.8" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="512.8" font-size="8.3" font-weight="800" fill="#1D6FA5" text-anchor="end" >13 · SDA → GPIO21 (+ LCD SDA)</text>
+<line x1="934.0" y1="536.2" x2="950.0" y2="536.2" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="928.0" y="539.2" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="end" >14 · NC leave empty</text>
+<line x1="1040.0" y1="193.0" x2="1056.0" y2="193.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="196.0" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="start" >28 · GPA7 n/c</text>
+<line x1="1040.0" y1="219.4" x2="1056.0" y2="219.4" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="222.4" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="start" >27 · GPA6 n/c</text>
+<line x1="1040.0" y1="245.8" x2="1056.0" y2="245.8" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="248.8" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="start" >26 · GPA5 n/c</text>
+<line x1="1040.0" y1="272.2" x2="1056.0" y2="272.2" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="275.2" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="start" >25 · GPA4 n/c</text>
+<line x1="1040.0" y1="298.6" x2="1056.0" y2="298.6" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="301.6" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="start" >24 · GPA3 n/c</text>
+<line x1="1040.0" y1="325.0" x2="1056.0" y2="325.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="328.0" font-size="8.3" font-weight="800" fill="#8C5A2B" text-anchor="start" >23 · GPA2 → relay IN8 (row 29)</text>
+<line x1="1040.0" y1="351.4" x2="1056.0" y2="351.4" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="354.4" font-size="8.3" font-weight="800" fill="#8C5A2B" text-anchor="start" >22 · GPA1 → relay IN7 (row 27)</text>
+<line x1="1040.0" y1="377.8" x2="1056.0" y2="377.8" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="380.8" font-size="8.3" font-weight="800" fill="#8C5A2B" text-anchor="start" >21 · GPA0 → relay IN6 (row 25)</text>
+<line x1="1040.0" y1="404.2" x2="1056.0" y2="404.2" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="407.2" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="start" >20 · NC leave empty</text>
+<line x1="1040.0" y1="430.6" x2="1056.0" y2="430.6" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="433.6" font-size="8.3" font-weight="500" fill="#5B6F69" text-anchor="start" >19 · NC leave empty</text>
+<line x1="1040.0" y1="457.0" x2="1056.0" y2="457.0" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="460.0" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >18 · RESET → 10 kΩ→3.3 V + 100 nF→GND</text>
+<line x1="1040.0" y1="483.4" x2="1056.0" y2="483.4" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="486.4" font-size="8.3" font-weight="700" fill="#14302B" text-anchor="start" >17 · A2 → GND</text>
+<line x1="1040.0" y1="509.8" x2="1056.0" y2="509.8" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="512.8" font-size="8.3" font-weight="700" fill="#14302B" text-anchor="start" >16 · A1 → GND</text>
+<line x1="1040.0" y1="536.2" x2="1056.0" y2="536.2" stroke="#8FA39B" stroke-width="2.4" stroke-linecap="round" />
+<text x="1062.0" y="539.2" font-size="8.3" font-weight="700" fill="#14302B" text-anchor="start" >15 · A0 → GND</text>
+<rect x="24.0" y="594.0" width="1286.0" height="840.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="40.0" y="622.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >3 · THE FIVE RECIPES — every resistor and capacitor drawn out</text>
+<text x="40.0" y="638.0" font-size="8.3" font-weight="600" fill="#5B6F69" text-anchor="start" >Recipe letters match the “five recipes” list on Sheet 1. ● = joined node. Plain crossing = not joined. Switch symbols are drawn open; switches are wired closed-to-GND when OK.</text>
+<rect x="38.0" y="650.0" width="409.0" height="360.0" rx="10" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.2" />
+<text x="52.0" y="672.0" font-size="11.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >A · SWITCH INPUT  (×3)</text>
+<text x="52.0" y="687.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >SUMP float → GPB0 · E-STOP NC2 → GPB1 · RAIN float → GPIO36</text>
+<line x1="68.0" y1="716.0" x2="338.0" y2="716.0" stroke="#C0392B" stroke-width="2.2" stroke-linecap="round" />
+<text x="70.0" y="711.0" font-size="7.8" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail</text>
+<line x1="134.0" y1="716.0" x2="134.0" y2="738.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="134.0" y1="768.0" x2="134.0" y2="790.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="129.5" y="738.0" width="9.0" height="30.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="144.0" y="756.1" font-size="8.6" font-weight="700" fill="#8C5A2B" text-anchor="start" >10 kΩ</text>
+<circle cx="134.0" cy="790.0" r="3.4" fill="#14302B" stroke="none" stroke-width="1" />
+<line x1="134.0" y1="790.0" x2="134.0" y2="832.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="134.0" y1="838.0" x2="134.0" y2="880.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="125.5" y1="832.0" x2="142.5" y2="832.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="125.5" y1="838.0" x2="142.5" y2="838.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="147.0" y="838.1" font-size="8.6" font-weight="700" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<line x1="68.0" y1="880.0" x2="338.0" y2="880.0" stroke="#14302B" stroke-width="2.2" stroke-linecap="round" />
+<text x="70.0" y="894.0" font-size="7.8" font-weight="800" fill="#14302B" text-anchor="start" >GND rail</text>
+<line x1="134.0" y1="790.0" x2="160.0" y2="790.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<line x1="160.0" y1="790.0" x2="164.0" y2="790.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<circle cx="164.0" cy="790.0" r="2.0" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<circle cx="226.0" cy="790.0" r="2.0" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<line x1="165.0" y1="789.0" x2="227.0" y2="779.0" stroke="#14302B" stroke-width="1.7" stroke-linecap="round" />
+<line x1="226.0" y1="790.0" x2="230.0" y2="790.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<text x="195.0" y="774.0" font-size="7.8" font-weight="800" fill="#8C5A2B" text-anchor="middle" >float / NC2 switch</text>
+<text x="195.0" y="805.0" font-size="7.2" font-weight="700" fill="#5B6F69" text-anchor="middle" >closed to GND = OK</text>
+<line x1="230.0" y1="790.0" x2="260.0" y2="790.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<rect x="260.0" y="778.0" width="176.0" height="24.0" rx="12.0" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="348.0" y="793.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >→ GPB0 · GPB1 · GPIO36</text>
+<text x="52.0" y="922.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• 10 kΩ holds the pin HIGH (3.3 V). Closed switch pulls it LOW (GND) = OK.</text>
+<text x="52.0" y="937.5" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Open switch / cut wire / unplugged → HIGH = alarm. That is the fail-safe.</text>
+<text x="52.0" y="953.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Float switch: closed when the float is UP (water OK).</text>
+<text x="52.0" y="968.5" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• E-stop NC2: closed when released, open when pressed or latched.</text>
+<text x="52.0" y="984.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Every one of the three gets its own 10 kΩ, 100 nF and switch to GND.</text>
+<rect x="458.0" y="650.0" width="409.0" height="360.0" rx="10" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.2" />
+<text x="472.0" y="672.0" font-size="11.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >B · SOIL ANALOG INPUT  (×4)</text>
+<text x="472.0" y="687.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >Z1→GPIO32 · Z2→GPIO33 · Z3→GPIO34 · Z4→GPIO35</text>
+<rect x="484.0" y="728.0" width="88.0" height="112.0" rx="8" fill="#E3F0FA" stroke="#1D6FA5" stroke-width="1.5" />
+<text x="528.0" y="756.0" font-size="8.0" font-weight="800" fill="#1D6FA5" text-anchor="middle" >SOIL PROBE</text>
+<text x="528.0" y="770.0" font-size="7.4" font-weight="600" fill="#1D6FA5" text-anchor="middle" >capacitive</text>
+<text x="528.0" y="784.0" font-size="8.0" font-weight="800" fill="#1D6FA5" text-anchor="middle" >Z1 … Z4</text>
+<text x="528.0" y="818.0" font-size="7.2" font-weight="700" fill="#C0392B" text-anchor="middle" >3.3 V only</text>
+<text x="534.0" y="740.0" font-size="6.8" font-weight="800" fill="#C0392B" text-anchor="start" >VCC</text>
+<text x="534.0" y="836.0" font-size="6.8" font-weight="800" fill="#14302B" text-anchor="start" >GND</text>
+<text x="567.0" y="789.0" font-size="6.8" font-weight="800" fill="#1D6FA5" text-anchor="end" >AOUT</text>
+<line x1="528.0" y1="728.0" x2="528.0" y2="716.0" stroke="#C0392B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="474.0" y1="716.0" x2="734.0" y2="716.0" stroke="#C0392B" stroke-width="2.2" stroke-linecap="round" />
+<text x="476.0" y="711.0" font-size="7.8" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail</text>
+<line x1="528.0" y1="840.0" x2="528.0" y2="888.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="474.0" y1="888.0" x2="734.0" y2="888.0" stroke="#14302B" stroke-width="2.2" stroke-linecap="round" />
+<text x="476.0" y="902.0" font-size="7.8" font-weight="800" fill="#14302B" text-anchor="start" >GND rail</text>
+<line x1="572.0" y1="789.0" x2="625.0" y2="789.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="657.0" y1="789.0" x2="710.0" y2="789.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="625.0" y="784.5" width="32.0" height="9.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="641.0" y="777.0" font-size="8.4" font-weight="800" fill="#8C5A2B" text-anchor="middle" >10 kΩ  in series</text>
+<circle cx="710.0" cy="789.0" r="3.4" fill="#14302B" stroke="none" stroke-width="1" />
+<line x1="710.0" y1="789.0" x2="710.0" y2="835.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="710.0" y1="841.5" x2="710.0" y2="888.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="701.5" y1="835.5" x2="718.5" y2="835.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="701.5" y1="841.5" x2="718.5" y2="841.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="722.0" y="841.5" font-size="8.4" font-weight="700" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<rect x="744.0" y="777.0" width="106.0" height="24.0" rx="12.0" fill="#E3F0FA" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="797.0" y="792.0" font-size="8.2" font-weight="800" fill="#1D6FA5" text-anchor="middle" >→ GPIO 32–35</text>
+<line x1="710.0" y1="789.0" x2="744.0" y2="789.0" stroke="#14302B" stroke-width="1.8" stroke-linecap="round" />
+<text x="472.0" y="922.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• 10 kΩ is IN SERIES in the signal wire — not to GND, not to 3.3 V.</text>
+<text x="472.0" y="937.5" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• 100 nF goes from the ESP32 pin to GND (one per zone) to filter noise.</text>
+<text x="472.0" y="953.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Probe VCC (red/+ wire) must be 3.3 V — never 5 V. Label probes Z1…Z4.</text>
+<text x="472.0" y="968.5" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Soil reads “--” → check 3.3 V, the series resistor, raw 500–4000.</text>
+<text x="472.0" y="984.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Calibrate later: cal 1 &lt;dry_raw&gt; &lt;wet_raw&gt; · separation ≥ 300 counts.</text>
+<rect x="878.0" y="650.0" width="409.0" height="360.0" rx="10" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.2" />
+<text x="892.0" y="672.0" font-size="11.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >C · I²C BUS  (SDA / SCL)</text>
+<text x="892.0" y="687.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >GPIO21 = SDA · GPIO22 = SCL · one bus, three devices</text>
+<line x1="904.0" y1="718.0" x2="1262.0" y2="718.0" stroke="#C0392B" stroke-width="2.2" stroke-linecap="round" />
+<text x="906.0" y="713.0" font-size="7.8" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail — pull up to 3.3 V ONLY, never 5 V</text>
+<rect x="894.0" y="761.0" width="44.0" height="22.0" rx="11.0" fill="#E3F0FA" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="916.0" y="775.0" font-size="8.4" font-weight="800" fill="#1D6FA5" text-anchor="middle" >SDA</text>
+<rect x="894.0" y="799.0" width="44.0" height="22.0" rx="11.0" fill="#E3F0FA" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="916.0" y="813.0" font-size="8.4" font-weight="800" fill="#1D6FA5" text-anchor="middle" >SCL</text>
+<line x1="938.0" y1="772.0" x2="1262.0" y2="772.0" stroke="#1D6FA5" stroke-width="2.4" stroke-linecap="round" />
+<line x1="938.0" y1="810.0" x2="1262.0" y2="810.0" stroke="#1D6FA5" stroke-width="2.4" stroke-linecap="round" />
+<text x="950.0" y="764.0" font-size="7.9" font-weight="700" fill="#1D6FA5" text-anchor="start" >ESP32 GPIO21 · MCP pin 13 (row 13) · LCD SDA</text>
+<text x="950.0" y="802.0" font-size="7.9" font-weight="700" fill="#1D6FA5" text-anchor="start" >ESP32 GPIO22 · MCP pin 12 (row 12) · LCD SCL</text>
+<line x1="1178.0" y1="718.0" x2="1178.0" y2="732.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1178.0" y1="758.0" x2="1178.0" y2="772.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="1173.5" y="732.0" width="9.0" height="26.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="1189.0" y="747.0" font-size="8.2" font-weight="800" fill="#8C5A2B" text-anchor="start" >4.7 kΩ</text>
+<circle cx="1178.0" cy="772.0" r="3.4" fill="#1D6FA5" stroke="none" stroke-width="1" />
+<line x1="1234.0" y1="718.0" x2="1234.0" y2="751.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1234.0" y1="777.0" x2="1234.0" y2="810.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="1229.5" y="751.0" width="9.0" height="26.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<circle cx="1234.0" cy="810.0" r="3.4" fill="#1D6FA5" stroke="none" stroke-width="1" />
+<text x="1230.0" y="794.0" font-size="8.2" font-weight="800" fill="#8C5A2B" text-anchor="end" >4.7 kΩ</text>
+<text x="892.0" y="922.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Both lines idle HIGH: one 4.7 kΩ pull-up on each to 3.3 V.</text>
+<text x="892.0" y="937.5" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Skip the pair only if both modules visibly have pull-ups onboard.</text>
+<text x="892.0" y="953.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• On the breadboard: SDA = row 13 left half · SCL = row 12 left half.</text>
+<text x="892.0" y="968.5" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• LCD VCC goes to 3.3 V first; its SDA/SCL must never be pulled to 5 V.</text>
+<text x="892.0" y="984.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Confirm the bus with the i2c command: MCP 0x20 and LCD 0x27/0x3F.</text>
+<rect x="38.0" y="1022.0" width="409.0" height="412.0" rx="10" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.2" />
+<text x="52.0" y="1044.0" font-size="11.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >D · RELAY INPUT  (×8)</text>
+<text x="52.0" y="1059.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >active-high board · 10 kΩ pull-down keeps every relay OFF at boot</text>
+<rect x="58.0" y="1095.0" width="150.0" height="26.0" rx="13.0" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="133.0" y="1111.0" font-size="8.2" font-weight="800" fill="#0B6B4F" text-anchor="middle" >ESP32 or MCP pin</text>
+<line x1="208.0" y1="1108.0" x2="302.0" y2="1108.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="270.0" cy="1108.0" r="3.4" fill="#14302B" stroke="none" stroke-width="1" />
+<rect x="320.0" y="1074.0" width="110.0" height="68.0" rx="8" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.6" />
+<text x="375.0" y="1098.0" font-size="7.6" font-weight="800" fill="#0B6B4F" text-anchor="middle" >RELAY BOARD</text>
+<text x="375.0" y="1114.0" font-size="9.4" font-weight="800" fill="#0B6B4F" text-anchor="middle" >IN1 … IN8</text>
+<text x="375.0" y="1130.0" font-size="7.4" font-weight="700" fill="#0B6B4F" text-anchor="middle" >active HIGH</text>
+<line x1="302.0" y1="1108.0" x2="320.0" y2="1108.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="270.0" y1="1108.0" x2="270.0" y2="1133.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="270.0" y1="1161.0" x2="270.0" y2="1186.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="265.5" y="1133.0" width="9.0" height="28.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="280.0" y="1150.0" font-size="8.4" font-weight="700" fill="#8C5A2B" text-anchor="start" >10 kΩ pull-down</text>
+<line x1="228.0" y1="1186.0" x2="312.0" y2="1186.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<circle cx="270.0" cy="1186.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<text x="270.0" y="1200.0" font-size="7.6" font-weight="800" fill="#14302B" text-anchor="middle" >GND</text>
+<text x="52.0" y="1236.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• HIGH at INx = relay energised (click) · LOW = OFF. Active-high board only.</text>
+<text x="52.0" y="1251.2" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Reset state: IN1–IN8 all LOW → K1–K6, K8 open; K7 NC closed → aerator runs.</text>
+<text x="52.0" y="1266.4" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• IN1–IN5 ← GPIO16, 17, 18, 19, 23 · IN6–IN8 ← MCP GPA0, GPA1, GPA2.</text>
+<text x="52.0" y="1281.6" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• One 10 kΩ from every INx to GND (8 total; Sheet 1 rows 15–30).</text>
+<text x="52.0" y="1296.8" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >• Coil power: VCC / JD-VCC → bottom +5 V rail from the 12 V→5 V buck</text>
+<text x="52.0" y="1312.0" font-size="8.2" font-weight="600" fill="#334A44" text-anchor="start" >   (via F1 2 A). Relay GND → bottom GND rail. ESP32 stays on USB (JP1 open).</text>
+<text x="52.0" y="1327.2" font-size="8.2" font-weight="800" fill="#C0392B" text-anchor="start" >• Clicks when the command is OFF → active-low board: STOP, connect no loads.</text>
+<rect x="52.0" y="1368.0" width="381.0" height="52.0" rx="7" fill="#FFF3D9" stroke="#B7781E" stroke-width="1.2" />
+<text x="62.0" y="1385.0" font-size="8.0" font-weight="800" fill="#8C5A2B" text-anchor="start" >Test at step 7 (no loads):  run z1 5 → K1 clicks 5 s · run mist 5 → K5</text>
+<text x="62.0" y="1400.0" font-size="8.0" font-weight="800" fill="#8C5A2B" text-anchor="start" >maint then pause aerator 60 → K7 energises · exit-maint → releases</text>
+<text x="62.0" y="1414.0" font-size="7.8" font-weight="600" fill="#8C5A2B" text-anchor="start" >run is rejected while a hard alarm is active — clear earlier steps first.</text>
+<rect x="458.0" y="1022.0" width="409.0" height="412.0" rx="10" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.2" />
+<text x="472.0" y="1044.0" font-size="11.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >E · PULL-UPS FOR DS18B20 &amp; DHT11</text>
+<text x="472.0" y="1059.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >both sit beside the ESP32 (off-board) — not on the main board</text>
+<rect x="480.0" y="1100.0" width="86.0" height="96.0" rx="8" fill="#E3F0FA" stroke="#1D6FA5" stroke-width="1.5" />
+<text x="523.0" y="1124.0" font-size="8.4" font-weight="800" fill="#1D6FA5" text-anchor="middle" >DS18B20</text>
+<text x="523.0" y="1140.0" font-size="7.4" font-weight="600" fill="#1D6FA5" text-anchor="middle" >waterproof</text>
+<text x="523.0" y="1154.0" font-size="7.4" font-weight="600" fill="#1D6FA5" text-anchor="middle" >3-wire mode</text>
+<text x="523.0" y="1168.0" font-size="6.8" font-weight="700" fill="#1D6FA5" text-anchor="middle" >VDD · DQ · GND</text>
+<text x="562.0" y="1116.5" font-size="6.6" font-weight="800" fill="#C0392B" text-anchor="end" >VDD</text>
+<text x="562.0" y="1150.5" font-size="6.6" font-weight="800" fill="#0B6B4F" text-anchor="end" >DQ</text>
+<text x="562.0" y="1184.5" font-size="6.6" font-weight="800" fill="#14302B" text-anchor="end" >GND</text>
+<line x1="572.0" y1="1088.0" x2="850.0" y2="1088.0" stroke="#C0392B" stroke-width="2.0" stroke-linecap="round" />
+<text x="574.0" y="1084.0" font-size="7.4" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail</text>
+<polyline points="566.0,1114.0 576.0,1114.0 576.0,1088.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="576.0" cy="1088.0" r="2.8" fill="#C0392B" stroke="none" stroke-width="1" />
+<line x1="566.0" y1="1148.0" x2="758.0" y2="1148.0" stroke="#0B6B4F" stroke-width="2.0" stroke-linecap="round" />
+<text x="574.0" y="1162.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >→ GPIO5</text>
+<line x1="566.0" y1="1182.0" x2="758.0" y2="1182.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="574.0" y="1196.0" font-size="7.4" font-weight="800" fill="#14302B" text-anchor="start" >→ GND rail</text>
+<line x1="684.0" y1="1088.0" x2="684.0" y2="1105.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="684.0" y1="1131.0" x2="684.0" y2="1148.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="679.5" y="1105.0" width="9.0" height="26.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="693.0" y="1121.0" font-size="8.2" font-weight="700" fill="#8C5A2B" text-anchor="start" >4.7 kΩ</text>
+<circle cx="684.0" cy="1148.0" r="3.2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="480.0" y="1236.0" width="86.0" height="96.0" rx="8" fill="#E3F0FA" stroke="#1D6FA5" stroke-width="1.5" />
+<text x="523.0" y="1262.0" font-size="8.4" font-weight="800" fill="#1D6FA5" text-anchor="middle" >DHT11</text>
+<text x="523.0" y="1278.0" font-size="7.4" font-weight="600" fill="#1D6FA5" text-anchor="middle" >module</text>
+<text x="523.0" y="1292.0" font-size="6.8" font-weight="700" fill="#1D6FA5" text-anchor="middle" >DATA · VCC</text>
+<text x="523.0" y="1304.0" font-size="6.8" font-weight="700" fill="#1D6FA5" text-anchor="middle" >· GND</text>
+<text x="562.0" y="1288.5" font-size="6.6" font-weight="800" fill="#C0392B" text-anchor="end" >VCC</text>
+<text x="562.0" y="1254.5" font-size="6.6" font-weight="800" fill="#0B6B4F" text-anchor="end" >DATA</text>
+<text x="562.0" y="1320.5" font-size="6.6" font-weight="800" fill="#14302B" text-anchor="end" >GND</text>
+<line x1="572.0" y1="1222.0" x2="850.0" y2="1222.0" stroke="#C0392B" stroke-width="2.0" stroke-linecap="round" />
+<text x="574.0" y="1218.0" font-size="7.4" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V rail</text>
+<polyline points="566.0,1286.0 576.0,1286.0 576.0,1222.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="566.0" y1="1252.0" x2="758.0" y2="1252.0" stroke="#0B6B4F" stroke-width="2.0" stroke-linecap="round" />
+<text x="574.0" y="1266.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >→ GPIO4</text>
+<line x1="566.0" y1="1318.0" x2="758.0" y2="1318.0" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="574.0" y="1332.0" font-size="7.4" font-weight="800" fill="#14302B" text-anchor="start" >→ GND rail</text>
+<line x1="684.0" y1="1222.0" x2="684.0" y2="1225.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="684.0" y1="1249.0" x2="684.0" y2="1252.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="679.5" y="1225.0" width="9.0" height="24.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="693.0" y="1240.0" font-size="8.2" font-weight="700" fill="#8C5A2B" text-anchor="start" >10 kΩ</text>
+<circle cx="684.0" cy="1252.0" r="3.2" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<text x="780.0" y="1252.0" font-size="7.0" font-weight="700" fill="#5B6F69" text-anchor="start" >if the module</text>
+<text x="780.0" y="1262.0" font-size="7.0" font-weight="700" fill="#5B6F69" text-anchor="start" >has none</text>
+<text x="472.0" y="1354.0" font-size="8.0" font-weight="600" fill="#334A44" text-anchor="start" >• DS18B20 is 3-wire (not parasite): VDD 3.3 V, GND, DQ on GPIO5.</text>
+<text x="472.0" y="1368.6" font-size="8.0" font-weight="600" fill="#334A44" text-anchor="start" >• 4.7 kΩ between DQ and 3.3 V — 10 kΩ is not enough here.</text>
+<text x="472.0" y="1383.2" font-size="8.0" font-weight="600" fill="#334A44" text-anchor="start" >• Optional 100 nF across the probe VDD–GND settles TANK_TEMP_SENSOR_FAULT.</text>
+<text x="472.0" y="1397.8" font-size="8.0" font-weight="600" fill="#334A44" text-anchor="start" >• DHT11: VCC 3.3 V, DATA on GPIO4, 10 kΩ DATA→3.3 V only if the module lacks one.</text>
+<text x="472.0" y="1412.4" font-size="8.0" font-weight="600" fill="#334A44" text-anchor="start" >• Faults clear after 3 good readings (~6–10 s); air/tank values then appear.</text>
+<rect x="878.0" y="1022.0" width="409.0" height="412.0" rx="10" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.2" />
+<text x="892.0" y="1044.0" font-size="11.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >F · MCP23017 SUPPORT + LCD PINS</text>
+<text x="892.0" y="1059.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >RESET, supply decoupling, address pins and the LCD backpack</text>
+<text x="894.0" y="1084.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="start" >RESET · pin 18 (row 11 right)</text>
+<line x1="900.0" y1="1100.0" x2="1058.0" y2="1100.0" stroke="#C0392B" stroke-width="1.9" stroke-linecap="round" />
+<text x="902.0" y="1096.0" font-size="6.9" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V</text>
+<line x1="944.0" y1="1100.0" x2="944.0" y2="1113.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="944.0" y1="1135.0" x2="944.0" y2="1148.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<rect x="939.5" y="1113.0" width="9.0" height="22.0" rx="1.2" fill="#FFFFFF" stroke="#14302B" stroke-width="1.5" />
+<text x="953.0" y="1126.0" font-size="7.8" font-weight="800" fill="#8C5A2B" text-anchor="start" >10 kΩ</text>
+<circle cx="944.0" cy="1148.0" r="3.0" fill="#14302B" stroke="none" stroke-width="1" />
+<line x1="944.0" y1="1148.0" x2="944.0" y2="1166.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="944.0" y1="1171.5" x2="944.0" y2="1190.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="935.5" y1="1166.5" x2="952.5" y2="1166.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="935.5" y1="1171.5" x2="952.5" y2="1171.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="955.0" y="1184.0" font-size="7.8" font-weight="800" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<line x1="900.0" y1="1190.0" x2="1058.0" y2="1190.0" stroke="#14302B" stroke-width="1.9" stroke-linecap="round" />
+<text x="902.0" y="1202.0" font-size="6.9" font-weight="800" fill="#14302B" text-anchor="start" >GND</text>
+<line x1="944.0" y1="1148.0" x2="974.0" y2="1148.0" stroke="#14302B" stroke-width="1.6" stroke-linecap="round" />
+<rect x="974.0" y="1138.0" width="84.0" height="20.0" rx="10.0" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.3" />
+<text x="1016.0" y="1150.8" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >→ pin 18</text>
+<text x="982.0" y="1202.0" font-size="7.2" font-weight="800" fill="#C0392B" text-anchor="start" >never leave it floating!</text>
+<text x="1078.0" y="1084.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="start" >SUPPLY · VDD 9 / VSS 10</text>
+<line x1="1078.0" y1="1100.0" x2="1272.0" y2="1100.0" stroke="#C0392B" stroke-width="1.9" stroke-linecap="round" />
+<line x1="1078.0" y1="1170.0" x2="1272.0" y2="1170.0" stroke="#14302B" stroke-width="1.9" stroke-linecap="round" />
+<text x="1080.0" y="1096.0" font-size="6.9" font-weight="800" fill="#C0392B" text-anchor="start" >+3.3 V</text>
+<text x="1080.0" y="1182.0" font-size="6.9" font-weight="800" fill="#14302B" text-anchor="start" >GND</text>
+<line x1="1118.0" y1="1100.0" x2="1118.0" y2="1132.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1118.0" y1="1137.5" x2="1118.0" y2="1170.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1109.5" y1="1132.5" x2="1126.5" y2="1132.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="1109.5" y1="1137.5" x2="1126.5" y2="1137.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1130.0" y="1139.0" font-size="7.6" font-weight="800" fill="#8C5A2B" text-anchor="start" >100 nF</text>
+<line x1="1200.0" y1="1100.0" x2="1200.0" y2="1132.5" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1200.0" y1="1137.5" x2="1200.0" y2="1170.0" stroke="#14302B" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1191.5" y1="1132.5" x2="1208.5" y2="1132.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<line x1="1191.5" y1="1137.5" x2="1208.5" y2="1137.5" stroke="#14302B" stroke-width="2.0" stroke-linecap="round" />
+<text x="1190.0" y="1126.0" font-size="8" font-weight="800" fill="#C0392B" text-anchor="start" >+</text>
+<text x="1212.0" y="1139.0" font-size="7.6" font-weight="800" fill="#8C5A2B" text-anchor="start" >10 µF</text>
+<text x="894.0" y="1212.0" font-size="8.0" font-weight="800" fill="#14302B" text-anchor="start" >A0 (pin 15) · A1 (pin 16) · A2 (pin 17) → all three to GND = address 0x20</text>
+<line x1="892.0" y1="1222.0" x2="1273.0" y2="1222.0" stroke="#C9D8D1" stroke-width="1.0" stroke-linecap="round" />
+<text x="894.0" y="1242.0" font-size="8.6" font-weight="800" fill="#1D6FA5" text-anchor="start" >LCD 16×2 I²C backpack — read its silkscreen, pin order varies!</text>
+<rect x="896.0" y="1253.0" width="36.0" height="15.0" rx="4" fill="#FFFFFF" stroke="#14302B" stroke-width="1.3" />
+<text x="914.0" y="1263.3" font-size="7.8" font-weight="800" fill="#14302B" text-anchor="middle" >GND</text>
+<text x="940.0" y="1265.0" font-size="8.3" font-weight="700" fill="#334A44" text-anchor="start" >→ GND rail</text>
+<rect x="896.0" y="1271.0" width="36.0" height="15.0" rx="4" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.3" />
+<text x="914.0" y="1281.3" font-size="7.8" font-weight="800" fill="#C0392B" text-anchor="middle" >VCC</text>
+<text x="940.0" y="1283.0" font-size="8.3" font-weight="700" fill="#334A44" text-anchor="start" >→ +3.3 V rail FIRST (ask before trying 5 V)</text>
+<rect x="896.0" y="1289.0" width="36.0" height="15.0" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="914.0" y="1299.3" font-size="7.8" font-weight="800" fill="#1D6FA5" text-anchor="middle" >SDA</text>
+<text x="940.0" y="1301.0" font-size="8.3" font-weight="700" fill="#334A44" text-anchor="start" >→ GPIO21 · SDA bus (row 13 left)</text>
+<rect x="896.0" y="1307.0" width="36.0" height="15.0" rx="4" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.3" />
+<text x="914.0" y="1317.3" font-size="7.8" font-weight="800" fill="#1D6FA5" text-anchor="middle" >SCL</text>
+<text x="940.0" y="1319.0" font-size="8.3" font-weight="700" fill="#334A44" text-anchor="start" >→ GPIO22 · SCL bus (row 12 left)</text>
+<text x="894.0" y="1358.0" font-size="8.1" font-weight="600" fill="#334A44" text-anchor="start" >• Address 0x27 or 0x3F — run the i2c command to confirm.</text>
+<text x="894.0" y="1372.6" font-size="8.1" font-weight="600" fill="#334A44" text-anchor="start" >• Boot line should show lcd=0x27 (or 0x3F); 5 pages rotate every 3 s.</text>
+<text x="894.0" y="1387.2" font-size="8.1" font-weight="600" fill="#334A44" text-anchor="start" >• Blank? turn the contrast pot, check address, SDA/SCL swap and 3.3 V.</text>
+<text x="894.0" y="1401.8" font-size="8.1" font-weight="700" fill="#C0392B" text-anchor="start" >• SDA / SCL must never be pulled above 3.3 V.</text>
+<rect x="1326.0" y="108.0" width="750.0" height="800.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="1342.0" y="134.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >4 · 12 V POWER TREE &amp; LOADS — screw terminals only, NEVER the breadboard</text>
+<text x="1342.0" y="150.0" font-size="8.2" font-weight="600" fill="#5B6F69" text-anchor="start" >E-stop NC1 cuts pump / mist / return in hardware · aerator branch stays hot (fail-safe) · star ground at PSU −</text>
+<rect x="1342.0" y="168.0" width="150.0" height="52.0" rx="8" fill="#FDEBE9" stroke="#C0392B" stroke-width="1.6" />
+<text x="1417.0" y="189.0" font-size="8.8" font-weight="800" fill="#C0392B" text-anchor="middle" >12 V SELV ADAPTER</text>
+<text x="1417.0" y="205.0" font-size="7.4" font-weight="600" fill="#C0392B" text-anchor="middle" >≥5 A / 8 A · 230 V outside box</text>
+<line x1="1492.0" y1="194.0" x2="1520.0" y2="194.0" stroke="#C0392B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrR)"/>
+<rect x="1524.0" y="176.0" width="82.0" height="36.0" rx="7" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.6" />
+<text x="1565.0" y="192.0" font-size="8.8" font-weight="800" fill="#14302B" text-anchor="middle" >F0 8 A</text>
+<text x="1565.0" y="204.0" font-size="7.0" font-weight="600" fill="#5B6F69" text-anchor="middle" >slow-blow</text>
+<line x1="1606.0" y1="194.0" x2="1636.0" y2="194.0" stroke="#C0392B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrR)"/>
+<circle cx="1664.0" cy="194.0" r="22" fill="#FDEBE9" stroke="#C0392B" stroke-width="2.0" />
+<text x="1664.0" y="192.0" font-size="8.0" font-weight="800" fill="#C0392B" text-anchor="middle" >+12 V</text>
+<text x="1664.0" y="204.0" font-size="7.0" font-weight="700" fill="#C0392B" text-anchor="middle" >node</text>
+<line x1="1664.0" y1="216.0" x2="1664.0" y2="462.0" stroke="#C0392B" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="1664.0" cy="264.0" r="3.4" fill="#C0392B" stroke="none" stroke-width="1" />
+<line x1="1664.0" y1="264.0" x2="1722.0" y2="264.0" stroke="#B7781E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrA)"/>
+<rect x="1724.0" y="245.0" width="74.0" height="38.0" rx="7" fill="#FFF3D9" stroke="#B7781E" stroke-width="1.6" />
+<text x="1761.0" y="262.0" font-size="8.6" font-weight="800" fill="#8C5A2B" text-anchor="middle" >F8 2 A</text>
+<text x="1761.0" y="274.0" font-size="6.9" font-weight="700" fill="#8C5A2B" text-anchor="middle" >always hot</text>
+<line x1="1798.0" y1="264.0" x2="1826.0" y2="264.0" stroke="#B7781E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrA)"/>
+<rect x="1830.0" y="234.0" width="228.0" height="64.0" rx="9" fill="#FFF3D9" stroke="#B7781E" stroke-width="2.0" />
+<text x="1842.0" y="252.0" font-size="8.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >K7 (IN7 · GPA1) · COM – NC → AERATOR +</text>
+<text x="1842.0" y="267.0" font-size="7.8" font-weight="700" fill="#8C5A2B" text-anchor="start" >always hot — NOT cut by E-stop NC1</text>
+<text x="1842.0" y="281.0" font-size="7.8" font-weight="700" fill="#8C5A2B" text-anchor="start" >de-energised = NC closed = aerator RUNS</text>
+<text x="1842.0" y="293.0" font-size="7.4" font-weight="600" fill="#8C5A2B" text-anchor="start" >E-stop / reset / fault / power loss → runs</text>
+<circle cx="1664.0" cy="336.0" r="3.4" fill="#C0392B" stroke="none" stroke-width="1" />
+<line x1="1664.0" y1="336.0" x2="1722.0" y2="336.0" stroke="#C0392B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrR)"/>
+<rect x="1724.0" y="312.0" width="150.0" height="48.0" rx="8" fill="#FDEBE9" stroke="#C0392B" stroke-width="1.8" />
+<text x="1799.0" y="330.0" font-size="8.6" font-weight="800" fill="#C0392B" text-anchor="middle" >E-STOP · NC1</text>
+<text x="1799.0" y="343.0" font-size="7.0" font-weight="700" fill="#C0392B" text-anchor="middle" >pressed = open = bus dead</text>
+<text x="1799.0" y="353.0" font-size="6.8" font-weight="600" fill="#C0392B" text-anchor="middle" >twist / pull to release</text>
+<line x1="1874.0" y1="336.0" x2="1894.0" y2="336.0" stroke="#C0392B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrR)"/>
+<rect x="1896.0" y="318.0" width="78.0" height="36.0" rx="7" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.6" />
+<text x="1935.0" y="334.0" font-size="8.6" font-weight="800" fill="#14302B" text-anchor="middle" >F2 5 A</text>
+<text x="1935.0" y="346.0" font-size="6.9" font-weight="600" fill="#5B6F69" text-anchor="middle" >bus fuse</text>
+<polyline points="1974.0,336.0 2012.0,336.0 2012.0,386.0" fill="none" stroke="#C0392B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1342.0" y="372.0" width="718.0" height="28.0" rx="8" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.8" />
+<text x="1701.0" y="390.0" font-size="8.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >+12 V SWITCHED LOAD BUS — after E-stop NC1</text>
+<circle cx="2012.0" cy="386.0" r="3.2" fill="#C0392B" stroke="none" stroke-width="1" />
+<line x1="1664.0" y1="372.0" x2="1664.0" y2="462.0" stroke="#C0392B" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="1664.0" cy="450.0" r="3.4" fill="#C0392B" stroke="none" stroke-width="1" />
+<line x1="1664.0" y1="450.0" x2="1722.0" y2="450.0" stroke="#C0392B" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrR)"/>
+<rect x="1724.0" y="432.0" width="74.0" height="36.0" rx="7" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.5" />
+<text x="1761.0" y="449.0" font-size="8.4" font-weight="800" fill="#14302B" text-anchor="middle" >F1 2 A</text>
+<text x="1761.0" y="460.0" font-size="6.8" font-weight="600" fill="#5B6F69" text-anchor="middle" >buck input</text>
+<line x1="1798.0" y1="450.0" x2="1820.0" y2="450.0" stroke="#1D6FA5" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrB)"/>
+<rect x="1822.0" y="412.0" width="236.0" height="76.0" rx="9" fill="#E3F0FA" stroke="#1D6FA5" stroke-width="1.8" />
+<text x="1834.0" y="430.0" font-size="8.8" font-weight="800" fill="#1D6FA5" text-anchor="start" >12 V → 5 V BUCK  (≥5 A)</text>
+<text x="1834.0" y="445.0" font-size="7.6" font-weight="700" fill="#1D6FA5" text-anchor="start" >tap before E-stop NC1 (always hot)</text>
+<text x="1834.0" y="459.0" font-size="7.5" font-weight="600" fill="#1D6FA5" text-anchor="start" >470 µF out · 100 µF at relay board</text>
+<text x="1834.0" y="474.0" font-size="7.8" font-weight="800" fill="#B7781E" text-anchor="start" >+5 V rail → relay VCC / JD-VCC (coils only)</text>
+<line x1="1358.0" y1="400.0" x2="1358.0" y2="518.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<line x1="1358.0" y1="518.0" x2="1370.0" y2="518.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<circle cx="1358.0" cy="400.0" r="2.6" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="1372.0" y="504.0" width="72.0" height="28.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1408.0" y="521.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >F3 1 A</text>
+<line x1="1444.0" y1="518.0" x2="1462.0" y2="518.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1464.0" y="503.0" width="100.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1470.0" y="516.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >K1 · IN1</text>
+<text x="1470.0" y="527.0" font-size="6.9" font-weight="600" fill="#5B6F69" text-anchor="start" >← GPIO16</text>
+<line x1="1564.0" y1="518.0" x2="1582.0" y2="518.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1584.0" y="503.0" width="194.0" height="30.0" rx="6" fill="#F4F8FB" stroke="#1D6FA5" stroke-width="1.2" />
+<text x="1590.0" y="516.0" font-size="7.8" font-weight="800" fill="#1D6FA5" text-anchor="start" >Pump Z1 · irrigation</text>
+<text x="1590.0" y="527.0" font-size="6.7" font-weight="600" fill="#5B6F69" text-anchor="start" >COM ← fuse · NO contact · “−” → star GND</text>
+<line x1="1358.0" y1="400.0" x2="1358.0" y2="558.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<line x1="1358.0" y1="558.0" x2="1370.0" y2="558.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<circle cx="1358.0" cy="400.0" r="2.6" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="1372.0" y="544.0" width="72.0" height="28.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1408.0" y="561.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >F4 1 A</text>
+<line x1="1444.0" y1="558.0" x2="1462.0" y2="558.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1464.0" y="543.0" width="100.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1470.0" y="556.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >K2 · IN2</text>
+<text x="1470.0" y="567.0" font-size="6.9" font-weight="600" fill="#5B6F69" text-anchor="start" >← GPIO17</text>
+<line x1="1564.0" y1="558.0" x2="1582.0" y2="558.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1584.0" y="543.0" width="194.0" height="30.0" rx="6" fill="#F4F8FB" stroke="#1D6FA5" stroke-width="1.2" />
+<text x="1590.0" y="556.0" font-size="7.8" font-weight="800" fill="#1D6FA5" text-anchor="start" >Pump Z2 · irrigation</text>
+<text x="1590.0" y="567.0" font-size="6.7" font-weight="600" fill="#5B6F69" text-anchor="start" >COM ← fuse · NO contact · “−” → star GND</text>
+<line x1="1358.0" y1="400.0" x2="1358.0" y2="598.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<line x1="1358.0" y1="598.0" x2="1370.0" y2="598.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<circle cx="1358.0" cy="400.0" r="2.6" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="1372.0" y="584.0" width="72.0" height="28.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1408.0" y="601.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >F5 1 A</text>
+<line x1="1444.0" y1="598.0" x2="1462.0" y2="598.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1464.0" y="583.0" width="100.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1470.0" y="596.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >K3 · IN3</text>
+<text x="1470.0" y="607.0" font-size="6.9" font-weight="600" fill="#5B6F69" text-anchor="start" >← GPIO18</text>
+<line x1="1564.0" y1="598.0" x2="1582.0" y2="598.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1584.0" y="583.0" width="194.0" height="30.0" rx="6" fill="#F4F8FB" stroke="#1D6FA5" stroke-width="1.2" />
+<text x="1590.0" y="596.0" font-size="7.8" font-weight="800" fill="#1D6FA5" text-anchor="start" >Pump Z3 · irrigation</text>
+<text x="1590.0" y="607.0" font-size="6.7" font-weight="600" fill="#5B6F69" text-anchor="start" >COM ← fuse · NO contact · “−” → star GND</text>
+<line x1="1358.0" y1="400.0" x2="1358.0" y2="638.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<line x1="1358.0" y1="638.0" x2="1370.0" y2="638.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<circle cx="1358.0" cy="400.0" r="2.6" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="1372.0" y="624.0" width="72.0" height="28.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1408.0" y="641.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >F6 1 A</text>
+<line x1="1444.0" y1="638.0" x2="1462.0" y2="638.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1464.0" y="623.0" width="100.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1470.0" y="636.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >K4 · IN4</text>
+<text x="1470.0" y="647.0" font-size="6.9" font-weight="600" fill="#5B6F69" text-anchor="start" >← GPIO19</text>
+<line x1="1564.0" y1="638.0" x2="1582.0" y2="638.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1584.0" y="623.0" width="194.0" height="30.0" rx="6" fill="#F4F8FB" stroke="#1D6FA5" stroke-width="1.2" />
+<text x="1590.0" y="636.0" font-size="7.8" font-weight="800" fill="#1D6FA5" text-anchor="start" >Pump Z4 · irrigation</text>
+<text x="1590.0" y="647.0" font-size="6.7" font-weight="600" fill="#5B6F69" text-anchor="start" >COM ← fuse · NO contact · “−” → star GND</text>
+<line x1="1358.0" y1="400.0" x2="1358.0" y2="678.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<line x1="1358.0" y1="678.0" x2="1370.0" y2="678.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<circle cx="1358.0" cy="400.0" r="2.6" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="1372.0" y="664.0" width="72.0" height="28.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1408.0" y="681.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >F9 1.5 A</text>
+<line x1="1444.0" y1="678.0" x2="1462.0" y2="678.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1464.0" y="663.0" width="100.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1470.0" y="676.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >K5 · IN5</text>
+<text x="1470.0" y="687.0" font-size="6.9" font-weight="600" fill="#5B6F69" text-anchor="start" >← GPIO23</text>
+<line x1="1564.0" y1="678.0" x2="1582.0" y2="678.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1584.0" y="663.0" width="194.0" height="30.0" rx="6" fill="#F4F8FB" stroke="#1D6FA5" stroke-width="1.2" />
+<text x="1590.0" y="676.0" font-size="7.8" font-weight="800" fill="#1D6FA5" text-anchor="start" >Mist maker</text>
+<text x="1590.0" y="687.0" font-size="6.7" font-weight="600" fill="#5B6F69" text-anchor="start" >COM ← fuse · NO contact · “−” → star GND</text>
+<line x1="1358.0" y1="400.0" x2="1358.0" y2="718.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<line x1="1358.0" y1="718.0" x2="1370.0" y2="718.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" />
+<circle cx="1358.0" cy="400.0" r="2.6" fill="#0B6B4F" stroke="none" stroke-width="1" />
+<rect x="1372.0" y="704.0" width="72.0" height="28.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1408.0" y="721.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="middle" >F7 1 A</text>
+<line x1="1444.0" y1="718.0" x2="1462.0" y2="718.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1464.0" y="703.0" width="100.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.4" />
+<text x="1470.0" y="716.0" font-size="7.8" font-weight="800" fill="#0B6B4F" text-anchor="start" >K6 · IN6</text>
+<text x="1470.0" y="727.0" font-size="6.9" font-weight="600" fill="#5B6F69" text-anchor="start" >← GPA0</text>
+<line x1="1564.0" y1="718.0" x2="1582.0" y2="718.0" stroke="#0B6B4F" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrG)"/>
+<rect x="1584.0" y="703.0" width="194.0" height="30.0" rx="6" fill="#F4F8FB" stroke="#1D6FA5" stroke-width="1.2" />
+<text x="1590.0" y="716.0" font-size="7.8" font-weight="800" fill="#1D6FA5" text-anchor="start" >Return pump</text>
+<text x="1590.0" y="727.0" font-size="6.7" font-weight="600" fill="#5B6F69" text-anchor="start" >COM ← fuse · NO contact · “−” → star GND</text>
+<rect x="1790.0" y="504.0" width="268.0" height="232.0" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.1" />
+<text x="1802.0" y="524.0" font-size="8.4" font-weight="800" fill="#0B6B4F" text-anchor="start" >LOAD RULES</text>
+<text x="1802.0" y="541.0" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >• Contact: COM ← branch fuse, NO → load +</text>
+<text x="1802.0" y="555.4" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >  (K7 uses NC so the aerator runs at rest).</text>
+<text x="1802.0" y="569.8" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >• Load − goes to STAR GND (PSU −) only.</text>
+<text x="1802.0" y="584.2" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >• K1–K6, K8 open at reset. K7 closed at reset.</text>
+<text x="1802.0" y="598.6" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >• Loads in water before power-on; prime pumps;</text>
+<text x="1802.0" y="613.0" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >  check for leaks before leaving it running.</text>
+<text x="1802.0" y="627.4" font-size="7.9" font-weight="700" fill="#C0392B" text-anchor="start" >• Do NOT connect loads until steps 2–7 pass.</text>
+<text x="1802.0" y="641.8" font-size="7.9" font-weight="700" fill="#334A44" text-anchor="start" >• 12 V never touches the breadboard rails.</text>
+<text x="1372.0" y="754.0" font-size="8.0" font-weight="700" fill="#5B6F69" text-anchor="start" >K8 (IN8 · MCP GPA2) = spare · unused in Rev B</text>
+<rect x="1342.0" y="770.0" width="718.0" height="92.0" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.1" />
+<text x="1356.0" y="790.0" font-size="8.1" font-weight="800" fill="#14302B" text-anchor="start" >★ STAR GND = PSU negative. Pump / mist / aerator “−”, buck IN−/OUT−, relay GND and ESP32 GND all return here.</text>
+<text x="1356.0" y="807.0" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >Fuses on the + side, as close to the source as possible; branch fuses right at the bus.</text>
+<text x="1356.0" y="824.0" font-size="7.9" font-weight="800" fill="#C0392B" text-anchor="start" >Never connect 230 V mains inside the box — use a certified 12 V SELV adapter.</text>
+<text x="1356.0" y="841.0" font-size="7.9" font-weight="600" fill="#334A44" text-anchor="start" >If measured total &gt; 65 W, use a 12 V 10 A adapter and re-fuse.</text>
+<rect x="1326.0" y="920.0" width="750.0" height="514.0" rx="14" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5" />
+<text x="1342.0" y="946.0" font-size="13.5" font-weight="800" fill="#0B6B4F" text-anchor="start" >5 · IF IT DOESN&#x27;T WORK — 30-SECOND TROUBLESHOOTING</text>
+<text x="1342.0" y="962.0" font-size="8.3" font-weight="600" fill="#5B6F69" text-anchor="start" >Work down the list; fix the wiring with USB + 12 V unplugged, then re-test the same step.</text>
+<text x="1346.0" y="982.0" font-size="7.6" font-weight="800" fill="#5B6F69" text-anchor="start" >SYMPTOM</text>
+<text x="1600.0" y="982.0" font-size="7.6" font-weight="800" fill="#5B6F69" text-anchor="start" >LIKELY CAUSE → FIX</text>
+<line x1="1342.0" y1="987.0" x2="2060.0" y2="987.0" stroke="#0B6B4F" stroke-width="1.3" stroke-linecap="round" />
+<rect x="1340.0" y="1000.0" width="720.0" height="32.6" rx="5" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<text x="1346.0" y="1014.0" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >IO_EXPANDER_FAULT stays</text>
+<text x="1600.0" y="1014.0" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >MCP wiring: VCC 3.3 V, GND, A0–A2→GND, RESET 10 kΩ→3.3 V, SDA 21, SCL 22, 4.7 kΩ</text>
+<text x="1600.0" y="1025.8" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >pull-ups. Run i2c — must list 0x20.</text>
+<text x="1346.0" y="1050.6" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >E_STOP_ENGAGED / SUMP_LOW won&#x27;t</text>
+<text x="1346.0" y="1062.4" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >clear</text>
+<text x="1600.0" y="1050.6" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >GPB1 / GPB0 must be pulled LOW through a closed switch to GND. Open wire or open</text>
+<text x="1600.0" y="1062.4" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >switch reads HIGH = alarm (intended).</text>
+<rect x="1340.0" y="1073.2" width="720.0" height="32.6" rx="5" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<text x="1346.0" y="1087.2" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >LOW_RAIN_WATER with float up</text>
+<text x="1600.0" y="1087.2" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >Float on the wrong contact, or open circuit. Check continuity across the two float</text>
+<text x="1600.0" y="1099.0" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >wires while the float is up.</text>
+<text x="1346.0" y="1123.8" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >LCD blank / no lcd= at boot</text>
+<text x="1600.0" y="1123.8" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >Run i2c; check 0x27/0x3F (override in secrets.py), contrast pot, SDA/SCL swapped,</text>
+<text x="1600.0" y="1135.6" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >VCC 3.3 V.</text>
+<rect x="1340.0" y="1146.4" width="720.0" height="20.8" rx="5" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<text x="1346.0" y="1160.4" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >DHT_FAULT won&#x27;t clear</text>
+<text x="1600.0" y="1160.4" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >DHT11 VCC 3.3 V, DATA on GPIO4, 10 kΩ pull-up. Clears after 3 good reads (~6 s).</text>
+<text x="1346.0" y="1185.2" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >TANK_TEMP_SENSOR_FAULT</text>
+<text x="1600.0" y="1185.2" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >DS18B20 3-wire (not parasite): VDD 3.3 V, GND, DQ on GPIO5, 4.7 kΩ DQ→3.3 V.</text>
+<rect x="1340.0" y="1196.0" width="720.0" height="32.6" rx="5" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<text x="1346.0" y="1210.0" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >Soil shows “--”</text>
+<text x="1600.0" y="1210.0" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >Probe 3.3 V, capacitive, 10 kΩ series to GPIO, 100 nF to GND. Raw 500–4000,</text>
+<text x="1600.0" y="1221.8" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >calibration separation ≥ 300.</text>
+<text x="1346.0" y="1246.6" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >Relay clicks opposite to command</text>
+<text x="1600.0" y="1246.6" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >Active-low board, not active-high. STOP — tell the author; driver.active_high +</text>
+<text x="1600.0" y="1258.4" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >pull-ups must change before loads.</text>
+<rect x="1340.0" y="1269.2" width="720.0" height="32.6" rx="5" fill="#F4F8FB" stroke="none" stroke-width="1" />
+<text x="1346.0" y="1283.2" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >ESP32 resets / Wi-Fi garbles on</text>
+<text x="1346.0" y="1295.0" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >relay switch</text>
+<text x="1600.0" y="1283.2" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >5 V sagging: buck undersized or no bulk caps. Separate 5 V ≥5 A buck, 470 µF at</text>
+<text x="1600.0" y="1295.0" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >output, 100 µF at relay board.</text>
+<text x="1346.0" y="1319.8" font-size="8.3" font-weight="800" fill="#14302B" text-anchor="start" >COM port busy / monitor is silent</text>
+<text x="1600.0" y="1319.8" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >Close any other monitor or IDE using the port, use a data USB cable, check the</text>
+<text x="1600.0" y="1331.6" font-size="8.3" font-weight="600" fill="#334A44" text-anchor="start" >CP210x driver (tools/board_doctor.py).</text>
+<rect x="1342.0" y="1360.0" width="718.0" height="60.0" rx="8" fill="#FFF3D9" stroke="#B7781E" stroke-width="1.2" />
+<text x="1356.0" y="1378.0" font-size="8.4" font-weight="800" fill="#8C5A2B" text-anchor="start" >STOP &amp; ASK THE AUTHOR —</text>
+<text x="1356.0" y="1393.0" font-size="7.9" font-weight="600" fill="#8C5A2B" text-anchor="start" >• Relay board is active-low (clicks opposite) · LCD only lights at 5 V · IO_EXPANDER_FAULT persists after all 5 checks.</text>
+<text x="1356.0" y="1408.0" font-size="7.9" font-weight="600" fill="#8C5A2B" text-anchor="start" >• Anything in the 12 V tree you are not 100% sure about — especially E-stop NC1/NC2 identification and fuse placement.</text>
+<text x="24.0" y="1474.0" font-size="8.4" font-weight="600" fill="#5B6F69" text-anchor="start" >Farm Loop · AGRI_SYNC Rev B breadboard blueprint · Sheet 2 of 2 (schematic, recipes &amp; power tree) · not to scale — verify with a multimeter · physical placement on Sheet 1</text>
+<text x="2076.0" y="1474.0" font-size="8.4" font-weight="800" fill="#5B6F69" text-anchor="end" >BP-05b</text>
+</svg>

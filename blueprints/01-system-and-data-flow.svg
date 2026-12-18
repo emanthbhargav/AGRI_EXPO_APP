@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Farm Loop — BP-01 System and Data Flow</title>
+  <desc id="desc">Field loops, Rev B controller, MQTT broker, bridge worker, Supabase, and Flutter app with authority and command path.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2F5D52"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1D6FA5"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B7781E"/>
+    </marker>
+    <marker id="arrowDanger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/>
+    </marker>
+    <style>
+      text { font-family: Manrope, "Segoe UI", Arial, sans-serif; fill: #14302B; }
+      .h1 { font-size: 28px; font-weight: 800; fill: #FFFFFF; letter-spacing: .4px; }
+      .hsub { font-size: 13px; font-weight: 600; fill: #CFE6DD; }
+      .zone-title { font-size: 15px; font-weight: 800; fill: #0B6B4F; letter-spacing: .3px; }
+      .zone-sub { font-size: 11.5px; font-weight: 500; fill: #4E625C; }
+      .card-title { font-size: 12.5px; font-weight: 800; fill: #0B6B4F; }
+      .box-title { font-size: 12px; font-weight: 800; fill: #14302B; }
+      .box-text { font-size: 10.5px; font-weight: 500; fill: #334A44; }
+      .small { font-size: 10px; font-weight: 500; fill: #4E625C; }
+      .tiny { font-size: 9px; font-weight: 600; fill: #5B6F69; }
+      .badge { font-size: 11px; font-weight: 800; fill: #FFFFFF; }
+      .num { font-size: 11px; font-weight: 800; fill: #FFFFFF; }
+      .flow-label { font-size: 9.5px; font-weight: 700; fill: #1D6FA5; }
+      .rule { font-size: 10.5px; font-weight: 600; fill: #14302B; }
+    </style>
+  </defs>
+
+  <!-- canvas -->
+  <rect width="1600" height="1000" fill="#F6F7F2"/>
+
+  <!-- header -->
+  <rect x="0" y="0" width="1600" height="86" fill="#0B6B4F"/>
+  <rect x="0" y="86" width="1600" height="4" fill="#D99A2B"/>
+  <text x="34" y="40" class="h1">FARM LOOP — SYSTEM &amp; DATA FLOW</text>
+  <text x="34" y="64" class="hsub">BP-01  ·  H0 vertical slice inside the commercial target architecture  ·  contract schema 1  ·  not to scale</text>
+  <rect x="1218" y="22" width="150" height="40" rx="20" fill="#0E7C7B" stroke="#7FD1C8"/>
+  <text x="1293" y="47" text-anchor="middle" class="hsub" style="fill:#FFFFFF;font-weight:800">EDGE OWNS SAFETY</text>
+  <rect x="1384" y="22" width="180" height="40" rx="20" fill="#14302B" stroke="#7A9B90"/>
+  <text x="1474" y="47" text-anchor="middle" class="hsub" style="fill:#FFFFFF;font-weight:700">FREE TIERS ONLY — H0</text>
+
+  <!-- field zone -->
+  <rect x="28" y="108" width="602" height="804" rx="16" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5"/>
+  <text x="50" y="140" class="zone-title">FIELD — FARM LOOP MODEL FARM</text>
+  <text x="50" y="159" class="zone-sub">Three material loops + control unit Rev B. The ESP32 enforces limits even when the cloud is unreachable.</text>
+
+  <!-- loop 1 -->
+  <rect x="46" y="174" width="566" height="164" rx="12" fill="#F4F8FB" stroke="#B9D4E6"/>
+  <text x="62" y="196" class="card-title">1 · WATER LOOP — rain to soil</text>
+  <rect x="62" y="216" width="112" height="50" rx="8" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <text x="118" y="237" text-anchor="middle" class="box-title">Roof/funnel</text>
+  <text x="118" y="253" text-anchor="middle" class="box-text">rain collector</text>
+  <line x1="174" y1="241" x2="192" y2="241" stroke="#1D6FA5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="196" y="216" width="124" height="50" rx="8" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <text x="258" y="237" text-anchor="middle" class="box-title">Leaf screen +</text>
+  <text x="258" y="253" text-anchor="middle" class="box-text">first-flush diverter</text>
+  <line x1="320" y1="241" x2="338" y2="241" stroke="#1D6FA5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="342" y="212" width="128" height="58" rx="8" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.5"/>
+  <text x="406" y="230" text-anchor="middle" class="box-title">Covered cistern</text>
+  <text x="406" y="245" text-anchor="middle" class="box-text">S-RAIN float at low mark</text>
+  <text x="406" y="260" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">open/broken = LOW_WATER</text>
+  <line x1="470" y1="241" x2="490" y2="241" stroke="#1D6FA5" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="480" y="212" text-anchor="middle" class="flow-label">K1–K4</text>
+  <rect x="492" y="214" width="104" height="54" rx="8" fill="#EFE5D8" stroke="#8C5A2B" stroke-width="1.5"/>
+  <text x="544" y="235" text-anchor="middle" class="box-title">Soil beds 1–4</text>
+  <text x="544" y="251" text-anchor="middle" class="box-text">S-SOIL-1..4 + drip</text>
+  <text x="64" y="292" class="small">First flush discards the dirtiest initial rain. Low rain blocks <tspan style="font-weight:800;fill:#B3261E">all</tspan> irrigation, auto and manual.</text>
+  <rect x="62" y="304" width="230" height="22" rx="11" fill="#E8F1FA" stroke="#1D6FA5"/>
+  <text x="177" y="319" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">Soil-bed runoff stays out of the fish circuit</text>
+
+  <!-- loop 2 -->
+  <rect x="46" y="350" width="566" height="250" rx="12" fill="#F2FAF7" stroke="#A9D6C5"/>
+  <text x="62" y="373" class="card-title">2 · FISH-TO-CROP LOOP — model fish only</text>
+  <rect x="384" y="358" width="212" height="20" rx="10" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="490" y="372" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">NOT A LIVE-LIFE-SUPPORT SYSTEM</text>
+
+  <rect x="62" y="394" width="128" height="62" rx="8" fill="#DDEEF9" stroke="#1D6FA5" stroke-width="1.5"/>
+  <text x="126" y="414" text-anchor="middle" class="box-title">Fish tank</text>
+  <text x="126" y="429" text-anchor="middle" class="box-text">DS18B20 → S-TANK</text>
+  <text x="126" y="444" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">model fish only</text>
+  <line x1="190" y1="424" x2="212" y2="424" stroke="#0B6B4F" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="214" y="398" width="96" height="54" rx="8" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.5"/>
+  <text x="262" y="419" text-anchor="middle" class="box-title">Solids</text>
+  <text x="262" y="434" text-anchor="middle" class="box-title">filter</text>
+  <line x1="310" y1="424" x2="330" y2="424" stroke="#0B6B4F" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="332" y="398" width="96" height="54" rx="8" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.5"/>
+  <text x="380" y="419" text-anchor="middle" class="box-title">Biofilter</text>
+  <text x="380" y="437" text-anchor="middle" class="box-text">media</text>
+  <line x1="428" y1="424" x2="448" y2="424" stroke="#0B6B4F" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="450" y="394" width="148" height="62" rx="8" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.5"/>
+  <text x="524" y="416" text-anchor="middle" class="box-title">Aquaponic grow bed</text>
+  <text x="524" y="432" text-anchor="middle" class="box-text">plant uptake · trimmings</text>
+  <text x="524" y="446" text-anchor="middle" class="tiny">to compost (manual)</text>
+
+  <rect x="70" y="498" width="148" height="48" rx="8" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.5"/>
+  <text x="144" y="517" text-anchor="middle" class="box-title">K7 aerator — NC</text>
+  <text x="144" y="533" text-anchor="middle" class="box-text">ON when de-energised</text>
+  <line x1="144" y1="498" x2="144" y2="458" stroke="#1D6FA5" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowBlue)"/>
+  <text x="152" y="482" class="tiny" style="fill:#1D6FA5">air</text>
+
+  <rect x="468" y="500" width="128" height="48" rx="8" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.5"/>
+  <text x="532" y="519" text-anchor="middle" class="box-title">Sump</text>
+  <text x="532" y="535" text-anchor="middle" class="box-text">S-SUMP float at low mark</text>
+  <line x1="532" y1="456" x2="532" y2="498" stroke="#0B6B4F" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="542" y="482" class="tiny">overflow</text>
+
+  <path d="M 468 524 H 448 V 568 H 206 V 430 H 194" fill="none" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <rect x="264" y="557" width="166" height="20" rx="10" fill="#0B6B4F"/>
+  <text x="347" y="571" text-anchor="middle" class="tiny" style="fill:#FFFFFF;font-weight:800">K6 return pump (MCP GPA0)</text>
+  <text x="62" y="591" class="tiny">Return defaults ON; blocked by S-SUMP low, E-stop or expander fault. No rain→fish top-up, ever.</text>
+
+  <!-- loop 3 -->
+  <rect x="46" y="610" width="566" height="132" rx="12" fill="#FBF6EE" stroke="#D9BE99"/>
+  <text x="62" y="632" class="card-title" style="fill:#8C5A2B">3 · WASTE-TO-SOIL LOOP — manual composting</text>
+  <rect x="62" y="646" width="164" height="46" rx="8" fill="#FFFFFF" stroke="#8C5A2B" stroke-width="1.5"/>
+  <text x="144" y="665" text-anchor="middle" class="box-title">Plant trimmings +</text>
+  <text x="144" y="681" text-anchor="middle" class="box-text">settled solids</text>
+  <line x1="226" y1="669" x2="248" y2="669" stroke="#B7781E" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <rect x="250" y="646" width="164" height="46" rx="8" fill="#F3E4CE" stroke="#8C5A2B" stroke-width="1.5"/>
+  <text x="332" y="665" text-anchor="middle" class="box-title">Compost / worm bin</text>
+  <text x="332" y="681" text-anchor="middle" class="box-text">safely composted</text>
+  <line x1="414" y1="669" x2="436" y2="669" stroke="#B7781E" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <rect x="438" y="646" width="158" height="46" rx="8" fill="#EFE5D8" stroke="#8C5A2B" stroke-width="1.5"/>
+  <text x="517" y="665" text-anchor="middle" class="box-title">Soil beds 1–4</text>
+  <text x="517" y="681" text-anchor="middle" class="box-text">finished compost, manual</text>
+  <text x="62" y="718" class="small">Never raw solids or manure into the fish tank or soil bed. Compost path is unautomated and has no sensor or valve.</text>
+  <text x="62" y="733" class="small">Soil-bed water is not returned to the fish loop.</text>
+
+  <!-- controller summary -->
+  <rect x="46" y="752" width="566" height="144" rx="12" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="62" y="776" class="card-title">CONTROL UNIT REV B — safety and automation run here</text>
+  <rect x="62" y="786" width="152" height="36" rx="8" fill="#FFFFFF" stroke="#0B6B4F"/>
+  <text x="138" y="801" text-anchor="middle" class="box-title">ESP32-WROOM-32</text>
+  <text x="138" y="815" text-anchor="middle" class="tiny">GPIO direct: K1–K5, sensors</text>
+  <rect x="224" y="786" width="146" height="36" rx="8" fill="#FFFFFF" stroke="#0B6B4F"/>
+  <text x="297" y="801" text-anchor="middle" class="box-title">MCP23017 · 0x20</text>
+  <text x="297" y="815" text-anchor="middle" class="tiny">GPA0–2 out · GPB0–1 in</text>
+  <rect x="380" y="786" width="216" height="36" rx="8" fill="#FFFFFF" stroke="#0B6B4F"/>
+  <text x="488" y="801" text-anchor="middle" class="box-title">8-ch active-high driver K1–K8</text>
+  <text x="488" y="815" text-anchor="middle" class="tiny">10 kΩ pulldowns · K7 wired NC</text>
+  <rect x="62" y="832" width="534" height="24" rx="6" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="329" y="848" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">E-STOP 2NC: NC1 cuts K1–K6 + mist bus · K7 aerator on separate always-hot fused branch stays ON · NC2 senses</text>
+  <text x="62" y="868" class="small" style="font-weight:700">Limits: auto max 8 s · manual max 60 s · cooldown 300 s · daily cap 360 s per zone</text>
+  <text x="62" y="884" class="small" style="font-weight:700">Mist: RH 55/65 · max 30 s · cooldown 60 s · cmd TTL 30 s · unsynced clock rejects commands</text>
+
+  <!-- authority boundary -->
+  <line x1="648" y1="108" x2="648" y2="912" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="10 7"/>
+  <rect x="628" y="384" width="40" height="356" rx="10" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="648" y="562" text-anchor="middle" transform="rotate(-90 648 562)" class="badge" style="fill:#B3261E;letter-spacing:.6px">EDGE AUTHORITY — safety · automation · TTL · interlocks</text>
+
+  <!-- cloud + app zone -->
+  <rect x="668" y="108" width="904" height="804" rx="16" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5"/>
+  <text x="690" y="140" class="zone-title">CLOUD + APP — managed services, free tiers for H0</text>
+  <text x="690" y="159" class="zone-sub">The app never connects to MQTT. Commands are online-only, bounded, idempotent and expire after 30 s.</text>
+
+  <!-- broker -->
+  <rect x="700" y="174" width="330" height="164" rx="12" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.8"/>
+  <text x="718" y="198" class="box-title" style="fill:#1D6FA5">MANAGED MQTT BROKER · TLS 8883</text>
+  <text x="718" y="220" class="box-text">Topics: farmloop/v1/sites/{site_id}/devices/{device_id}/</text>
+  <text x="718" y="237" class="box-text">state · status · events · ack · config_ack  (device → bridge)</text>
+  <text x="718" y="254" class="box-text">cmd · config  (bridge → device)</text>
+  <text x="718" y="277" class="box-text">Per-device credentials + ACL: own prefix only</text>
+  <text x="718" y="294" class="box-text">Retained: status (LWT) · config · periodic state</text>
+  <text x="718" y="317" class="tiny" style="fill:#1D6FA5;font-weight:800">No wildcard device access · no plaintext 1883 · anonymous denied</text>
+
+  <!-- worker -->
+  <rect x="1128" y="174" width="394" height="164" rx="12" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="1146" y="198" class="box-title" style="fill:#0B6B4F">PYTHON BRIDGE WORKER · service-role key only</text>
+  <text x="1146" y="220" class="box-text">Ingest + validate schema 1 · dedupe boot_id + seq</text>
+  <text x="1146" y="237" class="box-text">Upsert latest state · devices online · actuator_daily</text>
+  <text x="1146" y="254" class="box-text">Reconcile device alerts ↔ alert rows · LWT/offline sweeper</text>
+  <text x="1146" y="271" class="box-text">Publish pending commands (QoS 1, 30 s TTL) · run sweepers</text>
+  <text x="1146" y="288" class="box-text">Apply acks → command lifecycle · sync desired config</text>
+  <text x="1146" y="311" class="tiny" style="fill:#0B6B4F;font-weight:800">Outbound connections only · no inbound ports · laptop or free host</text>
+
+  <!-- device / simulator -->
+  <rect x="700" y="432" width="330" height="124" rx="12" fill="#F2FAF7" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="718" y="456" class="box-title">ESP32 REV B FIRMWARE — OR H0 SIMULATOR</text>
+  <text x="718" y="478" class="box-text">Same schema-1 contract. Simulator is the H0 device;</text>
+  <text x="718" y="495" class="box-text">firmware logic is unit-tested, physical HITL separate.</text>
+  <text x="718" y="517" class="box-text">Publishes state/status/events/ack · subscribes cmd/config</text>
+  <text x="718" y="537" class="tiny" style="fill:#B3261E;font-weight:800">Simulator scenarios: low rain · sump low · E-stop · DHT fault · offline</text>
+
+  <!-- broker <-> device -->
+  <line x1="816" y1="432" x2="816" y2="342" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <line x1="914" y1="338" x2="914" y2="428" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="802" y="364" text-anchor="end" class="flow-label">state · status · events</text>
+  <text x="802" y="378" text-anchor="end" class="flow-label">ack · config_ack ↑</text>
+  <text x="928" y="364" text-anchor="start" class="flow-label" style="fill:#0B6B4F">↓ cmd · config</text>
+  <circle cx="816" cy="404" r="11" fill="#0B6B4F"/>
+  <text x="816" y="408" text-anchor="middle" class="num">4</text>
+  <circle cx="914" cy="404" r="11" fill="#0B6B4F"/>
+  <text x="914" y="408" text-anchor="middle" class="num">5</text>
+
+  <!-- broker <-> worker -->
+  <line x1="1034" y1="224" x2="1124" y2="224" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <line x1="1124" y1="282" x2="1038" y2="282" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="1079" y="214" text-anchor="middle" class="flow-label">ingest</text>
+  <text x="1079" y="302" text-anchor="middle" class="flow-label" style="fill:#0B6B4F">cmd · config</text>
+  <circle cx="1079" cy="262" r="11" fill="#0B6B4F"/>
+  <text x="1079" y="266" text-anchor="middle" class="num">3</text>
+
+  <!-- worker <-> supabase -->
+  <line x1="1248" y1="342" x2="1248" y2="430" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <line x1="1404" y1="426" x2="1404" y2="342" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="1236" y="368" text-anchor="end" class="flow-label">service-role writes ↓</text>
+  <text x="1236" y="382" text-anchor="end" class="tiny">state · devices · runtime · commands · alerts</text>
+  <text x="1420" y="368" text-anchor="start" class="flow-label" style="fill:#0B6B4F">worker reads ↑</text>
+  <text x="1420" y="382" text-anchor="start" class="tiny">pending commands</text>
+  <circle cx="1404" cy="412" r="11" fill="#0B6B4F"/>
+  <text x="1404" y="416" text-anchor="middle" class="num">2</text>
+
+  <!-- supabase -->
+  <rect x="1128" y="434" width="394" height="230" rx="12" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="1146" y="458" class="box-title" style="fill:#0B6B4F">SUPABASE — system of record, RLS default-deny</text>
+  <text x="1146" y="481" class="box-text" style="font-weight:700">Auth · Postgres · RPC · Realtime</text>
+  <text x="1146" y="503" class="box-text">Tenancy: orgs → sites → devices; members via site_members</text>
+  <text x="1146" y="520" class="box-text">Tables: device_state_latest · device_configs · commands · alerts</text>
+  <text x="1146" y="537" class="box-text">water_tests · flow_calibrations · trials · actuator_daily/events</text>
+  <text x="1146" y="559" class="box-text" style="font-weight:700">RPCs (security definer, auth.uid() checks):</text>
+  <text x="1146" y="577" class="box-text">request_command · ack_alert · log_water_test · get_trial_summary</text>
+  <text x="1146" y="599" class="box-text">Realtime: device_state_latest · alerts · commands · actuator_daily</text>
+  <rect x="1140" y="614" width="370" height="36" rx="8" fill="#FFFFFF" stroke="#0B6B4F"/>
+  <text x="1152" y="629" class="tiny" style="fill:#0B6B4F;font-weight:800">Seeded H0: Farm Loop Demo org · Farm Loop Model Farm site · fl-esp32-001</text>
+  <text x="1152" y="642" class="tiny">water test thresholds pH 6.5–8.5 · NH₃ ≤0.25 ppm · NO₂⁻ ≤0.25 ppm (guidance)</text>
+
+  <!-- app -->
+  <rect x="1128" y="748" width="394" height="148" rx="12" fill="#FFF7E8" stroke="#D99A2B" stroke-width="1.8"/>
+  <text x="1146" y="772" class="box-title" style="fill:#8C5A2B">FLUTTER APP — Android 8+ · English · हिन्दी · తెలుగు</text>
+  <text x="1146" y="794" class="box-text">5 tabs: Home · Zones · Water · Insights (trial) · More · Alerts bell</text>
+  <text x="1146" y="811" class="box-text">Drift read-only cache · Realtime foreground · commands online-only</text>
+  <text x="1146" y="828" class="box-text">Keys: anon key + user JWT only · tokens in secure storage</text>
+  <rect x="1140" y="842" width="370" height="38" rx="8" fill="#FFFFFF" stroke="#D99A2B"/>
+  <text x="1152" y="858" class="tiny" style="fill:#8C5A2B;font-weight:800">DEMO RIBBON is always visible when source=simulator or site.is_demo=true.</text>
+  <text x="1152" y="872" class="tiny">No optimistic pump state: Sending → Running only from authoritative device state.</text>
+
+  <!-- supabase <-> app -->
+  <line x1="1244" y1="664" x2="1244" y2="744" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <line x1="1408" y1="748" x2="1408" y2="668" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="1230" y="690" text-anchor="end" class="flow-label">Realtime → UI/cache</text>
+  <text x="1230" y="704" text-anchor="end" class="tiny">PostgREST reads</text>
+  <text x="1230" y="716" text-anchor="end" class="tiny">refresh on resume</text>
+  <text x="1422" y="690" text-anchor="start" class="flow-label" style="fill:#0B6B4F">RPC ↑</text>
+  <text x="1422" y="704" text-anchor="start" class="tiny">request_command</text>
+  <text x="1422" y="716" text-anchor="start" class="tiny">inserts pending</text>
+  <circle cx="1244" cy="734" r="11" fill="#0B6B4F"/>
+  <text x="1244" y="738" text-anchor="middle" class="num">6</text>
+  <circle cx="1408" cy="734" r="11" fill="#0B6B4F"/>
+  <text x="1408" y="738" text-anchor="middle" class="num">1</text>
+
+  <!-- authority/truth card -->
+  <rect x="700" y="588" width="330" height="308" rx="12" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.5"/>
+  <text x="718" y="612" class="box-title">COMMAND PATH — numbered</text>
+  <text x="718" y="634" class="box-text"><tspan style="font-weight:800">1</tspan>  App → RPC request_command: role + online + limits</text>
+  <text x="718" y="651" class="box-text"><tspan style="font-weight:800">2</tspan>  Worker polls pending commands</text>
+  <text x="718" y="668" class="box-text"><tspan style="font-weight:800">3</tspan>  Worker publishes cmd QoS 1 (TTL 30 s)</text>
+  <text x="718" y="685" class="box-text"><tspan style="font-weight:800">4</tspan>  Broker ACL delivers to this device only</text>
+  <text x="718" y="702" class="box-text"><tspan style="font-weight:800">5</tspan>  Edge checks clock, TTL, mode, blocks → ack</text>
+  <text x="718" y="719" class="box-text"><tspan style="font-weight:800">6</tspan>  State + ack → Realtime → app (≤3 s goal)</text>
+  <line x1="718" y1="734" x2="1012" y2="734" stroke="#D5DED8"/>
+  <text x="718" y="754" class="box-title">TRUTH RULES</text>
+  <text x="718" y="774" class="box-text">•  Safety alerts are never paywalled.</text>
+  <text x="718" y="791" class="box-text">•  Water use = runtime × calibrated flow,</text>
+  <text x="732" y="806" class="box-text">labelled <tspan style="font-weight:800;fill:#8C5A2B">Estimated</tspan>; flow sensor is future.</text>
+  <text x="718" y="823" class="box-text">•  Water tests are manual; no automatic</text>
+  <text x="732" y="838" class="box-text">rain-to-fish top-up.</text>
+  <text x="718" y="855" class="box-text">•  Live fish: blocked until doc 03 §14.1.</text>
+  <text x="718" y="872" class="box-text">•  Errors travel as codes; Flutter localizes.</text>
+
+  <!-- bottom rule strip -->
+  <rect x="28" y="930" width="510" height="52" rx="12" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.5"/>
+  <text x="48" y="952" class="rule" style="fill:#B3261E;font-weight:800">NO APP → MQTT PATH</text>
+  <text x="48" y="969" class="small">Broker credentials never ship in the Flutter app. Actuation goes through RPC + worker only.</text>
+
+  <rect x="552" y="930" width="510" height="52" rx="12" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.5"/>
+  <text x="572" y="952" class="rule" style="fill:#0B6B4F;font-weight:800">AUTHORITY ORDER</text>
+  <text x="572" y="969" class="small">Edge safety  &gt;  backend validation  &gt;  app UI. Cloud loss never stops local safety rules.</text>
+
+  <rect x="1076" y="930" width="496" height="52" rx="12" fill="#FFF7E8" stroke="#D99A2B" stroke-width="1.5"/>
+  <text x="1096" y="952" class="rule" style="fill:#8C5A2B;font-weight:800">DEMO TRUTH</text>
+  <text x="1096" y="969" class="small">Simulator/seeded data is always labelled; demo and live sites are never mixed.</text>
+</svg>

@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Farm Loop — BP-07 Field Model Layout</title>
+  <desc id="desc">Plan view of the Farm Loop model: rain collection and cistern, four soil beds with probes and drip lines, aquaponics train with model fish, sump and return pump, fail-safe aerator, compost bin, control box, IR badges and safety notes.</desc>
+  <defs>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1D6FA5"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0B6B4F"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B7781E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/>
+    </marker>
+    <style>
+      text { font-family: Manrope, "Segoe UI", Arial, sans-serif; fill: #14302B; }
+      .h1 { font-size: 27px; font-weight: 800; fill: #FFFFFF; letter-spacing: .4px; }
+      .hsub { font-size: 13px; font-weight: 600; fill: #CFE6DD; }
+      .plan-label { font-size: 11px; font-weight: 800; fill: #5B6F69; letter-spacing: .8px; }
+      .zone-title { font-size: 12.5px; font-weight: 800; fill: #14302B; }
+      .zone-sub { font-size: 9.6px; font-weight: 500; fill: #334A44; }
+      .badge-text { font-size: 9px; font-weight: 800; fill: #FFFFFF; }
+      .tiny { font-size: 8.6px; font-weight: 600; fill: #5B6F69; }
+      .flow-note { font-size: 9.4px; font-weight: 800; }
+      .side-title { font-size: 14px; font-weight: 800; fill: #0B6B4F; }
+      .side-text { font-size: 10px; font-weight: 500; fill: #334A44; }
+      .side-bold { font-size: 10px; font-weight: 800; fill: #14302B; }
+      .side-tiny { font-size: 9px; font-weight: 600; fill: #5B6F69; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="1000" fill="#F6F7F2"/>
+
+  <!-- header -->
+  <rect x="0" y="0" width="1500" height="82" fill="#0B6B4F"/>
+  <rect x="0" y="82" width="1500" height="4" fill="#D99A2B"/>
+  <text x="30" y="39" class="h1">FARM LOOP — MODEL FIELD, PLUMBING &amp; SENSOR MAP</text>
+  <text x="30" y="62" class="hsub">BP-07  ·  plan view, not to scale  ·  three material loops  ·  model fish only  ·  adjust bed positions to the supplied model base</text>
+  <rect x="1210" y="20" width="260" height="42" rx="21" fill="#14302B" stroke="#7A9B90"/>
+  <text x="1340" y="46" text-anchor="middle" class="hsub" style="fill:#FFFFFF;font-weight:800">NO AUTOMATIC RAIN → FISH TOP-UP</text>
+
+  <!-- plan area -->
+  <rect x="36" y="102" width="1064" height="846" rx="16" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.5"/>
+  <text x="56" y="126" class="plan-label">PLAN VIEW — MODEL FARM</text>
+
+  <!-- prohibited badge top right -->
+  <rect x="826" y="114" width="256" height="36" rx="9" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.6"/>
+  <text x="954" y="130" text-anchor="middle" class="zone-title" style="fill:#B3261E">RAIN CISTERN ↛ FISH TANK</text>
+  <text x="954" y="143" text-anchor="middle" class="tiny" style="fill:#B3261E">no pipe, no valve, no automatic top-up</text>
+
+  <!-- rain collection row -->
+  <rect x="64" y="166" width="152" height="68" rx="10" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.8"/>
+  <text x="140" y="192" text-anchor="middle" class="zone-title" style="fill:#1D6FA5">RAIN COLLECTOR</text>
+  <text x="140" y="208" text-anchor="middle" class="zone-sub">roof / funnel</text>
+  <text x="140" y="223" text-anchor="middle" class="tiny">outdoor, screened</text>
+  <line x1="218" y1="200" x2="242" y2="200" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+
+  <rect x="246" y="166" width="128" height="68" rx="10" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.8"/>
+  <text x="310" y="192" text-anchor="middle" class="zone-title" style="fill:#1D6FA5">LEAF SCREEN</text>
+  <text x="310" y="208" text-anchor="middle" class="zone-sub">keeps leaves out</text>
+  <text x="310" y="223" text-anchor="middle" class="tiny">removable for cleaning</text>
+  <line x1="376" y1="200" x2="400" y2="200" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+
+  <rect x="404" y="166" width="132" height="68" rx="10" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.8"/>
+  <text x="470" y="192" text-anchor="middle" class="zone-title" style="fill:#1D6FA5">FIRST FLUSH</text>
+  <text x="470" y="208" text-anchor="middle" class="zone-sub">diverts dirtiest</text>
+  <text x="470" y="223" text-anchor="middle" class="zone-sub">initial rain</text>
+  <line x1="538" y1="200" x2="562" y2="200" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+
+  <rect x="566" y="156" width="240" height="110" rx="10" fill="#DDEEF9" stroke="#1D6FA5" stroke-width="2"/>
+  <text x="582" y="180" class="zone-title" style="fill:#1D6FA5">COVERED RAIN CISTERN</text>
+  <text x="582" y="198" class="zone-sub">S-RAIN float at LOW mark, above pump inlet</text>
+  <rect x="582" y="208" width="208" height="22" rx="11" fill="#FFFFFF" stroke="#B3261E"/>
+  <text x="686" y="223" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">open / broken wire = LOW_WATER (fail-safe)</text>
+  <text x="582" y="247" class="tiny">covered · no link to fish tank</text>
+  <text x="582" y="260" class="tiny">OK = closed to GND · 3 s / clear 5 s</text>
+
+  <!-- irrigation manifold -->
+  <path d="M 686 266 V 292" fill="none" stroke="#1D6FA5" stroke-width="2.4"/>
+  <line x1="164" y1="292" x2="818" y2="292" stroke="#1D6FA5" stroke-width="2.4"/>
+  <line x1="164" y1="292" x2="164" y2="336" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="382" y1="292" x2="382" y2="336" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="600" y1="292" x2="600" y2="336" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="818" y1="292" x2="818" y2="336" stroke="#1D6FA5" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <rect x="140" y="282" width="48" height="20" rx="10" fill="#0B6B4F"/>
+  <text x="164" y="296" text-anchor="middle" class="badge-text">K1</text>
+  <rect x="358" y="282" width="48" height="20" rx="10" fill="#0B6B4F"/>
+  <text x="382" y="296" text-anchor="middle" class="badge-text">K2</text>
+  <rect x="576" y="282" width="48" height="20" rx="10" fill="#0B6B4F"/>
+  <text x="600" y="296" text-anchor="middle" class="badge-text">K3</text>
+  <rect x="794" y="282" width="48" height="20" rx="10" fill="#0B6B4F"/>
+  <text x="818" y="296" text-anchor="middle" class="badge-text">K4</text>
+  <text x="491" y="318" text-anchor="middle" class="flow-note" style="fill:#1D6FA5">K1–K4 pumps blocked</text>
+  <text x="491" y="331" text-anchor="middle" class="flow-note" style="fill:#1D6FA5">when S-RAIN low</text>
+
+  <!-- soil beds -->
+  <rect x="64" y="342" width="200" height="150" rx="10" fill="#EFE5D8" stroke="#8C5A2B" stroke-width="1.8"/>
+  <text x="164" y="365" text-anchor="middle" class="zone-title">SOIL BED 1</text>
+  <rect x="118" y="374" width="92" height="20" rx="10" fill="#FFFFFF" stroke="#8C5A2B"/>
+  <text x="164" y="388" text-anchor="middle" class="tiny" style="fill:#8C5A2B;font-weight:800">S-SOIL-1</text>
+  <line x1="86" y1="412" x2="242" y2="412" stroke="#1D6FA5" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="108" cy="412" r="3" fill="#1D6FA5"/><circle cx="140" cy="412" r="3" fill="#1D6FA5"/><circle cx="172" cy="412" r="3" fill="#1D6FA5"/><circle cx="204" cy="412" r="3" fill="#1D6FA5"/><circle cx="232" cy="412" r="3" fill="#1D6FA5"/>
+  <text x="164" y="428" text-anchor="middle" class="tiny" style="fill:#1D6FA5">drip line along bed edge</text>
+  <path d="M 140 476 v -18 m 0 0 l -8 -8 m 8 8 l 8 -8" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <path d="M 164 476 v -24 m 0 0 l -9 -9 m 9 9 l 9 -9" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <path d="M 188 476 v -18 m 0 0 l -8 -8 m 8 8 l 8 -8" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <text x="164" y="488" text-anchor="middle" class="tiny">probe 50–70 mm deep, mid-root zone</text>
+
+  <rect x="282" y="342" width="200" height="150" rx="10" fill="#EFE5D8" stroke="#8C5A2B" stroke-width="1.8"/>
+  <text x="382" y="365" text-anchor="middle" class="zone-title">SOIL BED 2</text>
+  <rect x="336" y="374" width="92" height="20" rx="10" fill="#FFFFFF" stroke="#8C5A2B"/>
+  <text x="382" y="388" text-anchor="middle" class="tiny" style="fill:#8C5A2B;font-weight:800">S-SOIL-2</text>
+  <line x1="304" y1="412" x2="460" y2="412" stroke="#1D6FA5" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="326" cy="412" r="3" fill="#1D6FA5"/><circle cx="358" cy="412" r="3" fill="#1D6FA5"/><circle cx="390" cy="412" r="3" fill="#1D6FA5"/><circle cx="422" cy="412" r="3" fill="#1D6FA5"/><circle cx="450" cy="412" r="3" fill="#1D6FA5"/>
+  <text x="382" y="428" text-anchor="middle" class="tiny" style="fill:#1D6FA5">drip line along bed edge</text>
+  <path d="M 358 476 v -18 m 0 0 l -8 -8 m 8 8 l 8 -8" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <path d="M 382 476 v -24 m 0 0 l -9 -9 m 9 9 l 9 -9" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <path d="M 406 476 v -18 m 0 0 l -8 -8 m 8 8 l 8 -8" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <text x="382" y="488" text-anchor="middle" class="tiny">sensor arm 1 · flow 0.8 L/min (seed)</text>
+
+  <rect x="500" y="342" width="200" height="150" rx="10" fill="#EFE5D8" stroke="#8C5A2B" stroke-width="1.8"/>
+  <text x="600" y="365" text-anchor="middle" class="zone-title">SOIL BED 3</text>
+  <rect x="554" y="374" width="92" height="20" rx="10" fill="#FFFFFF" stroke="#8C5A2B"/>
+  <text x="600" y="388" text-anchor="middle" class="tiny" style="fill:#8C5A2B;font-weight:800">S-SOIL-3</text>
+  <line x1="522" y1="412" x2="678" y2="412" stroke="#1D6FA5" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="544" cy="412" r="3" fill="#1D6FA5"/><circle cx="576" cy="412" r="3" fill="#1D6FA5"/><circle cx="608" cy="412" r="3" fill="#1D6FA5"/><circle cx="640" cy="412" r="3" fill="#1D6FA5"/><circle cx="668" cy="412" r="3" fill="#1D6FA5"/>
+  <text x="600" y="428" text-anchor="middle" class="tiny" style="fill:#1D6FA5">drip line along bed edge</text>
+  <path d="M 576 476 v -18 m 0 0 l -8 -8 m 8 8 l 8 -8" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <path d="M 600 476 v -24 m 0 0 l -9 -9 m 9 9 l 9 -9" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <path d="M 624 476 v -18 m 0 0 l -8 -8 m 8 8 l 8 -8" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <text x="600" y="488" text-anchor="middle" class="tiny">demo fault zone in H0 simulator</text>
+
+  <rect x="718" y="342" width="200" height="150" rx="10" fill="#EFE5D8" stroke="#8C5A2B" stroke-width="1.8"/>
+  <text x="818" y="365" text-anchor="middle" class="zone-title">SOIL BED 4</text>
+  <rect x="772" y="374" width="92" height="20" rx="10" fill="#FFFFFF" stroke="#8C5A2B"/>
+  <text x="818" y="388" text-anchor="middle" class="tiny" style="fill:#8C5A2B;font-weight:800">S-SOIL-4</text>
+  <line x1="740" y1="412" x2="896" y2="412" stroke="#1D6FA5" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="762" cy="412" r="3" fill="#1D6FA5"/><circle cx="794" cy="412" r="3" fill="#1D6FA5"/><circle cx="826" cy="412" r="3" fill="#1D6FA5"/><circle cx="858" cy="412" r="3" fill="#1D6FA5"/><circle cx="886" cy="412" r="3" fill="#1D6FA5"/>
+  <text x="818" y="428" text-anchor="middle" class="tiny" style="fill:#1D6FA5">drip line along bed edge</text>
+  <path d="M 794 476 v -18 m 0 0 l -8 -8 m 8 8 l 8 -8" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <path d="M 818 476 v -24 m 0 0 l -9 -9 m 9 9 l 9 -9" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <path d="M 842 476 v -18 m 0 0 l -8 -8 m 8 8 l 8 -8" fill="none" stroke="#0B6B4F" stroke-width="2"/>
+  <text x="818" y="488" text-anchor="middle" class="tiny">soil-bed runoff stays out of fish loop</text>
+
+  <!-- DHT chip in band -->
+  <rect x="610" y="504" width="392" height="30" rx="15" fill="#E7F3EE" stroke="#0B6B4F"/>
+  <text x="806" y="523" text-anchor="middle" class="tiny" style="fill:#0B6B4F;font-weight:800">S-DHT: shaded, ventilated, canopy height — away from mist stream and heat</text>
+
+  <!-- amber flows: trimmings to compost, compost to soil bed -->
+  <path d="M 829 618 V 560 H 165 V 594" fill="none" stroke="#B7781E" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#arrAmber)"/>
+  <text x="480" y="553" text-anchor="middle" class="flow-note" style="fill:#8C5A2B">plant trimmings + settled solids → compost bin (manual, no sensor or valve)</text>
+  <path d="M 100 600 V 496" fill="none" stroke="#B7781E" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+  <text x="110" y="542" class="flow-note" style="fill:#8C5A2B">finished compost → soil beds (manual)</text>
+
+  <!-- compost bin -->
+  <rect x="64" y="600" width="190" height="166" rx="10" fill="#F3E4CE" stroke="#8C5A2B" stroke-width="2"/>
+  <text x="80" y="622" class="zone-title" style="fill:#8C5A2B">COMPOST / WORM BIN</text>
+  <text x="80" y="642" class="zone-sub">plant trimmings + settled solids</text>
+  <text x="80" y="658" class="zone-sub">composted safely</text>
+  <text x="80" y="674" class="zone-sub">finished compost → soil beds</text>
+  <text x="80" y="690" class="zone-sub">manual, no automation</text>
+  <rect x="80" y="704" width="158" height="46" rx="8" fill="#FFFFFF" stroke="#8C5A2B"/>
+  <text x="90" y="721" class="tiny" style="fill:#8C5A2B;font-weight:800">NEVER RAW:</text>
+  <text x="90" y="734" class="tiny" style="fill:#8C5A2B">no untreated solids into fish tank</text>
+  <text x="90" y="745" class="tiny" style="fill:#8C5A2B">no raw manure into soil beds</text>
+
+  <!-- aquaponics train -->
+  <rect x="298" y="590" width="622" height="262" rx="12" fill="#F2FAF7" stroke="#A9D6C5" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="314" y="610" class="zone-title" style="fill:#0B6B4F">AQUAPONICS TRAIN — MODEL FISH ONLY</text>
+  <rect x="580" y="596" width="184" height="20" rx="10" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="672" y="610" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">NOT A LIVE-LIFE-SUPPORT SYSTEM</text>
+
+  <!-- fish tank -->
+  <rect x="320" y="626" width="160" height="114" rx="10" fill="#DDEEF9" stroke="#1D6FA5" stroke-width="2"/>
+  <text x="400" y="648" text-anchor="middle" class="zone-title" style="fill:#1D6FA5">FISH TANK</text>
+  <rect x="336" y="655" width="128" height="20" rx="10" fill="#FFFFFF" stroke="#B3261E"/>
+  <text x="400" y="669" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">MODEL FISH ONLY</text>
+  <text x="400" y="691" text-anchor="middle" class="zone-sub">DS18B20 probe → S-TANK</text>
+  <text x="400" y="705" text-anchor="middle" class="zone-sub">away from wall, outlet, aerator</text>
+  <!-- model fish shapes -->
+  <path d="M 352 722 q 14 -10 28 0 q -14 9 -28 0 z M 380 722 l 9 -6 v 12 z" fill="#1D6FA5" opacity="0.75"/>
+  <path d="M 420 724 q 12 -9 24 0 q -12 8 -24 0 z M 444 724 l 8 -5 v 10 z" fill="#1D6FA5" opacity="0.55"/>
+  <circle cx="465" cy="726" r="5" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="1.6"/>
+  <text x="465" y="729" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-size:7px">air</text>
+
+  <!-- arrows: fish -> solids -> bio -> grow -->
+  <line x1="482" y1="670" x2="516" y2="670" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+  <rect x="512" y="624" width="100" height="84" rx="9" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="562" y="650" text-anchor="middle" class="zone-title">SOLIDS</text>
+  <text x="562" y="665" text-anchor="middle" class="zone-title">FILTER</text>
+  <text x="562" y="684" text-anchor="middle" class="zone-sub">settling cup</text>
+  <text x="562" y="698" text-anchor="middle" class="tiny">settled solids → compost</text>
+  <line x1="614" y1="668" x2="634" y2="668" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+
+  <rect x="638" y="624" width="96" height="84" rx="9" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="686" y="652" text-anchor="middle" class="zone-title">BIOFILTER</text>
+  <text x="686" y="670" text-anchor="middle" class="zone-sub">media bed</text>
+  <text x="686" y="686" text-anchor="middle" class="tiny">beneficial bacteria</text>
+  <line x1="736" y1="668" x2="752" y2="668" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+
+  <rect x="756" y="622" width="150" height="98" rx="9" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="831" y="648" text-anchor="middle" class="zone-title" style="fill:#0B6B4F">GROW BED</text>
+  <text x="831" y="666" text-anchor="middle" class="zone-sub">plant uptake</text>
+  <text x="831" y="682" text-anchor="middle" class="zone-sub">trimmings → compost</text>
+  <text x="831" y="698" text-anchor="middle" class="tiny">overflow to sump below</text>
+
+  <!-- grow bed to sump -->
+  <line x1="831" y1="722" x2="831" y2="748" stroke="#0B6B4F" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+
+  <!-- sump -->
+  <rect x="756" y="752" width="150" height="58" rx="9" fill="#DDEEF9" stroke="#1D6FA5" stroke-width="1.8"/>
+  <text x="831" y="773" text-anchor="middle" class="zone-title" style="fill:#1D6FA5">SUMP</text>
+  <text x="831" y="789" text-anchor="middle" class="zone-sub">S-SUMP float at low mark</text>
+  <text x="831" y="803" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">open = SUMP_LOW · blocks K6</text>
+
+  <!-- return path -->
+  <path d="M 754 780 H 700 V 812 H 465 V 744" fill="none" stroke="#0B6B4F" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+  <rect x="520" y="802" width="166" height="20" rx="10" fill="#0B6B4F"/>
+  <text x="603" y="816" text-anchor="middle" class="badge-text">K6 return pump · MCP GPA0</text>
+  <text x="482" y="748" class="tiny" style="fill:#0B6B4F;font-weight:800">↑ return → fish tank</text>
+
+  <!-- aerator -->
+  <rect x="320" y="766" width="160" height="42" rx="9" fill="#FFF3D9" stroke="#B7781E" stroke-width="1.8"/>
+  <text x="400" y="784" text-anchor="middle" class="zone-title" style="fill:#8C5A2B">K7 AERATOR (NC)</text>
+  <text x="400" y="799" text-anchor="middle" class="zone-sub">ON when de-energised</text>
+  <line x1="400" y1="766" x2="400" y2="740" stroke="#1D6FA5" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrBlue)"/>
+  <text x="408" y="754" class="tiny" style="fill:#1D6FA5;font-weight:800">air · check valve</text>
+  <text x="320" y="828" class="tiny" style="fill:#8C5A2B">Always-hot F8 branch · E-stop does not cut K7</text>
+
+  <!-- control box -->
+  <rect x="940" y="600" width="144" height="250" rx="10" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="2"/>
+  <text x="1012" y="624" text-anchor="middle" class="zone-title" style="fill:#0B6B4F">CONTROL BOX</text>
+  <text x="1012" y="640" text-anchor="middle" class="zone-sub">raised · high · dry</text>
+  <line x1="952" y1="650" x2="1072" y2="650" stroke="#B7D6C9"/>
+  <text x="1012" y="668" text-anchor="middle" class="zone-sub">ESP32 + MCP23017</text>
+  <text x="1012" y="684" text-anchor="middle" class="zone-sub">8-ch relay board K1–K8</text>
+  <text x="1012" y="700" text-anchor="middle" class="zone-sub">12 V inlet · fuses · buck</text>
+  <text x="1012" y="716" text-anchor="middle" class="zone-sub">JP1 open for USB</text>
+  <rect x="952" y="726" width="120" height="34" rx="7" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="1012" y="741" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">E-STOP on lid</text>
+  <text x="1012" y="753" text-anchor="middle" class="tiny" style="fill:#B3261E">aerator stays ON</text>
+  <text x="1012" y="778" text-anchor="middle" class="zone-sub">Cable glands at bottom</text>
+  <text x="1012" y="794" text-anchor="middle" class="zone-sub">Drip loops outside</text>
+  <text x="1012" y="810" text-anchor="middle" class="zone-sub">Antenna end clear</text>
+  <text x="1012" y="832" text-anchor="middle" class="tiny" style="fill:#0B6B4F;font-weight:800">Keep box above splash line;</text>
+  <text x="1012" y="844" text-anchor="middle" class="tiny" style="fill:#0B6B4F;font-weight:800">route sensor cables along frame</text>
+
+  <!-- IR / bottom strip -->
+  <rect x="56" y="870" width="1026" height="62" rx="10" fill="#F4F8FB" stroke="#B9D4E6" stroke-dasharray="6 4"/>
+  <text x="72" y="889" class="zone-title" style="fill:#1D6FA5">S-IR-1..4 — entrance / crop-row boundaries (informational only, no automation)</text>
+  <rect x="72" y="898" width="110" height="22" rx="11" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <text x="127" y="913" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">S-IR-1 · entrance</text>
+  <rect x="196" y="898" width="110" height="22" rx="11" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <text x="251" y="913" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">S-IR-2 · row A</text>
+  <rect x="320" y="898" width="110" height="22" rx="11" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <text x="375" y="913" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">S-IR-3 · row B</text>
+  <rect x="444" y="898" width="110" height="22" rx="11" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <text x="499" y="913" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">S-IR-4 · grow bed</text>
+  <text x="574" y="913" class="tiny">30–60 mm above path, facing walkway, away from direct sun/reflectors · hand pass → event only</text>
+
+  <!-- sidebar -->
+  <rect x="1116" y="102" width="356" height="846" rx="16" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5"/>
+  <text x="1136" y="134" class="side-title">LEGEND &amp; MATERIAL FLOWS</text>
+
+  <line x1="1138" y1="160" x2="1182" y2="160" stroke="#1D6FA5" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <text x="1192" y="164" class="side-text">Water: rain → cistern → soil beds (K1–K4)</text>
+
+  <line x1="1138" y1="192" x2="1182" y2="192" stroke="#0B6B4F" stroke-width="3" marker-end="url(#arrGreen)"/>
+  <text x="1192" y="196" class="side-text">Fish loop: tank → filter → bio → grow → sump</text>
+  <text x="1192" y="210" class="side-tiny">→ fish tank via K6 return pump</text>
+
+  <line x1="1138" y1="234" x2="1182" y2="234" stroke="#1D6FA5" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#arrBlue)"/>
+  <text x="1192" y="238" class="side-text">Air: K7 aerator NC → air stone (fail-safe ON)</text>
+
+  <line x1="1138" y1="266" x2="1182" y2="266" stroke="#B7781E" stroke-width="2.6" stroke-dasharray="7 4" marker-end="url(#arrAmber)"/>
+  <text x="1192" y="270" class="side-text">Compost/trimmings flow — manual only</text>
+
+  <circle cx="1158" cy="296" r="10" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.8"/>
+  <line x1="1151" y1="303" x2="1165" y2="289" stroke="#B3261E" stroke-width="2"/>
+  <text x="1192" y="293" class="side-text" style="fill:#B3261E;font-weight:800">Rain cistern ↛ fish tank — NO connection</text>
+  <text x="1192" y="307" class="side-tiny" style="fill:#B3261E">no auto top-up; any top-up manual and tested</text>
+
+  <line x1="1136" y1="326" x2="1452" y2="326" stroke="#D5DED8"/>
+  <text x="1136" y="350" class="side-title">SAFETY &amp; TRUTH NOTES</text>
+  <text x="1136" y="372" class="side-text">• Model fish only. Rev B is not a live-life-support system.</text>
+  <text x="1136" y="390" class="side-text">• S-RAIN low blocks all irrigation (auto + manual).</text>
+  <text x="1136" y="408" class="side-text">• S-SUMP low blocks K6 return pump.</text>
+  <text x="1136" y="426" class="side-text">• E-stop cuts pump/mist/return bus; K7 aerator stays ON.</text>
+  <text x="1136" y="444" class="side-text">• MCP/I²C fault: all actuation blocked, aerator ON.</text>
+  <text x="1136" y="462" class="side-text">• Soil-bed runoff never returns to the fish circuit.</text>
+  <text x="1136" y="480" class="side-text">• Never raw solids or manure into fish tank/soil bed.</text>
+  <text x="1136" y="498" class="side-text">• Water use = runtime × calibrated flow, labelled</text>
+  <text x="1148" y="512" class="side-text" style="font-weight:800;fill:#8C5A2B">Estimated (flow sensor is future work).</text>
+  <text x="1136" y="530" class="side-text">• IR sensors are informational only.</text>
+  <text x="1136" y="548" class="side-text">• Water-quality tests are manual; thresholds are guidance.</text>
+  <text x="1136" y="566" class="side-text">• Electricity stays high, dry, splash-separated; drip loops.</text>
+
+  <line x1="1136" y1="584" x2="1452" y2="584" stroke="#D5DED8"/>
+  <text x="1136" y="608" class="side-title">EXHIBIT LABELS (EN · HI · TE)</text>
+  <rect x="1136" y="620" width="316" height="28" rx="6" fill="#F4F8FB" stroke="#B9D4E6"/>
+  <text x="1146" y="638" class="side-bold">Z1–Z4</text>
+  <text x="1200" y="638" class="side-text">SOIL 1–4 — moisture probe + drip + pump</text>
+  <rect x="1136" y="654" width="316" height="28" rx="6" fill="#F4F8FB" stroke="#B9D4E6"/>
+  <text x="1146" y="672" class="side-bold" style="fill:#1D6FA5">RAIN</text>
+  <text x="1200" y="672" class="side-text">RAIN TANK LOW — blocks all irrigation</text>
+  <rect x="1136" y="688" width="316" height="28" rx="6" fill="#F4F8FB" stroke="#B9D4E6"/>
+  <text x="1146" y="706" class="side-bold" style="fill:#1D6FA5">SUMP</text>
+  <text x="1200" y="706" class="side-text">SUMP LOW — blocks return pump</text>
+  <rect x="1136" y="722" width="316" height="28" rx="6" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="1146" y="740" class="side-bold" style="fill:#B3261E">ESTOP</text>
+  <text x="1200" y="740" class="side-text">EMERGENCY STOP — aerator stays on</text>
+  <rect x="1136" y="756" width="316" height="28" rx="6" fill="#F4F8FB" stroke="#B9D4E6"/>
+  <text x="1146" y="774" class="side-bold" style="fill:#1D6FA5">TANK</text>
+  <text x="1200" y="774" class="side-text">FISH TANK TEMP (model fish only)</text>
+  <rect x="1136" y="790" width="316" height="28" rx="6" fill="#F4F8FB" stroke="#B9D4E6"/>
+  <text x="1146" y="808" class="side-bold" style="fill:#1D6FA5">DHT</text>
+  <text x="1200" y="808" class="side-text">AIR — shaded, ventilated, canopy height</text>
+
+  <rect x="1136" y="832" width="316" height="96" rx="10" fill="#FFF7E8" stroke="#B7781E" stroke-width="1.5"/>
+  <text x="1150" y="852" class="side-bold" style="fill:#8C5A2B">EXHIBIT CHECK — BEFORE POWER</text>
+  <text x="1150" y="869" class="side-text">No live fish; model cut-outs only. Electronics box above</text>
+  <text x="1150" y="884" class="side-text">splash line. No leaks; mist cup filled; check valve fitted.</text>
+  <text x="1150" y="899" class="side-text">TP-01..TP-09 signed before water loads run.</text>
+  <text x="1150" y="914" class="side-text">Never leave the rig powered unattended.</text>
+
+  <text x="36" y="975" class="side-tiny">Farm Loop planning pack · Doc 04 BP-07 · Flow arrows: blue = water · green = fish-to-crop loop · blue dashed = air · amber dashed = compost/manual. Dimensions nominal; fit to supplied model boards.</text>
+</svg>

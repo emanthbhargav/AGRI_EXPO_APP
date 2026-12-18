@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Farm Loop — BP-06 Enclosure Panel Layout</title>
+  <desc id="desc">IP65 enclosure interior mounting layout with power inlet, fuse block, E-stop terminal, 5V buck, ESP32 with antenna keep-out, MCP23017, relay board, terminal rail, glands and lid labels.</desc>
+  <defs>
+    <marker id="dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" fill="#5B6F69"/>
+    </marker>
+    <style>
+      text { font-family: Manrope, "Segoe UI", Arial, sans-serif; fill: #14302B; }
+      .h1 { font-size: 27px; font-weight: 800; fill: #FFFFFF; letter-spacing: .4px; }
+      .hsub { font-size: 13px; font-weight: 600; fill: #CFE6DD; }
+      .panel-title { font-size: 15px; font-weight: 800; fill: #0B6B4F; }
+      .card-title { font-size: 11.5px; font-weight: 800; }
+      .box-text { font-size: 9.6px; font-weight: 500; fill: #334A44; }
+      .small { font-size: 9.4px; font-weight: 500; fill: #4E625C; }
+      .tiny { font-size: 8.7px; font-weight: 600; fill: #5B6F69; }
+      .label-text { font-size: 10.2px; font-weight: 800; fill: #14302B; }
+      .label-badge { font-size: 11px; font-weight: 800; fill: #FFFFFF; }
+      .dim { font-size: 11px; font-weight: 700; fill: #5B6F69; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="1000" fill="#F6F7F2"/>
+
+  <!-- header -->
+  <rect x="0" y="0" width="1500" height="82" fill="#0B6B4F"/>
+  <rect x="0" y="82" width="1500" height="4" fill="#D99A2B"/>
+  <text x="30" y="39" class="h1">FARM LOOP — ENCLOSURE PANEL LAYOUT (REV B)</text>
+  <text x="30" y="62" class="hsub">BP-06  ·  IP65 ABS enclosure, internal mounting area 360 × 260 mm, depth ≥140 mm  ·  scale ≈ 2.7 px/mm  ·  print A3 landscape</text>
+  <rect x="1264" y="20" width="206" height="42" rx="21" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="1367" y="46" text-anchor="middle" class="hsub" style="fill:#B3261E;font-weight:800">12 V SELV ONLY INSIDE</text>
+
+  <!-- dimensions -->
+  <line x1="60" y1="112" x2="1032" y2="112" stroke="#5B6F69" stroke-width="1.4" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <line x1="60" y1="106" x2="60" y2="126" stroke="#5B6F69" stroke-width="1.4"/>
+  <line x1="1032" y1="106" x2="1032" y2="126" stroke="#5B6F69" stroke-width="1.4"/>
+  <rect x="500" y="102" width="92" height="20" rx="10" fill="#F6F7F2"/>
+  <text x="546" y="117" text-anchor="middle" class="dim">360 mm</text>
+
+  <line x1="1048" y1="130" x2="1048" y2="832" stroke="#5B6F69" stroke-width="1.4" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <line x1="1042" y1="130" x2="1054" y2="130" stroke="#5B6F69" stroke-width="1.4"/>
+  <line x1="1042" y1="832" x2="1054" y2="832" stroke="#5B6F69" stroke-width="1.4"/>
+  <rect x="1038" y="451" width="20" height="66" rx="10" fill="#F6F7F2"/>
+  <text x="1053" y="484" text-anchor="middle" transform="rotate(-90 1053 484)" class="dim">260 mm</text>
+
+  <!-- enclosure body -->
+  <rect x="60" y="130" width="972" height="702" rx="12" fill="#FBFCFA" stroke="#14302B" stroke-width="4"/>
+  <rect x="72" y="142" width="948" height="678" rx="8" fill="#F4F7F3" stroke="#C9D8D1" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <text x="82" y="150" class="tiny">MOUNTING PLATE / DIN RAIL AREA — component positions nominal, not to scale</text>
+
+  <!-- top row -->
+  <rect x="84" y="158" width="206" height="86" rx="9" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.8"/>
+  <text x="100" y="180" class="card-title" style="fill:#B3261E">12 V DC INLET + F0 8 A</text>
+  <text x="100" y="198" class="box-text">Bottom-left gland · sensors separate</text>
+  <text x="100" y="214" class="box-text">Certified SELV adapter, outside only</text>
+  <text x="100" y="230" class="tiny" style="fill:#B3261E;font-weight:800">NO MAINS INSIDE · SEE LABEL L2</text>
+
+  <rect x="304" y="158" width="226" height="86" rx="9" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="320" y="180" class="card-title" style="fill:#0B6B4F">FUSE BLOCK F1–F9</text>
+  <text x="320" y="198" class="box-text">F1 2 A buck · F2 5 A switched bus</text>
+  <text x="320" y="214" class="box-text">F3–F7 1 A branches · F9 1.5 A mist</text>
+  <text x="320" y="230" class="tiny" style="fill:#8C5A2B;font-weight:800">F8 2 A ALWAYS-HOT → K7 COM only</text>
+
+  <rect x="544" y="158" width="260" height="86" rx="9" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="1.8"/>
+  <text x="560" y="180" class="card-title" style="fill:#0B6B4F">E-STOP TERMINAL + 12 V LOAD BUS</text>
+  <text x="560" y="198" class="box-text">E-stop lid/remote: NC1 → F2 → switched bus</text>
+  <text x="560" y="214" class="box-text">F8 → K7 COM (NOT through E-stop NC1)</text>
+  <text x="560" y="230" class="tiny" style="fill:#B3261E;font-weight:800">L3: PUMP/MIST/RETURN STOP — AERATOR STAYS ON</text>
+
+  <rect x="818" y="158" width="194" height="86" rx="9" fill="#FFF3D9" stroke="#B7781E" stroke-width="1.8"/>
+  <text x="834" y="180" class="card-title" style="fill:#8C5A2B">K7 AERATOR = FAIL-SAFE</text>
+  <text x="834" y="198" class="box-text">Always-hot fused branch F8</text>
+  <text x="834" y="214" class="box-text">NC closed when de-energised</text>
+  <text x="834" y="230" class="tiny" style="fill:#8C5A2B;font-weight:800">LABEL L4 AT K7 / AERATOR GLAND</text>
+
+  <!-- buck -->
+  <rect x="84" y="292" width="224" height="142" rx="10" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.8"/>
+  <text x="100" y="314" class="card-title" style="fill:#1D6FA5">5 V BUCK ≥5 A</text>
+  <text x="100" y="333" class="box-text">12 V → 5 V · 470 µF at output</text>
+  <text x="100" y="350" class="box-text">Heatsink up · ≥15 mm air gap</text>
+  <text x="100" y="367" class="box-text">Relay coils + ESP32 5V via JP1</text>
+  <text x="100" y="384" class="box-text">100 µF at relay board</text>
+  <text x="100" y="404" class="tiny" style="fill:#1D6FA5;font-weight:800">TP-02: 4.75–5.25 V, all 8 relays on</text>
+  <text x="100" y="421" class="tiny">Do not cover with cable bundles</text>
+
+  <!-- ESP32 -->
+  <rect x="350" y="292" width="224" height="166" rx="10" fill="#E7F3EE" stroke="#0B6B4F" stroke-width="2"/>
+  <text x="366" y="314" class="card-title" style="fill:#0B6B4F">ESP32-WROOM-32 DEVKIT</text>
+  <text x="366" y="334" class="box-text">USB edge LEFT (service access)</text>
+  <text x="366" y="351" class="box-text">Antenna at RIGHT edge</text>
+  <text x="366" y="368" class="box-text">JP1 service jumper reachable below</text>
+  <text x="366" y="385" class="box-text">I²C + sensor wires exit bottom</text>
+  <text x="366" y="406" class="tiny" style="fill:#0B6B4F;font-weight:800">Keep relay/pump load wires away from board</text>
+  <text x="366" y="423" class="tiny">3.3 V regulator must hold with Wi-Fi peaks</text>
+  <text x="366" y="440" class="tiny">Label L6 near JP1: OPEN FOR USB</text>
+
+  <!-- antenna keep-out -->
+  <rect x="584" y="280" width="108" height="194" rx="10" fill="#FFF7E8" stroke="#B7781E" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="638" y="377" text-anchor="middle" transform="rotate(-90 638 377)" class="card-title" style="fill:#8C5A2B;font-size:10.4px">ANTENNA KEEP-OUT ≥15 mm</text>
+  <text x="638" y="392" text-anchor="middle" transform="rotate(-90 638 392)" class="tiny" style="fill:#8C5A2B">no copper · blocks · cables</text>
+
+  <!-- relay board -->
+  <rect x="720" y="292" width="292" height="248" rx="10" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="2"/>
+  <text x="736" y="314" class="card-title" style="fill:#0B6B4F">8-CH ACTIVE-HIGH RELAY BOARD</text>
+  <text x="736" y="333" class="box-text">K1–K4 irrigation pumps Z1–Z4</text>
+  <text x="736" y="350" class="box-text">K5 mist · K6 return pump</text>
+  <text x="736" y="367" class="box-text">K7 aerator (NC) · K8 spare</text>
+  <text x="736" y="384" class="box-text">≥20 mm from ESP32 / MCP</text>
+  <text x="736" y="401" class="box-text">10 kΩ pulldowns on IN1–IN8</text>
+  <text x="736" y="418" class="tiny" style="fill:#B3261E;font-weight:800">Load wires exit DOWN to loads, away from sensors</text>
+  <!-- terminal blocks bottom of relay board -->
+  <rect x="736" y="490" width="28" height="34" rx="4" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="750" y="511" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">K1</text>
+  <rect x="768" y="490" width="28" height="34" rx="4" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="782" y="511" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">K2</text>
+  <rect x="800" y="490" width="28" height="34" rx="4" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="814" y="511" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">K3</text>
+  <rect x="832" y="490" width="28" height="34" rx="4" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="846" y="511" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">K4</text>
+  <rect x="864" y="490" width="28" height="34" rx="4" fill="#E8F1FA" stroke="#1D6FA5"/>
+  <text x="878" y="511" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">K5</text>
+  <rect x="896" y="490" width="28" height="34" rx="4" fill="#E8F1FA" stroke="#1D6FA5"/>
+  <text x="910" y="511" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">K6</text>
+  <rect x="928" y="490" width="28" height="34" rx="4" fill="#FFF3D9" stroke="#B7781E"/>
+  <text x="942" y="511" text-anchor="middle" class="tiny" style="fill:#8C5A2B;font-weight:800">K7</text>
+  <rect x="960" y="490" width="28" height="34" rx="4" fill="#F4F8FB" stroke="#7A8B85"/>
+  <text x="974" y="511" text-anchor="middle" class="tiny">K8</text>
+  <text x="862" y="482" text-anchor="middle" class="tiny">SCREW TERMINALS — load side at bottom</text>
+
+  <!-- MCP -->
+  <rect x="350" y="520" width="196" height="94" rx="10" fill="#FFF7E8" stroke="#B7781E" stroke-width="1.8"/>
+  <text x="364" y="542" class="card-title" style="fill:#8C5A2B">MCP23017 · 0x20</text>
+  <text x="364" y="560" class="box-text">Within 100 mm of ESP32</text>
+  <text x="364" y="576" class="box-text">Short SDA/SCL · 4.7 kΩ pull-ups</text>
+  <text x="364" y="592" class="box-text">Away from relay coils and pump leads</text>
+  <text x="364" y="607" class="tiny" style="fill:#8C5A2B;font-weight:800">GPA0–2 out · GPB0–1 in · 100 nF decoupling</text>
+
+  <!-- I2C from ESP to MCP -->
+  <path d="M 462 458 V 486 H 430 V 518" fill="none" stroke="#1D6FA5" stroke-width="1.8"/>
+  <path d="M 474 458 V 492 H 442 V 518" fill="none" stroke="#1D6FA5" stroke-width="1.8"/>
+  <text x="346" y="474" class="tiny" style="fill:#1D6FA5;font-weight:800">I²C SDA/SCL + 3V3/GND</text>
+
+  <!-- relay control harness routed below the antenna keep-out -->
+  <path d="M 558 458 V 482 H 706 V 448 H 718" fill="none" stroke="#0B6B4F" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="614" y="497" text-anchor="middle" class="tiny" style="fill:#0B6B4F;font-weight:800">relay IN1–IN5 harness (below keep-out)</text>
+
+  <!-- service / desiccant note -->
+  <rect x="720" y="560" width="292" height="82" rx="9" fill="#FBFCFA" stroke="#C9D8D1" stroke-width="1.5"/>
+  <text x="736" y="580" class="card-title">LID / SERVICE NOTES</text>
+  <text x="736" y="598" class="box-text">4-pin I²C header near lid edge: 3V3 · GND · SDA · SCL</text>
+  <text x="736" y="614" class="box-text">No display or RTC fitted in Rev B baseline</text>
+  <text x="736" y="630" class="box-text">Desiccant pouch velcroed inside lid, not on PCB</text>
+
+  <!-- terminal rail -->
+  <rect x="84" y="658" width="928" height="96" rx="10" fill="#FFFFFF" stroke="#0B6B4F" stroke-width="2"/>
+  <text x="100" y="680" class="card-title" style="fill:#0B6B4F">12-WAY TERMINAL RAIL — ferrules on all stranded wires, label both ends</text>
+  <rect x="100" y="692" width="210" height="46" rx="7" fill="#E7F3EE" stroke="#0B6B4F"/>
+  <text x="108" y="710" class="tiny" style="fill:#0B6B4F;font-weight:800">3V3 · GND (star) · 5V · I²C</text>
+  <text x="108" y="726" class="tiny">logic + sensor rail</text>
+  <rect x="320" y="692" width="210" height="46" rx="7" fill="#FFF3D9" stroke="#B7781E"/>
+  <text x="328" y="710" class="tiny" style="fill:#8C5A2B;font-weight:800">S-RAIN | S-SUMP | S-ESTOP</text>
+  <text x="328" y="726" class="tiny" style="fill:#8C5A2B">fail-safe float / sense inputs</text>
+  <rect x="540" y="692" width="232" height="46" rx="7" fill="#F4F8FB" stroke="#1D6FA5"/>
+  <text x="548" y="710" class="tiny" style="fill:#1D6FA5;font-weight:800">SOIL1–4 · IR1–4 · DHT · TANK</text>
+  <text x="548" y="726" class="tiny" style="fill:#1D6FA5">sensor group — left half of rail</text>
+  <rect x="782" y="692" width="214" height="46" rx="7" fill="#FDEBE9" stroke="#B3261E"/>
+  <text x="790" y="710" class="tiny" style="fill:#B3261E;font-weight:800">+12 V SW BUS · K1–K8 LOADS</text>
+  <text x="790" y="726" class="tiny" style="fill:#B3261E">keep right half separate from sensors</text>
+  <text x="84" y="776" class="tiny">Layout intent: 3.3 V/sensor terminals left · 5 V/logic middle · +12 V load terminals right · unused glands fitted with blind plugs.</text>
+
+  <!-- glands at bottom wall -->
+  <rect x="112" y="822" width="40" height="24" rx="5" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.6"/>
+  <circle cx="132" cy="834" r="6" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.4"/>
+  <text x="132" y="864" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">12 V IN</text>
+
+  <rect x="282" y="822" width="36" height="24" rx="5" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.6"/>
+  <circle cx="300" cy="834" r="6" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <rect x="334" y="822" width="36" height="24" rx="5" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.6"/>
+  <circle cx="352" cy="834" r="6" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <rect x="386" y="822" width="36" height="24" rx="5" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.6"/>
+  <circle cx="404" cy="834" r="6" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <rect x="438" y="822" width="36" height="24" rx="5" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.6"/>
+  <circle cx="456" cy="834" r="6" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <rect x="490" y="822" width="36" height="24" rx="5" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.6"/>
+  <circle cx="508" cy="834" r="6" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <rect x="542" y="822" width="36" height="24" rx="5" fill="#E8F1FA" stroke="#1D6FA5" stroke-width="1.6"/>
+  <circle cx="560" cy="834" r="6" fill="#FFFFFF" stroke="#1D6FA5"/>
+  <text x="430" y="864" text-anchor="middle" class="tiny" style="fill:#1D6FA5;font-weight:800">SENSOR GLANDS ×6 — soil, IR, DHT, tank, rain, sump</text>
+
+  <rect x="720" y="822" width="42" height="24" rx="5" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.6"/>
+  <circle cx="741" cy="834" r="6" fill="#FFFFFF" stroke="#B3261E"/>
+  <rect x="784" y="822" width="42" height="24" rx="5" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.6"/>
+  <circle cx="805" cy="834" r="6" fill="#FFFFFF" stroke="#B3261E"/>
+  <rect x="848" y="822" width="42" height="24" rx="5" fill="#FDEBE9" stroke="#B3261E" stroke-width="1.6"/>
+  <circle cx="869" cy="834" r="6" fill="#FFFFFF" stroke="#B3261E"/>
+  <rect x="912" y="822" width="42" height="24" rx="5" fill="#FFF3D9" stroke="#B7781E" stroke-width="1.6"/>
+  <circle cx="933" cy="834" r="6" fill="#FFFFFF" stroke="#B7781E"/>
+  <text x="835" y="864" text-anchor="middle" class="tiny" style="fill:#B3261E;font-weight:800">LOAD GLANDS ×4 — K1–K4 pumps · K5 mist · K6 return · K7 aerator</text>
+
+  <!-- drip loops -->
+  <path d="M 290 878 q20 20 40 0 M 342 878 q20 20 40 0 M 394 878 q20 20 40 0 M 446 878 q20 20 40 0 M 498 878 q20 20 40 0 M 550 878 q20 20 40 0" fill="none" stroke="#1D6FA5" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M 728 878 q20 20 40 0 M 792 878 q20 20 40 0 M 856 878 q20 20 40 0 M 920 878 q20 20 40 0" fill="none" stroke="#B3261E" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text x="550" y="912" text-anchor="middle" class="tiny">All field cables exit downward through glands with an outside drip loop. Drip loop shown dashed.</text>
+
+  <text x="60" y="946" class="small" style="font-weight:700">Farm Loop planning pack · Doc 04 BP-06 · Nominal internal size 360 × 260 × 140 mm — verify your enclosure before drilling; adjust positions without breaking keep-out rules.</text>
+  <text x="60" y="964" class="tiny">HITL: check lid clearance, gland tightness, antenna keep-out, label legibility and TP-01..TP-09 before connecting water loads.</text>
+
+  <!-- right panel -->
+  <rect x="1070" y="108" width="404" height="862" rx="16" fill="#FFFFFF" stroke="#C9D8D1" stroke-width="1.5"/>
+  <text x="1090" y="138" class="panel-title">PANEL FRONT / LID LABELS</text>
+  <text x="1090" y="154" class="tiny">Print on durable vinyl/engraved plate · English + Hindi + Telugu for exhibit</text>
+
+  <!-- labels -->
+  <rect x="1086" y="166" width="372" height="42" rx="8" fill="#FFFFFF" stroke="#C9D8D1"/>
+  <rect x="1094" y="172" width="44" height="30" rx="6" fill="#0B6B4F"/>
+  <text x="1116" y="191" text-anchor="middle" class="label-badge">L1</text>
+  <text x="1148" y="191" class="label-text" style="fill:#0B6B4F">FARM LOOP CONTROL UNIT — REV B</text>
+
+  <rect x="1086" y="214" width="372" height="42" rx="8" fill="#FFFFFF" stroke="#C9D8D1"/>
+  <rect x="1094" y="220" width="44" height="30" rx="6" fill="#F2D35B"/>
+  <text x="1116" y="239" text-anchor="middle" class="label-badge" style="fill:#14302B">L2</text>
+  <text x="1148" y="239" class="label-text">12 V DC ONLY — NO MAINS INSIDE</text>
+
+  <rect x="1086" y="262" width="372" height="42" rx="8" fill="#FFFFFF" stroke="#C9D8D1"/>
+  <rect x="1094" y="268" width="44" height="30" rx="6" fill="#B3261E"/>
+  <text x="1116" y="287" text-anchor="middle" class="label-badge">L3</text>
+  <text x="1148" y="287" class="label-text" style="fill:#B3261E">PUMP / MIST / RETURN STOP — AERATOR STAYS ON</text>
+
+  <rect x="1086" y="310" width="372" height="42" rx="8" fill="#FFFFFF" stroke="#C9D8D1"/>
+  <rect x="1094" y="316" width="44" height="30" rx="6" fill="#F2D35B"/>
+  <text x="1116" y="335" text-anchor="middle" class="label-badge" style="fill:#14302B">L4</text>
+  <text x="1148" y="335" class="label-text">AERATOR FAIL-SAFE: RUNS WHEN DE-ENERGISED</text>
+
+  <rect x="1086" y="358" width="372" height="42" rx="8" fill="#FFFFFF" stroke="#C9D8D1"/>
+  <rect x="1094" y="364" width="44" height="30" rx="6" fill="#1D6FA5"/>
+  <text x="1116" y="383" text-anchor="middle" class="label-badge">L5</text>
+  <text x="1148" y="383" class="label-text" style="fill:#1D6FA5">RAIN TANK / SUMP LOW-LEVEL FLOATS</text>
+
+  <rect x="1086" y="406" width="372" height="42" rx="8" fill="#FFFFFF" stroke="#C9D8D1"/>
+  <rect x="1094" y="412" width="44" height="30" rx="6" fill="#F2D35B"/>
+  <text x="1116" y="431" text-anchor="middle" class="label-badge" style="fill:#14302B">L6</text>
+  <text x="1148" y="431" class="label-text">JP1 — OPEN FOR USB PROGRAMMING</text>
+
+  <rect x="1086" y="454" width="372" height="42" rx="8" fill="#FFFFFF" stroke="#C9D8D1"/>
+  <rect x="1094" y="460" width="44" height="30" rx="6" fill="#0B6B4F"/>
+  <text x="1116" y="479" text-anchor="middle" class="label-badge">L7</text>
+  <text x="1148" y="479" class="label-text" style="fill:#0B6B4F">WATER SENSORS — 3.3 V ONLY</text>
+
+  <!-- placement rules -->
+  <text x="1090" y="524" class="panel-title">PLACEMENT RULES</text>
+  <text x="1090" y="545" class="small">• ESP32 antenna needs ≥15 mm clearance at right end: no</text>
+  <text x="1102" y="560" class="small">copper, terminal blocks, relay board or cable bundles.</text>
+  <text x="1090" y="580" class="small">• Relay board ≥20 mm from ESP32; load wires exit downward,</text>
+  <text x="1102" y="595" class="small">away from sensor wiring entering bottom-left.</text>
+  <text x="1090" y="615" class="small">• MCP23017 within 100 mm of ESP32, short SDA/SCL, away</text>
+  <text x="1102" y="630" class="small">from relay contacts and pump leads.</text>
+  <text x="1090" y="650" class="small">• Buck top-left, heatsink up, ≥15 mm air gap around it.</text>
+  <text x="1090" y="670" class="small">• Terminal rail: 3.3 V/sensors left · 5 V/logic middle ·</text>
+  <text x="1102" y="685" class="small">12 V loads right. Ferrules + labels on every wire.</text>
+  <text x="1090" y="705" class="small">• Glands: 12 V inlet separate; unused = blind plugs;</text>
+  <text x="1102" y="720" class="small">outside drip loops on every field cable.</text>
+  <text x="1090" y="740" class="small">• E-stop on lid or remote box; service loop allows lid</text>
+  <text x="1102" y="755" class="small">opening; L3 label beside it in EN/HI/TE.</text>
+
+  <!-- gland schedule -->
+  <text x="1090" y="786" class="panel-title">GLAND SCHEDULE</text>
+  <text x="1090" y="806" class="small"><tspan style="font-weight:800">G1 (bottom-left):</tspan> 12 V DC inlet — 2-core 18 AWG</text>
+  <text x="1090" y="824" class="small"><tspan style="font-weight:800">G2–G7 (×6):</tspan> sensors — 3/4-core 22–24 AWG</text>
+  <text x="1090" y="842" class="small"><tspan style="font-weight:800">G8–G11 (×4):</tspan> loads — K1–K4, K5, K6, K7</text>
+  <text x="1090" y="860" class="small"><tspan style="font-weight:800">E-stop:</tspan> lid/remote wiring via separate gland or service loop</text>
+
+  <rect x="1086" y="880" width="372" height="74" rx="9" fill="#FFF7E8" stroke="#B7781E" stroke-width="1.6"/>
+  <text x="1102" y="900" class="card-title" style="fill:#8C5A2B">BUILD GATE — BP-09</text>
+  <text x="1102" y="917" class="small">TP-01..TP-05 pass before any pump, mist maker or aerator</text>
+  <text x="1102" y="932" class="small">is connected. No mains inside. Never leave the rig powered</text>
+  <text x="1102" y="947" class="small">unattended during commissioning. Sign the HITL checklist.</text>
+</svg>
