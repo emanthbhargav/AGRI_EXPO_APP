@@ -1,0 +1,2 @@
+e560a6606a9149f5bf484ff7ad372c816305a113ffbb130e9cffd6f28fbaf154  farmloop-h0-debug.apk
+4d1b39efbc9d9a47e35800c2aeac490fc4959da1485ede7259b8ed3d4eb4d099  farmloop-h0-release.apk

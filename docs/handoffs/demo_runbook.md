@@ -1,0 +1,333 @@
+# Farm Loop H0 — Demo Runbook
+
+This runbook covers (A) the local loopback verification stack (Postgres +
+amqtt + worker + simulator, no cloud credentials) and (B) the cloud/device
+demo path (Supabase + managed TLS MQTT + Android device/emulator).
+
+> **Honesty note:** No cloud Supabase credentials, managed MQTT broker
+> credentials, Android emulator/device, or physical Rev B rig are available in
+> this environment. The local stack below was verified. The cloud steps and the
+> 8-step live app journey are written from the frozen plan/contracts and are
+> **unverified locally** — see `qa_report.md` for the exact unverified list.
+> Never present a local/simulated step as a cloud pass.
+
+All commands are PowerShell from the repo root `D:\SIgma porject` unless noted.
+Tool paths:
+
+```powershell
+$PY = 'D:\python_file\python.exe'
+$GIT = 'C:\Program Files\Git\cmd\git.exe'
+$env:PATH = 'C:\Program Files\Git\cmd;D:\tools\jdk17\bin;D:\tools\flutter\bin;D:\tools\android-sdk\platform-tools;' + $env:PATH
+$env:JAVA_HOME = 'D:\tools\jdk17'
+$env:ANDROID_HOME = 'D:\tools\android-sdk'
+$env:ANDROID_SDK_ROOT = 'D:\tools\android-sdk'
+$env:PYTHONIOENCODING = 'utf-8'
+```
+
+Seeded IDs (deterministic):
+
+- Site: `07361862-2d36-505b-b596-282f17a24f27` (`Farm Loop Model Farm`)
+- Device: `fl-esp32-001`
+- Demo account email: `demo@farmloop.local` (password supplied via
+  `DEMO_PASSWORD`, never committed)
+- Config: version `1`, canonical hash `8a8224ba`
+
+---
+
+## A. Local verification stack (no cloud required)
+
+Prerequisites: local PostgreSQL 16 running on `127.0.0.1:55432` (trust auth,
+user `postgres`; portable server under `D:\tools\pgsql`, data dir
+`C:\Users\user\AppData\Local\Temp\opencode\pgdata`), Python packages
+(`psycopg`, `paho-mqtt`, `pydantic`, `httpx`, `pytest`, `pytest-asyncio`) and
+`amqtt` CLI at `D:\python_file\Scripts\amqtt.exe`. Outbound internet is not
+needed once packages are installed.
+
+### A1. Create/reset and seed the local database
+
+```powershell
+# Choose a local-only password that is not a template placeholder
+# (never commit it; do not reuse a real password).
+$env:DEMO_EMAIL = 'demo@farmloop.local'
+$env:DEMO_PASSWORD = 'local-demo-only-<random>'
+
+# Fresh schema + bootstrap roles + migrations 0001-0004
+& $PY scripts\local_db.py reset --db farmloop --admin-dsn postgresql://postgres@127.0.0.1:55432/postgres
+
+# Deterministic, idempotent seed (org, site, user, device, config v1, flows,
+# seeded A/B trial with 7 days history, 3 demo water tests + warning alert)
+& $PY scripts\seed_h0.py --local-dsn postgresql://postgres@127.0.0.1:55432/farmloop
+```
+
+Other DB lifecycle commands: `local_db.py init --db farmloop` (create if
+missing + migrations), `local_db.py apply --db farmloop` (migrations only).
+`seed_h0.py` is safe to re-run; it preserves live device state / today's live
+runtime rows.
+
+Note: local DSN mode writes `auth.users` directly (pgcrypto bcrypt). There is
+no GoTrue/PostgREST/Realtime server in the local stack, so the Flutter app
+cannot sign in against local Postgres alone. Use the local stack to verify the
+worker/simulator/DB protocol and SQL/RPC behavior; the app UI needs cloud
+Supabase (or deterministic widget tests/fakes).
+
+### A2. Start the local MQTT broker (loopback only)
+
+```powershell
+# Terminal 1 — anonymous plaintext loopback broker on 127.0.0.1:18883
+& 'D:\python_file\Scripts\amqtt.exe' -c qa\local_broker.yaml
+```
+
+`qa/local_broker.yaml` is anonymous and loopback-only. Never bind it to a
+non-loopback interface. Production is TLS 8883 with certificate + hostname
+verification and per-device/bridge ACLs.
+
+### A3. Start the bridge worker
+
+```powershell
+# Terminal 2
+cd D:\SIgma porject\services\worker
+$env:PYTHONIOENCODING = 'utf-8'
+$env:MQTT_HOST = '127.0.0.1'
+$env:MQTT_PORT = '18883'
+$env:MQTT_USERNAME = 'local-demo'
+$env:MQTT_PASSWORD = 'local-demo-not-a-secret'
+$env:MQTT_ALLOW_PLAINTEXT = 'true'   # allowed only because host is 127.0.0.1
+$env:DATABASE_URL = 'postgresql://postgres@127.0.0.1:55432/farmloop'
+$env:SITE_ID = '07361862-2d36-505b-b596-282f17a24f27'
+$env:LOG_LEVEL = 'INFO'
+& 'D:\python_file\python.exe' -m farmloop_worker --check-config
+& 'D:\python_file\python.exe' -m farmloop_worker
+```
+
+`--check-config` prints a safe summary (secrets redacted). The worker needs
+outbound MQTT/Postgres only; no inbound ports. `Ctrl+C` stops cleanly.
+
+### A4. Start the device simulator
+
+```powershell
+# Terminal 3 (repo root)
+$env:PYTHONIOENCODING = 'utf-8'
+# Ensure no bridge credentials leak into the simulator device session:
+Remove-Item Env:MQTT_USERNAME,Env:MQTT_PASSWORD,Env:MQTT_DEVICE_USERNAME,Env:MQTT_DEVICE_PASSWORD -ErrorAction SilentlyContinue
+& $PY tools\simulator\farmloop_sim.py `
+  --host 127.0.0.1 --port 18883 --plaintext-localhost `
+  --site-id 07361862-2d36-505b-b596-282f17a24f27 --device-id fl-esp32-001 `
+  --mode MANUAL --control-port 18765 --tick-ms 100
+```
+
+`--mode MANUAL` keeps pumps off at boot until commanded. Plaintext is accepted
+only with `--plaintext-localhost` on `127.0.0.1`.
+
+Interactive hotkeys (type and press Enter):
+
+| Key | Effect |
+|---|---|
+| `w` | Toggle rain tank low (press once = low; press again = refill; 5 s stable clear debounce) |
+| `s` | Toggle sump low |
+| `e` | Toggle E-stop |
+| `f` | Toggle DHT fault |
+| `p` | Toggle soil zone 3 fault |
+| `o` | Toggle IO expander fault |
+| `t` / `T` | Tank temperature -1 °C / +1 °C |
+| `c` | Toggle clock sync |
+| `status` | Print full state JSON + scenario status |
+| `q` | Quit (publishes retained offline status so worker opens `DEVICE_OFFLINE`) |
+
+Optional localhost-only HTTP control API (when `--control-port` is set):
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:18765/status
+Invoke-RestMethod -Method Post http://127.0.0.1:18765/scenario/low-rain   # toggle
+Invoke-RestMethod -Method Post http://127.0.0.1:18765/scenario/reset
+# Other names: sump-low, estop, dht-fault, soil-fault, expander-fault,
+# clock-unsynced, tank-temp-high, tank-temp-low, rain
+```
+
+This API is a QA/demo aid only; it is not part of the device contract — MQTT
+remains the contract.
+
+### A5. Automated local end-to-end check (~35 s)
+
+```powershell
+# Stop any manual stack first so ports 18883/18765 are free.
+& $PY qa\local_e2e.py
+```
+
+It resets/seeds scratch DB `farmloop_e2e`, starts its own amqtt broker, worker
+and simulator on `127.0.0.1:18883` / control `18765`, and asserts 8 checks:
+broker, telemetry ingest + config sync, command accept/running state, command
+completed + counters, low-water alert + block, forced command rejected
+`LOW_RAIN_WATER`, low-water alert resolves after refill, `DEVICE_OFFLINE` on
+graceful shutdown. Exit 0 only if all pass. See `qa/gate_local_e2e.log` for the
+latest captured run.
+
+### A6. Seed lookup SQL (trial / site / water tests)
+
+Use any Postgres client/psycopg (no `psql` required; example with Python):
+
+```powershell
+& $PY -c "import psycopg; c=psycopg.connect('postgresql://postgres@127.0.0.1:55432/farmloop'); print(c.execute(\"select id,name,status,is_demo from trials where site_id='07361862-2d36-505b-b596-282f17a24f27'\").fetchall())"
+```
+
+Equivalent SQL:
+
+```sql
+select id, name, status, start_date, end_date, is_demo
+from public.trials
+where site_id = '07361862-2d36-505b-b596-282f17a24f27';
+
+select id, tested_at, ph, ammonia_ppm, nitrite_ppm, is_demo
+from public.water_tests
+where site_id = '07361862-2d36-505b-b596-282f17a24f27'
+order by tested_at desc;
+```
+
+### A7. Reset / reseed
+
+```powershell
+& $PY scripts\local_db.py reset --db farmloop --admin-dsn postgresql://postgres@127.0.0.1:55432/postgres
+& $PY scripts\seed_h0.py --local-dsn postgresql://postgres@127.0.0.1:55432/farmloop
+# or idempotent reseed only (no drop):
+& $PY scripts\seed_h0.py --local-dsn postgresql://postgres@127.0.0.1:55432/farmloop
+```
+
+For the scratch E2E DB, `python qa\local_e2e.py` resets it every run (or pass
+`--no-reset` to reuse).
+
+---
+
+## B. Cloud / device demo mode (requires human-owned credentials — UNVERIFIED locally)
+
+Fill a local `.env` (copy `.env.example`; never commit it) or export the
+variables in each terminal:
+
+| Variable | Used by | Notes |
+|---|---|---|
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Flutter app, seed | Public anon/publishable key only; RLS protects data |
+| `SUPABASE_SERVICE_ROLE_KEY` | `scripts/seed_h0.py` cloud mode only | Secret; **never** in app or logs |
+| `DATABASE_URL` | Worker / seed cloud | Cloud Postgres URI with TLS (`sslmode=require` for pooler); worker/seed only |
+| `MQTT_HOST`, `MQTT_PORT=8883`, `MQTT_CA_PATH` | Worker, simulator | Managed broker TLS 8883; cert + hostname verification always on |
+| `MQTT_USERNAME`, `MQTT_PASSWORD` | Worker | Bridge credential with wildcard subscribe / command+config publish ACL |
+| `MQTT_DEVICE_USERNAME`, `MQTT_DEVICE_PASSWORD` | Simulator (or firmware) | Device credential restricted to `fl-esp32-001` topics |
+| `DEMO_EMAIL`, `DEMO_PASSWORD` | Seed, demo team | Use a non-placeholder password; share only within demo team |
+| `SITE_ID` | Worker, simulator, app `--dart-define`, seed override | `07361862-2d36-505b-b596-282f17a24f27` |
+| `DEVICE_ID` | Simulator, app `--dart-define` | `fl-esp32-001` |
+| `DEMO_MODE=true` | App `--dart-define` | Shows "Demo build" footer; Demo ribbon still driven by data source |
+| `DEMO_EMAIL`, `DEMO_PASSWORD` | App sign-in | Seeded owner account |
+
+1. **Apply migrations** to the cloud Postgres (Supabase SQL editor or CLI):
+   `supabase/migrations/0001_schema.sql`, `0002_rls_helpers_policies.sql`,
+   `0003_rpcs.sql`, `0004_realtime_publication.sql` in order.
+2. **Seed** (cloud mode, uses Admin API + PostgREST with service-role key;
+   keep the key only in this shell/`.env`):
+   ```powershell
+   $env:PYTHONIOENCODING='utf-8'
+   $env:SUPABASE_URL='https://<project>.supabase.co'
+   $env:SUPABASE_SERVICE_ROLE_KEY='<service-role key>'
+   $env:DEMO_EMAIL='demo@farmloop.local'
+   $env:DEMO_PASSWORD='<demo password>'
+   & $PY scripts\seed_h0.py
+   ```
+   Ensure the demo user's email is confirmed (the seed script does this in
+   cloud mode). Site UUID override via `SITE_ID` if needed.
+3. **Worker** (cloud env, TLS 8883; do NOT set `MQTT_ALLOW_PLAINTEXT`):
+   ```powershell
+   cd services\worker
+   $env:MQTT_HOST='<broker host>'; $env:MQTT_PORT='8883'
+   $env:MQTT_USERNAME='bridge-h0'; $env:MQTT_PASSWORD='<bridge password>'
+   $env:MQTT_CA_PATH='<path to broker CA .pem>'
+   $env:DATABASE_URL='postgresql://postgres:<password>@<host>:5432/postgres?sslmode=require'
+   $env:SITE_ID='07361862-2d36-505b-b596-282f17a24f27'
+   & $PY -m farmloop_worker --check-config
+   & $PY -m farmloop_worker
+   ```
+   The worker host needs outbound access only (a laptop or free-tier worker
+   with no inbound ports is acceptable; keep it awake for the demo).
+4. **Simulator** (cloud device credentials; TLS default):
+   ```powershell
+   $env:MQTT_HOST='<broker host>'; $env:MQTT_PORT='8883'
+   $env:MQTT_CA_PATH='<broker CA .pem>'
+   $env:MQTT_DEVICE_USERNAME='dev-fl-esp32-001'; $env:MQTT_DEVICE_PASSWORD='<device password>'
+   & $PY tools\simulator\farmloop_sim.py `
+     --site-id 07361862-2d36-505b-b596-282f17a24f27 --device-id fl-esp32-001 --mode MANUAL
+   ```
+   (Do not pass `--plaintext-localhost` for cloud.)
+5. **Flutter app** build/run (from `app/`):
+   ```powershell
+   cd D:\SIgma porject\app
+   flutter pub get
+   flutter analyze --no-pub
+   flutter test --no-pub
+   flutter build apk --debug
+   # copy artifact (if build succeeds):
+   Copy-Item build\app\outputs\flutter-apk\app-debug.apk ..\qa\release\farmloop-h0-debug.apk
+   flutter run -d <android-device-or-emulator-id> `
+     --dart-define=SUPABASE_URL=https://<project>.supabase.co `
+     --dart-define=SUPABASE_ANON_KEY=<anon/publishable key> `
+     --dart-define=SITE_ID=07361862-2d36-505b-b596-282f17a24f27 `
+     --dart-define=DEVICE_ID=fl-esp32-001 `
+     --dart-define=DEMO_MODE=true
+   ```
+   The APK can also be installed on a phone with the same `--dart-define`
+   values baked in at build time (`flutter build apk --debug --dart-define=...`).
+   See `qa/release/SHA256SUMS.txt` / `qa_report.md` for the artifact status and
+   checksums. Never commit signing keys or `.env`.
+
+---
+
+## C. 8-step H0 demo journey (live app; unverified locally without cloud/device)
+
+Setup: simulator, broker and worker running (Section B), app signed in on an
+Android device/emulator, phone/laptop on power, fallback screenshots/report
+ready in case connectivity fails.
+
+| Step | Exact action | Expected on screen |
+|---|---|---|
+| 1 | Open app / sign in with the seeded demo account | Home title `Farm Loop Model Farm`; amber ribbon **`Demo — simulated device`**; live state updated a few seconds ago; loop card, Home quick actions visible. |
+| 2 | Tap bottom **Zones** tab -> tap **Zone 1** card -> **Water now** -> choose **30 s** -> **Start watering for 30 s** | Sheet closes; pump status shows **Sending.** -> **Waiting for device.** only after accept while state is still off -> **Running — N s left** with progress bar and **Stop** once the simulator's authoritative state has zone 1 `on:true` -> **Completed** after 30 s; runtime/litres update. Never shows Running before authoritative on. |
+| 3 | In the simulator terminal press `w` (or `Invoke-RestMethod -Method Post http://127.0.0.1:18765/scenario/low-rain` on local stack) | Within ~3 s (after debounce + realtime/poll) a critical banner appears: **Rain tank is low** / irrigation paused; Zones list shows **Irrigation paused — rain tank is low.** and all four cards **Blocked — rain tank low**; Zone detail **Water now** disabled with reason **Rain tank is low — watering is disabled.**; any running irrigation stops; forced command is rejected `LOW_RAIN_WATER`. |
+| 4 | Press `w` again (or POST `/scenario/low-rain` again) to refill | After ~5 s stable float clear, `LOW_RAIN_WATER` alert resolves; blocked state clears; manual watering re-enabled. |
+| 5 | Bottom **Water** tab -> **Log water test**; enter pH `8.9`, ammonia `0.10`, nitrite `0.05` (optional temp/notes); **Save test** | Form validation passes; preview warns pH above range; returns to Water with **Water test saved.** SnackBar; latest test card shows **Out of range** / **Above your range** for pH and guidance card. Home bell/alert summary shows 1 warning; **Alerts** list shows warning **pH outside your range**. |
+| 6 | Bottom **Insights** tab -> tap the trial **Water trial - fixed vs sensor** (or seeded trial name from DB) | Trial card shows Fixed-time vs Sensor-based arms, **Demo — seeded history** chip, **7 days + today**. Detail shows each arm's flow/runtime/estimated litres with **Estimated** chips, delta text (e.g. “Sensor arm used 2.3 L less so far (Estimated)”), method note, limitations, seeded-history note; no winner/yield claims. |
+| 7 | Bottom **More** tab -> **Language** -> tap **हिन्दी**, then **తెలుగు** | Titles, tabs, cards, alerts, buttons and SnackBar update immediately without restart; language persists after app restart; no overflow at 360 dp width. Return to **English** via the same screen. |
+| 8 | Turn off Wi-Fi/mobile data on the phone (or enable airplane mode) and pull to refresh | Cached dashboard stays visible with **Offline — last updated …** banner and **Offline** chip; Zone run controls disabled with offline reason; **Log water test** disabled with helper text; no command is queued or later replayed; no fake success. Reconnect and pull to refresh to restore live updates. |
+
+Optional extra check (Alerts acknowledge): **Home bell -> Alert row** (e.g.
+water pH warning) -> **Acknowledge** -> status becomes **Acknowledged** and the
+banner says acknowledged pending condition clear; alert is not resolved. For
+water-quality alerts **View water test** opens the test detail.
+
+### What works on the local stack vs what needs cloud credentials
+
+- **Local stack verified:** worker/simulator/Postgres path (telemetry, config
+  sync, 10 s command lifecycle, low-rain alert/block/reject/clear,
+  `DEVICE_OFFLINE` on shutdown), all Python suites, Flutter widget/unit tests
+  including the UI states above against fakes, and golden UI renders.
+- **Needs cloud Supabase + managed broker + Android device/emulator
+  (UNVERIFIED here):** live app sign-in, live Realtime/polling updates from
+  cloud Postgres to the app, 30 s run on a real device UI, cloud TLS MQTT,
+  broker ACLs, live offline/reconnect against Supabase. The gradle/Android
+  APK build status in this environment is recorded in `qa_report.md` (do not
+  assume success without reading it).
+- **Needs physical rig + human (UNVERIFIED):** TP-01..TP-13 in
+  `firmware_hitl.md`.
+
+---
+
+## D. Fallback when there is no internet / cloud fails
+
+- Never fake a live step. State plainly: “The simulator/worker/cloud isn't
+  responding; here are the automated test results and cached/demo views.”
+- **App already loaded once:** cached snapshot is shown with
+  **Offline — last updated …** banner, read-only data, disabled run/log
+  controls, no queued commands. This is a truthful degraded demo, not a live
+  control pass.
+- **App has no cache / cannot sign in:** offline empty state
+  (`No saved data yet`) or sign-in network message. Show
+  `qa/screenshots/` golden renders, `qa_report.md`, and run
+  `python qa\local_e2e.py` / `pytest` suites live as evidence instead.
+- **Worker/broker unavailable:** the simulator can run local-only (control API
+  still works) and the worker can be restarted; the app will show stale/offline
+  data rather than inventing state.
+- If a P0 safety-contract defect appears, stop the demo; do not bypass safety
+  blocks or edit frozen contracts to make a step pass.
