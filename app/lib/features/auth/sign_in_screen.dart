@@ -43,6 +43,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         );
   }
 
+  Future<void> _demoSignIn() async {
+    final config = ref.read(appConfigProvider);
+    if (!config.demoAutoLoginAvailable) return;
+    FocusScope.of(context).unfocus();
+    ref.read(authControllerProvider.notifier).clearError();
+    await ref.read(authControllerProvider.notifier).signIn(
+          email: config.demoEmail,
+          password: config.demoPassword,
+        );
+  }
+
   Future<void> _openLanguageSheet() async {
     await showModalBottomSheet<void>(
       context: context,
@@ -207,6 +218,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         loading: submitting,
                         onPressed: submitting ? null : _submit,
                       ),
+                      if (config.demoAutoLoginAvailable) ...[
+                        const SizedBox(height: AppSpacing.s2),
+                        Center(
+                          child: TextButton.icon(
+                            key: const Key('signInDemoButton'),
+                            onPressed: submitting ? null : _demoSignIn,
+                            icon: const Icon(Icons.science_outlined, size: 18),
+                            label: Text(l10n.signInDemoButton),
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: AppSpacing.s5),
                       Center(
                         child: TextButton.icon(

@@ -59,6 +59,7 @@
   "signInHidePassword": "పాస్‌వర్డ్ దాచు",
   "signInButton": "సైన్ ఇన్",
   "signInSigningIn": "సైన్ ఇన్ అవుతోంది…",
+  "signInDemoButton": "?????? ???? ??? ??????",
   "signInEmailRequired": "మీ ఇమెయిల్ చిరునామా నమోదు చేయండి.",
   "signInEmailInvalid": "చెల్లుబాటు అయ్యే ఇమెయిల్ నమోదు చేయండి.",
   "signInPasswordRequired": "మీ పాస్‌వర్డ్ నమోదు చేయండి.",

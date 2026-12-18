@@ -409,6 +409,12 @@ abstract class AppLocalizations {
   /// **'Signing in…'**
   String get signInSigningIn;
 
+  /// No description provided for @signInDemoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in as demo'**
+  String get signInDemoButton;
+
   /// No description provided for @signInEmailRequired.
   ///
   /// In en, this message translates to:

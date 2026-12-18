@@ -46,18 +46,19 @@ mobile demo, or rebuild with real `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
 | Field | Value |
 |---|---|
 | File | `qa/release/farmloop-h0-local-demo.apk` |
-| Built from | `app/` with `flutter build apk --release --dart-define=SUPABASE_URL=http://192.168.1.19:54321 --dart-define=SUPABASE_ANON_KEY=local-anon-key --dart-define=SITE_ID=07361862-2d36-505b-b596-282f17a24f27 --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true` |
-| Size | 60,146,716 bytes (57.36 MiB) |
-| SHA-256 | `c92e35379dcea9f82717392e303c85a9cc61772dd5760dd1190ee349352583aa` |
+| Built from | `app/` with `flutter build apk --release --dart-define=SUPABASE_URL=http://192.168.29.191:54321 --dart-define=SUPABASE_ANON_KEY=local-anon-key --dart-define=SITE_ID=07361862-2d36-505b-b596-282f17a24f27 --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true --dart-define=DEMO_EMAIL=... --dart-define=DEMO_PASSWORD=...` (demo credentials from local `.env.local`, never committed) |
+| Size | 60,146,756 bytes (57.36 MiB) |
+| SHA-256 | `f3688094557f7603b86d16a654bc31d70d3cdab80bc9aeaa5c122e06de0791c8` |
 | Signing | Debug signing config (template default; not store-signed) |
-| Network security | HTTPS required by default; plain HTTP allowed only for local demo hosts (`192.168.1.19`, `127.0.0.1`, `localhost`, `10.0.2.2`) via `app/android/app/src/main/res/xml/network_security_config.xml` |
-| Backend target | Local full stack running on this PC: `python scripts\\run_local_demo.py` (PC web preview at `http://127.0.0.1:54321/`, LAN API at `http://192.168.1.19:54321/`) |
+| Network security | HTTPS required by default; plain HTTP allowed only for local demo hosts (`192.168.29.191`, `192.168.1.9`, `192.168.1.19`, `127.0.0.1`, `localhost`, `10.0.2.2`) via `app/android/app/src/main/res/xml/network_security_config.xml` |
+| Backend target | Local full stack running on this PC: `python scripts\\run_local_demo.py` (PC web preview at `http://127.0.0.1:54321/`, LAN API at `http://192.168.29.191:54321/`). Includes the small **Sign in as demo** button (credentials baked in via gitignored local `--dart-define` values; local demo artifact only). |
 | Device verification | **Not installed/run on a physical phone** (no Android device attached in the build environment); install with `adb install -r qa\\release\\farmloop-h0-local-demo.apk` or copy to the phone |
 
 Install on a phone on the same Wi-Fi as the PC running the local demo stack.
 If the PC's LAN IP changes, update `app/android/app/src/main/res/xml/network_security_config.xml`,
 rebuild the APK/web with the new IP, and restart the stack (for loopback-only
 `adb reverse tcp:54321 tcp:54321` testing, build with `http://127.0.0.1:54321`).
+Current PC Wi-Fi IP at build time: `192.168.29.191` (the launcher prints the current LAN URL; Wi-Fi DHCP IPs can change ? if so, update `network_security_config.xml` and rebuild with the new URL).
 Windows Firewall must allow inbound TCP 54321 for the phone to reach the PC
 (admin PowerShell: `New-NetFirewallRule -DisplayName "Farm Loop local backend" -Direction Inbound -LocalPort 54321 -Protocol TCP -Action Allow`).
 For a cloud Supabase deployment, rebuild with your `https://…supabase.co`

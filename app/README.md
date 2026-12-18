@@ -36,9 +36,15 @@ python scripts/run_local_demo.py --reset
 The PC preview is a Flutter web build (`flutter build web --release` served by
 the local backend; Realtime websocket is absent so the app's 3-second polling
 fallback is used). The local-demo Android APK is
-`qa/release/farmloop-h0-local-demo.apk` (targets `http://192.168.1.19:54321`
+`qa/release/farmloop-h0-local-demo.apk` (targets `http://192.168.29.191:54321`
 on the same Wi-Fi; cleartext allowed only for local demo hosts via
-`android/app/src/main/res/xml/network_security_config.xml`). See
+`android/app/src/main/res/xml/network_security_config.xml`).
+
+Local demo builds may also pass `--dart-define=DEMO_EMAIL=...
+--dart-define=DEMO_PASSWORD=...` (from the gitignored `.env.local`) to show a
+small **Sign in as demo** button on the sign-in screen. Both defines are
+required and the flag must be set; the button is hidden otherwise and no
+credentials are compiled into normal/cloud builds. See
 `docs/handoffs/demo_runbook.md` ?0. Cloud Supabase remains the production
 path; rebuild with your `https://?supabase.co` defines for cloud use.
 

@@ -181,6 +181,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get signInSigningIn => 'సైన్ ఇన్ అవుతోంది…';
 
   @override
+  String get signInDemoButton => '?????? ???? ??? ??????';
+
+  @override
   String get signInEmailRequired => 'మీ ఇమెయిల్ చిరునామా నమోదు చేయండి.';
 
   @override

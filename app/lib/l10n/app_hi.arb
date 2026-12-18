@@ -59,6 +59,7 @@
   "signInHidePassword": "पासवर्ड छिपाएँ",
   "signInButton": "साइन इन करें",
   "signInSigningIn": "साइन इन हो रहा है…",
+  "signInDemoButton": "???? ?? ??? ??? ???? ?? ????",
   "signInEmailRequired": "अपना ईमेल पता दर्ज करें।",
   "signInEmailInvalid": "मान्य ईमेल पता दर्ज करें।",
   "signInPasswordRequired": "अपना पासवर्ड दर्ज करें।",

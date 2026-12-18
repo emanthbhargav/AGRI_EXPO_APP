@@ -66,6 +66,7 @@
   "signInHidePassword": "Hide password",
   "signInButton": "Sign in",
   "signInSigningIn": "Signing in…",
+  "signInDemoButton": "Sign in as demo",
   "signInEmailRequired": "Enter your email address.",
   "signInEmailInvalid": "Enter a valid email address.",
   "signInPasswordRequired": "Enter your password.",

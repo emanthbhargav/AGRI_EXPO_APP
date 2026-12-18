@@ -58,7 +58,7 @@ and the device simulator in one command.
    - PC preview: `http://127.0.0.1:54321/` (Flutter web build served by the
      local backend)
    - LAN preview/API: `http://<PC-LAN-IP>:54321/` (currently
-     `http://192.168.1.19:54321/`)
+     `http://192.168.29.191:54321/`)
    - Demo email from `.env.local` (`demo@farmloop.local`); password is
      `DEMO_PASSWORD` from `.env.local` (never printed or committed)
    - Simulator control API `http://127.0.0.1:18765/` and logs in
@@ -67,19 +67,21 @@ and the device simulator in one command.
    Keep this terminal/window open while using the app; `Ctrl+C` stops
    backend, simulator, worker and broker cleanly.
 3. **PC preview:** open `http://127.0.0.1:54321/` in a browser and sign in with
-   the demo account. Live device updates use the app's 3-second polling
-   fallback in this local preview because the local backend does not implement
-   Realtime websockets (`/realtime/v1/**` returns 426; see D-13). The cloud
-   Supabase path still uses Realtime + polling fallback.
+   the demo account ? or tap the small **Sign in as demo** button under the
+   Sign in button (present when the build includes `DEMO_EMAIL`/`DEMO_PASSWORD`
+   dart-defines from `.env.local`, see D-18). Live device updates use the app's
+   3-second polling fallback in this local preview because the local backend
+   does not implement Realtime websockets (`/realtime/v1/**` returns 426; see
+   D-13). The cloud Supabase path still uses Realtime + polling fallback.
 4. **Android demo APK (primary mobile artifact):**
    `qa/release/farmloop-h0-local-demo.apk` is a release build configured for
-   `SUPABASE_URL=http://192.168.1.19:54321` with cleartext allowed only for the
+   `SUPABASE_URL=http://192.168.29.191:54321` with cleartext allowed only for the
    local demo hosts (D-15/D-16). Install it with
    `adb install -r qa\release\farmloop-h0-local-demo.apk` or copy it to the
    phone. The phone must be on the **same Wi-Fi** as the PC running the stack;
    allow inbound TCP 54321 in Windows Firewall if prompted (admin PowerShell:
    `New-NetFirewallRule -DisplayName "Farm Loop local backend" -Direction Inbound -LocalPort 54321 -Protocol TCP -Action Allow`).
-   If your PC's LAN IP changes, update `192.168.1.19` in
+   If your PC's LAN IP changes, update `192.168.29.191` in
    `app/android/app/src/main/res/xml/network_security_config.xml` and rebuild
    the APK/web with the new `SUPABASE_URL` (see step 5), then restart the
    stack. The APK was built and manifest-checked but not installed on a
@@ -90,19 +92,27 @@ and the device simulator in one command.
    ```powershell
    $env:PATH = 'C:\Program Files\Git\cmd;D:\tools\jdk17\bin;D:\tools\flutter\bin;D:\tools\android-sdk\platform-tools;' + $env:PATH
    $env:JAVA_HOME='D:\tools\jdk17'; $env:ANDROID_HOME='D:\tools\android-sdk'; $env:ANDROID_SDK_ROOT='D:\tools\android-sdk'
+   # Optional demo auto-login button: read local-only values without printing them:
+   $demo = @{}; Get-Content ..\.env.local | ForEach-Object { if ($_ -match '^([A-Za-z0-9_]+)=(.*)$') { $demo[$Matches[1]] = $Matches[2] } }
    # PC web preview (served by the local backend from app/build/web):
    flutter build web --release `
      --dart-define=SUPABASE_URL=http://127.0.0.1:54321 `
      --dart-define=SUPABASE_ANON_KEY=local-anon-key `
      --dart-define=SITE_ID=07361862-2d36-505b-b596-282f17a24f27 `
-     --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true
+     --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true `
+     --dart-define=DEMO_EMAIL=$($demo['DEMO_EMAIL']) --dart-define=DEMO_PASSWORD=$($demo['DEMO_PASSWORD'])
    # Local-demo mobile APK (use the PC LAN IP; update network_security_config.xml if it changes):
    flutter build apk --release `
-     --dart-define=SUPABASE_URL=http://192.168.1.19:54321 `
+     --dart-define=SUPABASE_URL=http://192.168.29.191:54321 `
      --dart-define=SUPABASE_ANON_KEY=local-anon-key `
      --dart-define=SITE_ID=07361862-2d36-505b-b596-282f17a24f27 `
-     --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true
+     --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true `
+     --dart-define=DEMO_EMAIL=$($demo['DEMO_EMAIL']) --dart-define=DEMO_PASSWORD=$($demo['DEMO_PASSWORD'])
    ```
+
+   The **Sign in as demo** button is shown only when `DEMO_MODE=true` and both
+   `DEMO_EMAIL`/`DEMO_PASSWORD` defines are non-empty. Omitting those defines
+   (normal/cloud builds) hides the button and compiles no credentials.
 6. **Trigger scenarios:** POST to the simulator control API, e.g. low rain on:
    `Invoke-RestMethod -Method Post http://127.0.0.1:18765/scenario/low-rain -ContentType application/json -Body '{}'`
    (repeat to clear; other scenarios: `sump-low`, `estop`, `tank-temp-high`,
@@ -120,6 +130,38 @@ and the device simulator in one command.
    smoke covered in `AGENT-A9.md`). Reset/reseed DB only:
    `python scripts/local_db.py reset --db farmloop_demo --admin-dsn postgresql://postgres@127.0.0.1:55432/postgres`
    then `DEMO_EMAIL=... DEMO_PASSWORD=... python scripts/seed_h0.py --local-dsn postgresql://postgres@127.0.0.1:55432/farmloop_demo`.
+
+### 0.1 Real ESP32 sensors instead of the simulator
+
+The ESP32 on USB (CP210x `COM3`) is supported as the device source through the
+serial bridge `services/esp32_bridge/`:
+
+```powershell
+# Simulator is replaced by the real ESP32 (AGRI_SYNC Rev B firmware required):
+& D:\python_file\python.exe scripts\run_local_demo.py --reset --device-source esp32 --esp32-port COM3
+# or double-click Start_FarmLoop_ESP32.bat
+```
+
+How it works: the bridge opens `COM3` at 115200 baud, polls the firmware's
+schema-1 `json` snapshot every 2 s, publishes it to MQTT (`state`/`status`),
+forwards app `cmd` messages to the firmware serial CLI and publishes contract
+`ack`s (clock-sync, expiry, device-id, dedupe and duration/target checks are
+enforced by the bridge; firmware safety blocks always apply). The app itself
+still talks only to the local backend. Keep other serial monitors closed so
+only the bridge owns `COM3`. Opening the port resets the ESP32 into safe boot
+(pumps/mist/return off, aerator fail-safe on).
+
+**Hardware state observed 2026-12-18 on the attached board (AGRI_SYNC
+`h0-0.1.0`, device `fl-esp32-001`):** schema-1 JSON was read and validated by
+the worker models; live air sensor `29.0 ?C / 46?47 % RH`, rain float OK, IR
+valid; **`IO_EXPANDER_FAULT` active** (MCP23017 not detected: all pumps, mist
+and return blocked; aerator ON fail-safe), soil/sump/E-stop/tank sensors
+invalid; clock `unsynced` (no WiFi/SNTP) so remote commands are rejected
+`CLOCK_UNSYNCED`. Later the board was found running a minimal **D19 motor bench
+CLI** instead of AGRI_SYNC, so app sensor-link verification had to wait for the
+AGRI_SYNC firmware to be restored. The local preview was left running with the
+simulator device source meanwhile. See `services/esp32_bridge/README.md` and
+`docs/handoffs/AGENT-A10.md`.
 
 ---
 

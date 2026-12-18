@@ -181,6 +181,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInSigningIn => 'Signing in…';
 
   @override
+  String get signInDemoButton => 'Sign in as demo';
+
+  @override
   String get signInEmailRequired => 'Enter your email address.';
 
   @override

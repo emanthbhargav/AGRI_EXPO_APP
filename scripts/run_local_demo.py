@@ -9,7 +9,9 @@ Starts (all on one machine, loopback-only device traffic):
 2. an ``amqtt`` loopback MQTT broker on ``127.0.0.1:<mqtt-port>``;
 3. the bridge worker (``python -m farmloop_worker``) connected to that broker
    and to the local PostgreSQL database;
-4. the device simulator (``tools/simulator/farmloop_sim.py``) in MANUAL mode.
+4. the device source: either the device simulator (``tools/simulator/farmloop_sim.py``)
+   or, with ``--device-source esp32``, the USB-serial ESP32 bridge
+   (``services/esp32_bridge``) reading a real AGRI_SYNC ESP32 on COM3.
 
 The database is initialised/reset/seeded as needed using ``scripts/local_db.py``
 and ``scripts/seed_h0.py --local-dsn``. Demo credentials come only from the
@@ -71,6 +73,7 @@ PLACEHOLDER_PREFIX = "CHANGE_ME"
 AMQTT = Path(PY).parent / "Scripts" / "amqtt.exe"
 WORKER_DIR = ROOT / "services" / "worker"
 SIMULATOR = ROOT / "tools" / "simulator" / "farmloop_sim.py"
+ESP32_BRIDGE_RUN = ROOT / "services" / "esp32_bridge" / "run.py"
 BACKEND_RUN = ROOT / "services" / "local_backend" / "run.py"
 BROKER_YAML = ROOT / "qa" / "local_broker.yaml"
 SEED_SCRIPT = ROOT / "scripts" / "seed_h0.py"
@@ -568,6 +571,26 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--device-source",
+        choices=("simulator", "esp32"),
+        default=None,
+        help=(
+            "device source for telemetry (default: LOCAL_DEVICE_SOURCE from "
+            "env/.env.local, else simulator)"
+        ),
+    )
+    parser.add_argument(
+        "--esp32-port",
+        default=None,
+        help="ESP32 USB serial port for --device-source esp32 (default: ESP32_PORT or COM3)",
+    )
+    parser.add_argument(
+        "--esp32-baud",
+        type=int,
+        default=None,
+        help="ESP32 serial baud (default: ESP32_BAUD or 115200)",
+    )
+    parser.add_argument(
         "--log-dir",
         default=DEFAULT_LOG_DIR,
         help="directory for child process logs (default: qa/local_demo_logs)",
@@ -600,6 +623,7 @@ def main(argv: list[str] | None = None) -> int:
     for path, label in (
         (AMQTT, "amqtt CLI"),
         (SIMULATOR, "simulator"),
+        (ESP32_BRIDGE_RUN, "ESP32 serial bridge"),
         (BACKEND_RUN, "local backend launcher"),
         (BROKER_YAML, "broker config qa/local_broker.yaml"),
     ):
@@ -664,6 +688,24 @@ def main(argv: list[str] | None = None) -> int:
             DEFAULT_CONTROL_PORT,
             "simulator control port",
         )
+        args.device_source = (
+            args.device_source or setting("LOCAL_DEVICE_SOURCE") or "simulator"
+        ).lower()
+        if args.device_source not in ("simulator", "esp32"):
+            raise DemoError(
+                "LOCAL_DEVICE_SOURCE/--device-source must be simulator or esp32"
+            )
+        args.esp32_port = (args.esp32_port or setting("ESP32_PORT") or "COM3").strip()
+        raw_baud = args.esp32_baud
+        if raw_baud is None:
+            raw_baud_str = setting("ESP32_BAUD")
+            try:
+                raw_baud = int(raw_baud_str) if raw_baud_str else 115200
+            except ValueError:
+                raise DemoError("ESP32_BAUD must be an integer") from None
+        args.esp32_baud = int(raw_baud)
+        if args.esp32_baud <= 0:
+            raise DemoError("ESP32_BAUD must be positive")
     except DemoError as exc:
         print(f"error: {exc}", file=sys.stderr, flush=True)
         return 2
@@ -671,8 +713,9 @@ def main(argv: list[str] | None = None) -> int:
     ports = {
         "backend": args.port,
         "mqtt": args.mqtt_port,
-        "simulator control": args.control_port,
     }
+    if args.device_source == "simulator":
+        ports["simulator control"] = args.control_port
     if len(set(ports.values())) != len(ports):
         print(
             "error: --port, --mqtt-port and --control-port must be distinct",
@@ -803,9 +846,11 @@ def main(argv: list[str] | None = None) -> int:
                 f"see {worker.log_path}"
             )
 
-        # 3) Device simulator (stdout/stderr to simulator.log).
-        sim_env = dict(os.environ)
-        sim_env["PYTHONIOENCODING"] = "utf-8"
+        # 3) Device source: simulator or real ESP32 over USB serial bridge.
+        simulator = None
+        esp32_bridge = None
+        device_env = dict(os.environ)
+        device_env["PYTHONIOENCODING"] = "utf-8"
         for key in (
             "MQTT_USERNAME",
             "MQTT_PASSWORD",
@@ -813,49 +858,89 @@ def main(argv: list[str] | None = None) -> int:
             "MQTT_DEVICE_PASSWORD",
             "MQTT_CA_PATH",
         ):
-            sim_env.pop(key, None)
-        simulator = start_child(
-            "simulator",
-            [
-                PY,
-                str(SIMULATOR),
-                "--host",
-                "127.0.0.1",
-                "--port",
-                str(args.mqtt_port),
-                "--plaintext-localhost",
-                "--site-id",
-                site_id,
-                "--device-id",
-                device_id,
-                "--mode",
-                "MANUAL",
-                "--control-port",
-                str(args.control_port),
-                "--tick-ms",
-                "100",
-            ],
-            cwd=ROOT,
-            env=sim_env,
-            log_dir=log_dir,
-            stdin_pipe=True,
-        )
-        children.append(simulator)
-
-        def sim_ready() -> bool:
-            if simulator.proc.poll() is not None:
+            device_env.pop(key, None)
+        if args.device_source == "esp32":
+            esp32_bridge = start_child(
+                "esp32_bridge",
+                [
+                    PY,
+                    str(ESP32_BRIDGE_RUN),
+                    "--port",
+                    args.esp32_port,
+                    "--baud",
+                    str(args.esp32_baud),
+                    "--site-id",
+                    site_id,
+                    "--device-id",
+                    device_id,
+                    "--mqtt-host",
+                    "127.0.0.1",
+                    "--mqtt-port",
+                    str(args.mqtt_port),
+                    "--plaintext-localhost",
+                    "--poll-interval",
+                    "2.0",
+                ],
+                cwd=ROOT,
+                env=device_env,
+                log_dir=log_dir,
+            )
+            children.append(esp32_bridge)
+            log(
+                f"ESP32 serial bridge starting on {args.esp32_port} @ "
+                f"{args.esp32_baud} baud (serial JSON -> MQTT)"
+            )
+            # Opening the CP210x port resets the ESP32 into safe boot; give
+            # the bridge a moment to connect and publish the first snapshot.
+            time.sleep(0.6)
+            if esp32_bridge.proc.poll() is not None:
                 raise RuntimeError(
-                    "simulator exited early with code "
-                    f"{simulator.proc.returncode}; see {simulator.log_path}"
+                    "esp32 bridge exited early with code "
+                    f"{esp32_bridge.proc.returncode}; see {esp32_bridge.log_path}"
                 )
-            return port_open("127.0.0.1", args.control_port)
+        else:
+            simulator = start_child(
+                "simulator",
+                [
+                    PY,
+                    str(SIMULATOR),
+                    "--host",
+                    "127.0.0.1",
+                    "--port",
+                    str(args.mqtt_port),
+                    "--plaintext-localhost",
+                    "--site-id",
+                    site_id,
+                    "--device-id",
+                    device_id,
+                    "--mode",
+                    "MANUAL",
+                    "--control-port",
+                    str(args.control_port),
+                    "--tick-ms",
+                    "100",
+                ],
+                cwd=ROOT,
+                env=device_env,
+                log_dir=log_dir,
+                stdin_pipe=True,
+            )
+            children.append(simulator)
 
-        wait_for(
-            sim_ready,
-            timeout=20,
-            what=f"simulator control API on 127.0.0.1:{args.control_port}",
-        )
-        log(f"simulator control API listening on 127.0.0.1:{args.control_port}")
+            def sim_ready() -> bool:
+                if simulator.proc.poll() is not None:
+                    raise RuntimeError(
+                        "simulator exited early with code "
+                        f"{simulator.proc.returncode}; see {simulator.log_path}"
+                    )
+                return port_open("127.0.0.1", args.control_port)
+
+            wait_for(
+                sim_ready,
+                timeout=20,
+                what=f"simulator control API on 127.0.0.1:{args.control_port}",
+            )
+            log(f"simulator control API listening on 127.0.0.1:{args.control_port}")
 
         # 4) Local Supabase-compatible backend.
         backend_env = dict(os.environ)
@@ -901,20 +986,25 @@ def main(argv: list[str] | None = None) -> int:
         wait_for(backend_ready, timeout=15, what="backend /health")
         log(f"backend listening on http://{args.host}:{args.port}")
 
-        def sim_status_ok() -> bool:
-            if simulator.proc.poll() is not None:
-                raise RuntimeError(
-                    "simulator exited early; see " f"{simulator.log_path}"
+        if simulator is not None:
+            def sim_status_ok() -> bool:
+                if simulator.proc.poll() is not None:
+                    raise RuntimeError(
+                        "simulator exited early; see " f"{simulator.log_path}"
+                    )
+                data = http_json(
+                    f"http://127.0.0.1:{args.control_port}/status", timeout=2.0
                 )
-            data = http_json(
-                f"http://127.0.0.1:{args.control_port}/status", timeout=2.0
-            )
-            return isinstance(data, dict)
+                return isinstance(data, dict)
 
-        wait_for(sim_status_ok, timeout=10, what="simulator /status")
+            wait_for(sim_status_ok, timeout=10, what="simulator /status")
+
+        device_children = (
+            (worker, esp32_bridge) if esp32_bridge is not None else (worker, simulator)
+        )
 
         def device_online() -> bool:
-            for child in (worker, simulator):
+            for child in device_children:
                 if child.proc.poll() is not None:
                     raise RuntimeError(
                         f"{child.name} exited early with code "
@@ -925,21 +1015,31 @@ def main(argv: list[str] | None = None) -> int:
                     dsn, connect_timeout=5, row_factory=dict_row
                 ) as conn:
                     row = conn.execute(
-                        "select d.online, s.device_id as state_device "
+                        "select d.online, s.device_id as state_device, "
+                        "s.source as state_source "
                         "from public.devices d "
                         "left join public.device_state_latest s "
                         "  on s.device_id = d.id "
                         "where d.id = %s",
                         (device_id,),
                     ).fetchone()
-                return bool(row and row["online"] and row["state_device"])
+                if not row or not row["online"] or not row["state_device"]:
+                    return False
+                expected_source = (
+                    "device" if args.device_source == "esp32" else "simulator"
+                )
+                return row["state_source"] == expected_source
             except psycopg.Error:
                 return False
 
         wait_for(
             device_online,
-            timeout=30,
-            what="worker telemetry (device online + device_state_latest row)",
+            timeout=45 if args.device_source == "esp32" else 30,
+            what=(
+                "ESP32 telemetry (serial -> MQTT -> worker -> device online + state row)"
+                if args.device_source == "esp32"
+                else "worker telemetry (device online + device_state_latest row)"
+            ),
         )
         log("device online; worker telemetry and config sync active")
 
@@ -976,19 +1076,27 @@ def main(argv: list[str] | None = None) -> int:
             f"site: {info['site_name']} / {site_id})",
             flush=True,
         )
-        print(
-            f"  Simulator API  : http://127.0.0.1:{args.control_port}/status  "
-            "(POST /scenario/<name>, e.g. low-rain, sump-low, estop, reset)",
-            flush=True,
-        )
-        print(
-            "  Simulator keys : w/s/e/f/p/o/t/T/c/status/q "
-            "(simulator CLI; see tools/simulator/README.md)",
-            flush=True,
-        )
+        if args.device_source == "esp32":
+            print(
+                f"  Device source  : REAL ESP32 serial bridge on {args.esp32_port} "
+                f"@ {args.esp32_baud} baud (serial JSON -> MQTT; see esp32_bridge.log)",
+                flush=True,
+            )
+        else:
+            print(
+                f"  Simulator API  : http://127.0.0.1:{args.control_port}/status  "
+                "(POST /scenario/<name>, e.g. low-rain, sump-low, estop, reset)",
+                flush=True,
+            )
+            print(
+                "  Simulator keys : w/s/e/f/p/o/t/T/c/status/q "
+                "(simulator CLI; see tools/simulator/README.md)",
+                flush=True,
+            )
         print(f"  Logs           : {log_dir}", flush=True)
+        device_word = "ESP32 bridge" if args.device_source == "esp32" else "simulator"
         print(
-            "  Press Ctrl+C to stop the backend, simulator, worker and broker.",
+            f"  Press Ctrl+C to stop the backend, {device_word}, worker and broker.",
             flush=True,
         )
         print("", flush=True)
@@ -1016,7 +1124,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr, flush=True)
         print(
             f"logs: {log_dir} (broker.log, worker.log, simulator.log, "
-            "backend.log, seed.log)",
+            "esp32_bridge.log, backend.log, seed.log)",
             file=sys.stderr,
             flush=True,
         )

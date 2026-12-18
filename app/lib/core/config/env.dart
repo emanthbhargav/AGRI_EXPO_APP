@@ -23,6 +23,8 @@ class AppConfig {
     required this.siteId,
     this.deviceId = defaultDeviceId,
     this.demoMode = false,
+    this.demoEmail = '',
+    this.demoPassword = '',
     this.appVersion = defaultAppVersion,
     this.environment = defaultEnvironment,
     this.buildHash = '',
@@ -44,9 +46,22 @@ class AppConfig {
   final bool demoMode;
   final String appVersion;
 
+  /// Optional local-demo auto-login credentials, supplied only through
+  /// `--dart-define=DEMO_EMAIL=... --dart-define=DEMO_PASSWORD=...` for local
+  /// demo builds (never committed). When empty or when [demoMode] is false no
+  /// demo sign-in button is shown.
+  final String demoEmail;
+  final String demoPassword;
+
   /// Build flavour label shown in About / More footer (e.g. `H0`).
   final String environment;
   final String buildHash;
+
+  /// True when the small "Sign in as demo" button may be shown.
+  bool get demoAutoLoginAvailable =>
+      demoMode &&
+      demoEmail.trim().isNotEmpty &&
+      demoPassword.isNotEmpty;
 
   /// Reads compile-time `--dart-define` values.
   factory AppConfig.fromEnvironment() {
@@ -59,6 +74,8 @@ class AppConfig {
         defaultValue: defaultDeviceId,
       ),
       demoMode: bool.fromEnvironment('DEMO_MODE'),
+      demoEmail: String.fromEnvironment('DEMO_EMAIL'),
+      demoPassword: String.fromEnvironment('DEMO_PASSWORD'),
       appVersion: String.fromEnvironment(
         'APP_VERSION',
         defaultValue: defaultAppVersion,
@@ -78,6 +95,8 @@ class AppConfig {
       siteId: values['SITE_ID'] ?? '',
       deviceId: values['DEVICE_ID'] ?? defaultDeviceId,
       demoMode: values['DEMO_MODE'] == 'true',
+      demoEmail: values['DEMO_EMAIL'] ?? '',
+      demoPassword: values['DEMO_PASSWORD'] ?? '',
       appVersion: values['APP_VERSION'] ?? defaultAppVersion,
       environment: values['APP_ENV'] ?? defaultEnvironment,
       buildHash: values['BUILD_HASH'] ?? '',

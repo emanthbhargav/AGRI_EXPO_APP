@@ -322,3 +322,20 @@ install/run of the local-demo APK, live-cloud 8-step journey, physical Rev B
 HITL TP-01..TP-13, native Hindi/Telugu review, store signing, hosted worker.
 The local full-stack live check used loopback devices and local Postgres; it
 does not count as a cloud or physical-rig pass.
+
+---
+
+## 12. Addendum 2 (orchestrator, 2026-12-18) ? ESP32 bridge, demo auto-login, rebuilt PC/APK
+
+| Item | Result |
+|---|---|
+| ESP32 serial bridge (`services/esp32_bridge/`) | **12 passed** (`pytest services/esp32_bridge/tests -q -W ignore`). Bridges AGRI_SYNC USB serial `json`/CLI to H0 MQTT state/status/ack + cmd; enforces clock-sync/expiry/dedupe/duration checks. |
+| Real ESP32 probe (COM3 CP210x) | **Serial read verified** with AGRI_SYNC Rev B `h0-0.1.0` device `fl-esp32-001`: 6 schema-1 JSON snapshots validated by worker `StateMessage`; air `29.0 ?C / 46?47 % RH`, rain OK, IR valid; **IO_EXPANDER_FAULT active** (expander not detected; all pumps/mist/return blocked; aerator ON fail-safe); soil/sump/E-stop/tank invalid; clock unsynced. **App?ESP32 end-to-end live link NOT completed:** the board later re-enumerated running the minimal D19 motor bench CLI (`main_motor_bench_backup.py`, no sensor telemetry), so the bridge could not publish real states. No firmware was flashed by the orchestrator. Local preview left on simulator source. |
+| Demo auto-login button | Added on sign-in when local demo defines set (`DEMO_EMAIL`/`DEMO_PASSWORD` via dart-define from gitignored `.env.local`); hidden otherwise. New l10n key `signInDemoButton` (en/hi/te) ? 529 keys. `flutter analyze --no-pub`: **No issues found**; `flutter test --no-pub`: **33 passed** (31 + 2 new). |
+| Rebuilt PC web preview | `flutter build web --release` succeeded with local demo defines; served by local backend at `http://127.0.0.1:54321/`. |
+| Rebuilt local-demo APK | `qa/release/farmloop-h0-local-demo.apk` (final rebuild with current LAN IP `192.168.29.191`), 60,146,756 bytes, SHA-256 `f3688094557f7603b86d16a654bc31d70d3cdab80bc9aeaa5c122e06de0791c8`; LAN URL `http://192.168.29.191:54321` (current Wi-Fi IP; network security config includes 192.168.29.191, 192.168.1.19, loopback, emulator); manifest verified `networkSecurityConfig`. Not installed on a physical phone here. |
+| New deviations | D-17 ESP32 serial bridge, D-18 demo auto-login button ? see `deviations.md`; hardware details in `docs/handoffs/AGENT-A10.md` and `services/esp32_bridge/README.md`. |
+
+**Still UNVERIFIED:** full app UI driven by live ESP32 telemetry (board currently on
+bench firmware; AGRI_SYNC restoration is human/HITL), physical-phone APK install/run,
+cloud Supabase/MQTT/ACLs, physical Rev B HITL, native Hindi/Telugu review, store signing.

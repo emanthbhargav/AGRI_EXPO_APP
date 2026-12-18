@@ -1,6 +1,6 @@
 # H0 i18n native review tracker
 
-**Status:** ALL Hindi (hi-IN) and Telugu (te-IN) strings are agent-drafted and **require native review before pilot** (doc 02 ?7.3). No string in this table has been reviewed by a native speaker yet. English is the source of truth (`app_en.arb`). All ARB files have identical key sets (528 keys) and placeholder parity; no TODO/FIXME markers remain.
+**Status:** ALL Hindi (hi-IN) and Telugu (te-IN) strings are agent-drafted and **require native review before pilot** (doc 02 ?7.3). No string in this table has been reviewed by a native speaker yet. English is the source of truth (`app_en.arb`). All ARB files have identical key sets (529 keys) and placeholder parity; no TODO/FIXME markers remain.
 
 Reviewer instructions: change the Status column to `reviewed` or `needs-change`, add corrected translation inline, and keep placeholders `{name}` intact. Re-run `flutter gen-l10n` after edits.
 
@@ -58,6 +58,7 @@ Reviewer instructions: change the Status column to `reviewed` or `needs-change`,
 | `signInHidePassword` | Hide password | पासवर्ड छिपाएँ | పాస్‌వర్డ్ దాచు | pending native review |
 | `signInButton` | Sign in | साइन इन करें | సైన్ ఇన్ | pending native review |
 | `signInSigningIn` | Signing in… | साइन इन हो रहा है… | సైన్ ఇన్ అవుతోంది… | pending native review |
+| `signInDemoButton` | Sign in as demo | ???? ?? ??? ??? ???? ?? ???? | ?????? ???? ??? ?????? | pending native review |
 | `signInEmailRequired` | Enter your email address. | अपना ईमेल पता दर्ज करें। | మీ ఇమెయిల్ చిరునామా నమోదు చేయండి. | pending native review |
 | `signInEmailInvalid` | Enter a valid email address. | मान्य ईमेल पता दर्ज करें। | చెల్లుబాటు అయ్యే ఇమెయిల్ నమోదు చేయండి. | pending native review |
 | `signInPasswordRequired` | Enter your password. | अपना पासवर्ड दर्ज करें। | మీ పాస్‌వర్డ్ నమోదు చేయండి. | pending native review |

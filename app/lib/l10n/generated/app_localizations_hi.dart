@@ -181,6 +181,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signInSigningIn => 'साइन इन हो रहा है…';
 
   @override
+  String get signInDemoButton => '???? ?? ??? ??? ???? ?? ????';
+
+  @override
   String get signInEmailRequired => 'अपना ईमेल पता दर्ज करें।';
 
   @override
