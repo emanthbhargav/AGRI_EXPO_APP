@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "config_version": 1,
+  "config_hash": "8a8224ba",
+  "site": { "timezone": "Asia/Kolkata", "livestock_mode": "model" },
+  "irrigation": {
+    "manual_max_s": 60,
+    "zones": [
+      { "zone": 1, "enabled": true, "on_below_pct": 35, "off_above_pct": 55, "max_run_s": 8, "cooldown_s": 300, "max_runtime_per_day_s": 360, "calibration": { "dry_raw": 3000, "wet_raw": 1400 } },
+      { "zone": 2, "enabled": true, "on_below_pct": 35, "off_above_pct": 55, "max_run_s": 8, "cooldown_s": 300, "max_runtime_per_day_s": 360, "calibration": { "dry_raw": 3000, "wet_raw": 1400 } },
+      { "zone": 3, "enabled": true, "on_below_pct": 35, "off_above_pct": 55, "max_run_s": 8, "cooldown_s": 300, "max_runtime_per_day_s": 360, "calibration": { "dry_raw": 3000, "wet_raw": 1400 } },
+      { "zone": 4, "enabled": true, "on_below_pct": 35, "off_above_pct": 55, "max_run_s": 8, "cooldown_s": 300, "max_runtime_per_day_s": 360, "calibration": { "dry_raw": 3000, "wet_raw": 1400 } }
+    ]
+  },
+  "mist": { "enabled": true, "on_below_rh": 55, "off_above_rh": 65, "max_run_s": 30, "cooldown_s": 60, "max_runtime_per_day_s": 1200, "manual_max_s": 30 },
+  "aquaponics": { "return_pump_mode": "on", "aerator_pause_max_s": 600, "return_pump_pause_max_s": 600 },
+  "tank_temp": { "min_c": 22, "max_c": 30, "offset_c": 0.0 },
+  "sampling": { "sensor_ms": 2000, "temp_ms": 5000, "state_publish_s": 5, "state_retain_s": 30 },
+  "safety": { "command_ttl_s": 30, "float_debounce_ms": 3000, "estop_debounce_ms": 200 },
+  "driver": { "active_high": true }
+}
