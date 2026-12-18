@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "farmloop-local-backend"
+version = "0.1.0"
+description = "Farm Loop H0 local Supabase-compatible backend (GoTrue subset + PostgREST + static hosting)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "psycopg[binary]>=3.2,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+]
+
+[project.scripts]
+farmloop-local-backend = "farmloop_local_backend.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["farmloop_local_backend*"]

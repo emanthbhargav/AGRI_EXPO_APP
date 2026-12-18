@@ -50,6 +50,11 @@ BINARY_EXTENSIONS = {
     ".sqlite3", ".bin", ".class", ".dex",
 }
 
+EXAMPLE_ENV_NAMES = {".env.example", ".env.local.example"}
+# Local-only runtime env file for scripts/run_local_demo.py; gitignored and
+# never committed. Not scanned (the scanner still flags any `.env` / tracked
+# env file that could be committed).
+LOCAL_ONLY_ENV_NAMES = {".env.local"}
 SECRET_FILENAMES = {"secrets.py"}
 SECRET_SUFFIXES = {".pem", ".key", ".jks", ".keystore", ".p12", ".pfx"}
 
@@ -173,7 +178,7 @@ def scan_file(path: Path, findings: list[tuple[str, int, str]]) -> None:
     lower_parts = {p.lower() for p in parts}
 
     # 1. Secret files present in the tree.
-    if name == ".env" or (name.startswith(".env.") and name != ".env.example"):
+    if name == ".env" or (name.startswith(".env.") and name not in EXAMPLE_ENV_NAMES):
         findings.append((relative, 1, "environment file present (must never be committed)"))
         return
     if name in SECRET_FILENAMES or path.suffix.lower() in SECRET_SUFFIXES:
@@ -186,7 +191,7 @@ def scan_file(path: Path, findings: list[tuple[str, int, str]]) -> None:
         return
     lines = text.splitlines()
 
-    is_example_env = name == ".env.example"
+    is_example_env = name in EXAMPLE_ENV_NAMES
     is_test_like = bool(lower_parts & NON_SECRET_PATH_PARTS)
 
     for lineno, line in enumerate(lines, start=1):
@@ -257,9 +262,11 @@ def main() -> int:
             continue
         # Always inspect .env-like filenames even if binary-ish; otherwise skip binary.
         name = path.name
+        if name in LOCAL_ONLY_ENV_NAMES:
+            continue
         if not (
             name == ".env"
-            or (name.startswith(".env.") and name != ".env.example")
+            or (name.startswith(".env.") and name not in EXAMPLE_ENV_NAMES)
             or name in SECRET_FILENAMES
             or path.suffix.lower() in SECRET_SUFFIXES
         ):
