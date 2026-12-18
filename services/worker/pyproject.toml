@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "farmloop-worker"
+version = "0.1.0"
+description = "Farm Loop H0 MQTT bridge worker (ingest, commands, alerts, config, sweepers)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "paho-mqtt>=2.2,<3",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+farmloop-worker = "farmloop_worker.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["farmloop_worker*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_default_fixture_loop_scope = "function"
