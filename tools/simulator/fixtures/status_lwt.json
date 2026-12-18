@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "device_id": "fl-esp32-001",
+  "online": false,
+  "reason": "lwt"
+}

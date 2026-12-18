@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "source": "simulator",
+  "device_id": "fl-esp32-001",
+  "hardware_rev": "B",
+  "fw": "h0-0.1.0",
+  "boot_id": "a3f91c2e",
+  "seq": 2,
+  "ts_utc": "2026-12-17T08:30:12Z",
+  "uptime_ms": 0,
+  "clock_synced": true,
+  "day": "2026-12-17",
+  "mode": "MANUAL",
+  "livestock_mode": "model",
+  "config_version": 1,
+  "config_hash": "8a8224ba",
+  "wifi": {
+    "rssi_dbm": -66
+  },
+  "sensors": {
+    "soil": [
+      {
+        "zone": 1,
+        "raw": 1840,
+        "pct": 42.5,
+        "valid": true
+      },
+      {
+        "zone": 2,
+        "raw": 1700,
+        "pct": 50.0,
+        "valid": true
+      },
+      {
+        "zone": 3,
+        "raw": 2050,
+        "pct": 29.4,
+        "valid": true
+      },
+      {
+        "zone": 4,
+        "raw": 1600,
+        "pct": 46.0,
+        "valid": true
+      }
+    ],
+    "air": {
+      "temp_c": 28.4,
+      "rh_pct": 61.0,
+      "valid": true
+    },
+    "tank_water": {
+      "temp_c": 25.1,
+      "valid": true
+    },
+    "rain_tank": {
+      "low": false,
+      "valid": true
+    },
+    "sump": {
+      "low": false,
+      "valid": true
+    },
+    "estop": {
+      "engaged": false,
+      "valid": true
+    },
+    "ir": [
+      {
+        "zone": 1,
+        "detected": false,
+        "valid": true
+      },
+      {
+        "zone": 2,
+        "detected": false,
+        "valid": true
+      },
+      {
+        "zone": 3,
+        "detected": false,
+        "valid": true
+      },
+      {
+        "zone": 4,
+        "detected": false,
+        "valid": true
+      }
+    ]
+  },
+  "actuators": {
+    "irrigation": [
+      {
+        "zone": 1,
+        "on": false,
+        "source": "off",
+        "remaining_s": 0,
+        "today_runtime_s": 0,
+        "blocked_by": null
+      },
+      {
+        "zone": 2,
+        "on": false,
+        "source": "off",
+        "remaining_s": 0,
+        "today_runtime_s": 0,
+        "blocked_by": null
+      },
+      {
+        "zone": 3,
+        "on": false,
+        "source": "off",
+        "remaining_s": 0,
+        "today_runtime_s": 0,
+        "blocked_by": null
+      },
+      {
+        "zone": 4,
+        "on": false,
+        "source": "off",
+        "remaining_s": 0,
+        "today_runtime_s": 0,
+        "blocked_by": null
+      }
+    ],
+    "mist": {
+      "on": false,
+      "source": "off",
+      "remaining_s": 0,
+      "today_runtime_s": 0,
+      "blocked_by": null
+    },
+    "return_pump": {
+      "on": true,
+      "source": "auto",
+      "remaining_s": 0,
+      "blocked_by": null
+    },
+    "aerator": {
+      "on": true,
+      "paused": false,
+      "remaining_s": 0
+    }
+  },
+  "alarms": []
+}

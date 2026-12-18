@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "device_id": "fl-esp32-001",
+  "attempted_version": 1,
+  "status": "applied",
+  "reason_code": null,
+  "applied_version": 1,
+  "applied_hash": "8a8224ba",
+  "ts_utc": "2026-12-17T08:30:12Z"
+}

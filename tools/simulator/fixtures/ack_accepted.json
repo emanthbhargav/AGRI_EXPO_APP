@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "device_id": "fl-esp32-001",
+  "cmd_id": "c7d5b0d0-5e3f-4a64-9a4e-2f6d6f1e9a11",
+  "status": "accepted",
+  "reason_code": null,
+  "ts_utc": "2026-12-17T08:31:05Z"
+}

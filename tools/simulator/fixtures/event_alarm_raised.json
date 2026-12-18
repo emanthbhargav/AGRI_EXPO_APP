@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "event_id": "2c6a9d43-6f14-4c2a-9c7b-5d1f3e9a8b02",
+  "source": "simulator",
+  "device_id": "fl-esp32-001",
+  "boot_id": "a3f91c2e",
+  "seq": 3,
+  "ts_utc": "2026-12-17T08:30:15Z",
+  "type": "alarm.raised",
+  "severity": "critical",
+  "code": "LOW_RAIN_WATER",
+  "target": null,
+  "cmd_id": null,
+  "reason_code": null,
+  "data": {
+    "rain_tank_low": true
+  }
+}

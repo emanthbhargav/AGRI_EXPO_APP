@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "cmd_id": "c7d5b0d0-5e3f-4a64-9a4e-2f6d6f1e9a11",
+  "site_id": "7a3e0e0c-4a2c-4a8e-9db6-2f5a1e8c9d01",
+  "device_id": "fl-esp32-001",
+  "type": "run_actuator",
+  "target": "irrigation.zone.1",
+  "params": {
+    "duration_s": 30
+  },
+  "issued_at": "2026-12-17T08:31:00Z",
+  "expires_at": "2026-12-17T08:31:30Z",
+  "actor_id": "5b1c7a0e-9e3b-4f3c-9a6e-2f4b8d7c1a22"
+}
