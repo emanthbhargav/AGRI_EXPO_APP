@@ -297,3 +297,28 @@ configuration error screen. Rebuild with `--dart-define` flags (see
   switch SnackBar old locale (P2) — see `docs/handoffs/bugs.md`.
 - Known P2/H1 limitations and unverified list: `docs/handoffs/bugs.md` and §9
   above; deviations: `docs/handoffs/deviations.md`.
+
+---
+
+## 11. Addendum (orchestrator, 2026-12-18) ? local full backend, PC web preview, local-demo mobile APK
+
+Added after the initial QA report to make the complete app runnable **right
+now** without cloud credentials:
+
+| Item | Result |
+|---|---|
+| Local Supabase-compatible backend (`services/local_backend/`, A9) | **22 passed** (`python -m pytest services/local_backend/tests -q -W ignore`, scratch DB, real RLS + RPCs). Auth (GoTrue subset), PostgREST-style reads + 4 H0 RPCs, static hosting, CORS; no Realtime websocket (returns 426 ? app 3 s polling fallback). Real Dart `SupabaseClient` smoke + full-stack launcher smoke passed (A9 handoff). |
+| One-command stack launcher | `scripts/run_local_demo.py` (+ `Start_FarmLoop_Demo.bat`) starts DB reset/seed, local backend (`0.0.0.0:54321`), amqtt (`127.0.0.1:18883`), worker, simulator (`127.0.0.1:18765`). Live-started for this addendum; device online + telemetry + config sync confirmed. |
+| PC preview build (Flutter web) | `flutter build web --release` succeeded; served by the local backend at `http://127.0.0.1:54321/`. Served page loads full app (title `Farm Loop`), no runtime errors besides the documented expected failed WebSocket handshake (426 ? polling). |
+| Live browser verification (real app + real local backend/Postgres/worker/MQTT/simulator) | **Passed:** sign-in (`demo@farmloop.local`); Home live state + amber Demo ribbon; Zones list + Zone detail; Run sheet 10 s ? Running with countdown ? Completed, runtime 0 min 10 s + 0.1 L Estimated, command row `completed` in DB with worker/simulator via MQTT; low-rain scenario ? critical banner + loop Tank low + zones Blocked + DB alert open; clear ? alert resolved + block cleared; Log water test pH 8.9/ammonia 0.10/nitrite 0.05 ? saved via `log_water_test`, new row `is_demo=true`, `WATER_PH_OUT_OF_RANGE` open (previous resolved), "Water test saved." SnackBar; Insights trial list + detail showing fixed vs sensor arms with live runtime updated (12 min 25 s / 9 min 20 s) and Estimated labels; English ? Hindi switch with localized SnackBar and back to English. |
+| Flutter re-checks after web/error_mapper changes | `flutter analyze --no-pub` ? **No issues found**; `flutter test --no-pub` ? **31 passed**. |
+| Local-demo mobile APK (primary mobile artifact) | `qa/release/farmloop-h0-local-demo.apk`, release build (debug signing config), 60,146,716 bytes, SHA-256 `c92e35379dcea9f82717392e303c85a9cc61772dd5760dd1190ee349352583aa`; built with `SUPABASE_URL=http://192.168.1.19:54321`, `SUPABASE_ANON_KEY=local-anon-key`, seeded site/device, `DEMO_MODE=true`; manifest verified to use `networkSecurityConfig` (cleartext only for local demo hosts; HTTPS otherwise). **Not installed/run on a physical phone** here. |
+| Secrets scan | Re-run after all changes: **324 text files scanned; no secrets found** (`.env.local` is local-only/gitignored and skipped; `.env.local.example` placeholders allowed). |
+| New deviations | D-13 local backend/launcher, D-14 PC preview via Flutter web, D-15 Android cleartext policy limited to local demo hosts, D-16 local-demo APK ? see `deviations.md`. |
+
+**Still UNVERIFIED (unchanged):** cloud Supabase deploy/seed/live RLS/Realtime
+websocket, managed MQTT TLS 8883 + broker ACLs (CT-15), physical-phone
+install/run of the local-demo APK, live-cloud 8-step journey, physical Rev B
+HITL TP-01..TP-13, native Hindi/Telugu review, store signing, hosted worker.
+The local full-stack live check used loopback devices and local Postgres; it
+does not count as a cloud or physical-rig pass.

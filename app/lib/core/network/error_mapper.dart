@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -202,13 +201,10 @@ AppError mapError(Object error, {String? supportCode}) {
       supportCode: supportCode,
       detail: 'timeout',
     );
-  } else if (error is SocketException || error is HttpException) {
-    return AppError(
-      code: AppErrorCode.offline,
-      supportCode: supportCode,
-      detail: error.runtimeType.toString(),
-    );
   } else {
+    // SocketException / HttpException (IO) and browser fetch failures (web)
+    // are recognised by the transport hint strings below, so no dart:io import
+    // is needed (keeps the app web-compatible for the PC preview build).
     allText.write(error.toString());
   }
 

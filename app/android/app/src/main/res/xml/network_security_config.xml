@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Farm Loop H0 network security policy.
+  HTTPS is required for all remote hosts (cloud Supabase). Plain HTTP is
+  permitted ONLY for the local demo backend on loopback / the developer PC's
+  LAN address (PC preview + Android device on the same Wi-Fi).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.1.19</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

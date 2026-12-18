@@ -56,3 +56,6 @@
 - `l10n.yaml` sets `use-named-parameters: true`; after editing ARB files run `flutter gen-l10n`.
 - Local scratch DB seed requires `DEMO_EMAIL` and `DEMO_PASSWORD` env vars; `qa/local_e2e.py` generates an ephemeral password and resets `farmloop_e2e`.
 - On Windows, child processes for local E2E need URI-format `DATABASE_URL` (`postgresql://...`), not libpq keyword format.
+- **Local full stack (right-now demo):** `python scripts/run_local_demo.py --reset` (or `Start_FarmLoop_Demo.bat`) starts local backend/Postgres/amqtt/worker/simulator; PC web preview at `http://127.0.0.1:54321/`; LAN API `http://192.168.1.19:54321/`; `.env.local` (gitignored) holds the demo email/password/JWT secret; `.env.local.example` is the committed template.
+- **PC preview** is Flutter web (`app/web/`, `app/build/web`); native Windows `.exe` requires Visual Studio C++ workload (not installed). Local preview uses the app's 3 s polling fallback (local backend has no Realtime websocket).
+- **Android local demo APK:** `qa/release/farmloop-h0-local-demo.apk` (release, debug-signed, LAN URL `http://192.168.1.19:54321`); `network_security_config.xml` permits cleartext only for `192.168.1.19`, `127.0.0.1`, `localhost`, `10.0.2.2`; cloud builds stay HTTPS-only. If the LAN IP changes, update that file and rebuild.

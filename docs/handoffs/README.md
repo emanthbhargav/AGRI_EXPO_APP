@@ -1,6 +1,7 @@
 # Farm Loop H0 — Handoff Index
 
-**Prepared by:** A8 (QA, integration, release, handoff index)
+**Prepared by:** A8 (QA, integration, release, handoff index); updated by
+orchestrator for the local full backend, PC web preview and local-demo APK.
 **Date:** 2026-12-18
 **Frozen plan:** `README.md`, `docs/00`–`docs/07`, `design/tokens.json`,
 `blueprints/**` were not edited. Contract schema 1, MQTT topics, alert codes,
@@ -19,6 +20,9 @@ RPC names and safety rules are unchanged. Deviations are recorded in
 | Flutter app analyze / tests | **Clean** — `flutter analyze --no-pub`: No issues found; `flutter test --no-pub`: **31 passed** (fakes/no network, 360x800) |
 | Flutter i18n layout (hi/te, 360 dp) | **No overflow exceptions** — `app/test/i18n_layout_test.dart` |
 | Golden screenshots (widget-test renders, not emulator) | Home en/hi/te + low-water en captured at 360x800; see `qa/screenshots/README.md` |
+| Local full backend (`services/local_backend/`) + one-command stack | **Verified locally** ? 22 backend tests passed; `scripts/run_local_demo.py` starts DB+backend+amqtt+worker+simulator |
+| PC preview build (Flutter web) | **Built & live-verified in browser** ? served at `http://127.0.0.1:54321/`; sign-in, Home, 10 s watering, low-rain alert/block/resolve, water test, trial, EN?HI switch passed (3 s polling fallback; no Realtime websocket locally) |
+| Local-demo mobile APK | **Built & manifest-verified, not installed on a phone** ? `qa/release/farmloop-h0-local-demo.apk`, 60,146,716 bytes, SHA-256 `c92e35379dcea9f82717392e303c85a9cc61772dd5760dd1190ee349352583aa`; target `http://192.168.1.19:54321` (same Wi-Fi) |
 | Contract checklist CT-01..CT-16 | **PASS=12, PARTIAL=3 (CT-03, CT-13, CT-16), UNVERIFIED=1 (CT-15)** — `qa/run_contract_tests.py` |
 | Secrets scan | **No secrets found** (`qa/check_no_secrets.py`) |
 | Android APK | **Debug and release APKs built** (release is debug-signed; not installed on a device). Debug: `qa/release/farmloop-h0-debug.apk`, 169,792,197 bytes, SHA-256 `e560a6606a9149f5bf484ff7ad372c816305a113ffbb130e9cffd6f28fbaf154`. Release: `qa/release/farmloop-h0-release.apk`, 60,146,068 bytes, SHA-256 `4d1b39efbc9d9a47e35800c2aeac490fc4959da1485ede7259b8ed3d4eb4d099`. See [`qa_report.md`](qa_report.md) §5 and `qa/release/`. |
@@ -35,6 +39,7 @@ RPC names and safety rules are unchanged. Deviations are recorded in
 | [`AGENT-A5.md`](AGENT-A5.md) | A5b | Flutter core/auth/cache/realtime/l10n, shell, Home, More/settings |
 | [`AGENT-A6.md`](AGENT-A6.md) | A6 | Flutter Zones list/detail/Run sheet, Alerts list/detail/banners |
 | [`AGENT-A7.md`](AGENT-A7.md) | A7 | Flutter Water, Log water test, water test detail, Insights/Trial |
+| [`AGENT-A9.md`](AGENT-A9.md) | A9 | Local Supabase-compatible backend (auth + PostgREST subset + RPCs + static hosting) and one-command demo launcher |
 | [`ORCHESTRATION.md`](ORCHESTRATION.md) | orchestrator | Orchestration notes/environment (orchestrator-owned; not edited by A8) |
 | [`qa_report.md`](qa_report.md) | A8 | Full gate table, exact commands/counts, CT results, APK/SHA, secrets scan, UNVERIFIED list |
 | [`deviations.md`](deviations.md) | A8 | Deviations D-01..D-12 (direct Postgres worker, SharedPreferences cache, navigation, `material_ui`, loopback plaintext opt-in, local seed mode, named l10n args, native review pending, simulator control API, golden screenshots, debug signing, `publishableKey`) |
@@ -101,8 +106,14 @@ Remove-Item Env:TEST_DATABASE_URL
 & $PY -m pytest tools/simulator/tests -q                       # 145 passed
 & $PY -m pytest firmware/tests -q                              # 133 passed
 
+# Local full backend tests (scratch DB; 22 passed)
+& $PY -m pytest services/local_backend/tests -q
+
 # Local end-to-end (starts amqtt/worker/simulator on 18883/18765; ~35 s)
 & $PY qa/local_e2e.py                                          # 8/8 checks PASS
+
+# One-command full local demo stack (PC web preview + LAN phone; Ctrl+C stops)
+& $PY scripts/run_local_demo.py --reset
 
 # QA scripts
 & $PY qa/check_no_secrets.py                                   # No secrets found

@@ -23,6 +23,25 @@ Without those defines the app shows a configuration error screen. Android
 package id is `com.farmloop.app`, min SDK 26. Flutter 3.50 uses the
 `material_ui` package for Material widgets (`package:material_ui/material_ui.dart`).
 
+## Local preview (no cloud account)
+
+The repo root has a one-command local full stack (local Supabase-compatible
+backend + Postgres + MQTT broker + worker + simulator) that serves this app's
+web build at `http://127.0.0.1:54321/`:
+
+```powershell
+python scripts/run_local_demo.py --reset
+```
+
+The PC preview is a Flutter web build (`flutter build web --release` served by
+the local backend; Realtime websocket is absent so the app's 3-second polling
+fallback is used). The local-demo Android APK is
+`qa/release/farmloop-h0-local-demo.apk` (targets `http://192.168.1.19:54321`
+on the same Wi-Fi; cleartext allowed only for local demo hosts via
+`android/app/src/main/res/xml/network_security_config.xml`). See
+`docs/handoffs/demo_runbook.md` ?0. Cloud Supabase remains the production
+path; rebuild with your `https://?supabase.co` defines for cloud use.
+
 ## Test
 
 ```powershell

@@ -34,10 +34,34 @@ Copy-Item build\app\outputs\flutter-apk\app-debug.apk ..\qa\release\farmloop-h0-
 Get-FileHash -Algorithm SHA256 ..\qa\release\farmloop-h0-debug.apk
 ```
 
-Note: the APK is built with default/empty `--dart-define` values, so on launch
-it shows the configuration error screen (`App isn't configured`) until rebuilt
-with real `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SITE_ID`, `DEVICE_ID`,
-`DEMO_MODE` defines (see `docs/handoffs/demo_runbook.md` §B).
+Note: the **debug and original release APKs above** are unconfigured builds
+(empty `--dart-define` values), so on launch they show the configuration
+error screen. Use `farmloop-h0-local-demo.apk` above for the working local
+mobile demo, or rebuild with real `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+`SITE_ID`, `DEVICE_ID`, `DEMO_MODE` defines (see
+`docs/handoffs/demo_runbook.md` §B).
+
+## Local full-stack demo APK (mobile demo — primary for local preview)
+
+| Field | Value |
+|---|---|
+| File | `qa/release/farmloop-h0-local-demo.apk` |
+| Built from | `app/` with `flutter build apk --release --dart-define=SUPABASE_URL=http://192.168.1.19:54321 --dart-define=SUPABASE_ANON_KEY=local-anon-key --dart-define=SITE_ID=07361862-2d36-505b-b596-282f17a24f27 --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true` |
+| Size | 60,146,716 bytes (57.36 MiB) |
+| SHA-256 | `c92e35379dcea9f82717392e303c85a9cc61772dd5760dd1190ee349352583aa` |
+| Signing | Debug signing config (template default; not store-signed) |
+| Network security | HTTPS required by default; plain HTTP allowed only for local demo hosts (`192.168.1.19`, `127.0.0.1`, `localhost`, `10.0.2.2`) via `app/android/app/src/main/res/xml/network_security_config.xml` |
+| Backend target | Local full stack running on this PC: `python scripts\\run_local_demo.py` (PC web preview at `http://127.0.0.1:54321/`, LAN API at `http://192.168.1.19:54321/`) |
+| Device verification | **Not installed/run on a physical phone** (no Android device attached in the build environment); install with `adb install -r qa\\release\\farmloop-h0-local-demo.apk` or copy to the phone |
+
+Install on a phone on the same Wi-Fi as the PC running the local demo stack.
+If the PC's LAN IP changes, update `app/android/app/src/main/res/xml/network_security_config.xml`,
+rebuild the APK/web with the new IP, and restart the stack (for loopback-only
+`adb reverse tcp:54321 tcp:54321` testing, build with `http://127.0.0.1:54321`).
+Windows Firewall must allow inbound TCP 54321 for the phone to reach the PC
+(admin PowerShell: `New-NetFirewallRule -DisplayName "Farm Loop local backend" -Direction Inbound -LocalPort 54321 -Protocol TCP -Action Allow`).
+For a cloud Supabase deployment, rebuild with your `https://…supabase.co`
+URL and anon key; cleartext is not needed and stays off.
 
 ## Release APK (debug-signed, not store-signed)
 

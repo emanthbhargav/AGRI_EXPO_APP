@@ -34,6 +34,95 @@ Seeded IDs (deterministic):
 
 ---
 
+## 0. Quick start ? one-command local full stack (PC preview + LAN Android)
+
+No cloud account is needed. This starts PostgreSQL-backed demo data, the local
+Supabase-compatible auth/REST/RPC backend, the MQTT broker, the bridge worker
+and the device simulator in one command.
+
+1. One-time setup: copy `.env.local.example` to `.env.local` and replace
+   `DEMO_PASSWORD` with a local-only password (never commit `.env.local`); the
+   current workspace already has a `.env.local` with the demo credentials.
+   Optional local ports/DSN/JWT secret live in the same file.
+2. Start the stack (PowerShell from the repo root, or double-click
+   `Start_FarmLoop_Demo.bat`):
+
+   ```powershell
+   $env:PYTHONIOENCODING = 'utf-8'
+   & D:\python_file\python.exe scripts\run_local_demo.py --reset
+   # --reset = fresh demo database each time; omit it to keep your play data.
+   # --no-browser stops the launcher opening the PC preview automatically.
+   ```
+
+   Wait for `Farm Loop local demo is running.` The launcher prints:
+   - PC preview: `http://127.0.0.1:54321/` (Flutter web build served by the
+     local backend)
+   - LAN preview/API: `http://<PC-LAN-IP>:54321/` (currently
+     `http://192.168.1.19:54321/`)
+   - Demo email from `.env.local` (`demo@farmloop.local`); password is
+     `DEMO_PASSWORD` from `.env.local` (never printed or committed)
+   - Simulator control API `http://127.0.0.1:18765/` and logs in
+     `qa/local_demo_logs/`.
+
+   Keep this terminal/window open while using the app; `Ctrl+C` stops
+   backend, simulator, worker and broker cleanly.
+3. **PC preview:** open `http://127.0.0.1:54321/` in a browser and sign in with
+   the demo account. Live device updates use the app's 3-second polling
+   fallback in this local preview because the local backend does not implement
+   Realtime websockets (`/realtime/v1/**` returns 426; see D-13). The cloud
+   Supabase path still uses Realtime + polling fallback.
+4. **Android demo APK (primary mobile artifact):**
+   `qa/release/farmloop-h0-local-demo.apk` is a release build configured for
+   `SUPABASE_URL=http://192.168.1.19:54321` with cleartext allowed only for the
+   local demo hosts (D-15/D-16). Install it with
+   `adb install -r qa\release\farmloop-h0-local-demo.apk` or copy it to the
+   phone. The phone must be on the **same Wi-Fi** as the PC running the stack;
+   allow inbound TCP 54321 in Windows Firewall if prompted (admin PowerShell:
+   `New-NetFirewallRule -DisplayName "Farm Loop local backend" -Direction Inbound -LocalPort 54321 -Protocol TCP -Action Allow`).
+   If your PC's LAN IP changes, update `192.168.1.19` in
+   `app/android/app/src/main/res/xml/network_security_config.xml` and rebuild
+   the APK/web with the new `SUPABASE_URL` (see step 5), then restart the
+   stack. The APK was built and manifest-checked but not installed on a
+   physical phone in this environment.
+5. **Rebuild PC web or mobile APK** (from `app/`; JDK 17 + Android SDK already
+   configured here):
+
+   ```powershell
+   $env:PATH = 'C:\Program Files\Git\cmd;D:\tools\jdk17\bin;D:\tools\flutter\bin;D:\tools\android-sdk\platform-tools;' + $env:PATH
+   $env:JAVA_HOME='D:\tools\jdk17'; $env:ANDROID_HOME='D:\tools\android-sdk'; $env:ANDROID_SDK_ROOT='D:\tools\android-sdk'
+   # PC web preview (served by the local backend from app/build/web):
+   flutter build web --release `
+     --dart-define=SUPABASE_URL=http://127.0.0.1:54321 `
+     --dart-define=SUPABASE_ANON_KEY=local-anon-key `
+     --dart-define=SITE_ID=07361862-2d36-505b-b596-282f17a24f27 `
+     --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true
+   # Local-demo mobile APK (use the PC LAN IP; update network_security_config.xml if it changes):
+   flutter build apk --release `
+     --dart-define=SUPABASE_URL=http://192.168.1.19:54321 `
+     --dart-define=SUPABASE_ANON_KEY=local-anon-key `
+     --dart-define=SITE_ID=07361862-2d36-505b-b596-282f17a24f27 `
+     --dart-define=DEVICE_ID=fl-esp32-001 --dart-define=DEMO_MODE=true
+   ```
+6. **Trigger scenarios:** POST to the simulator control API, e.g. low rain on:
+   `Invoke-RestMethod -Method Post http://127.0.0.1:18765/scenario/low-rain -ContentType application/json -Body '{}'`
+   (repeat to clear; other scenarios: `sump-low`, `estop`, `tank-temp-high`,
+   `reset`). If running the simulator interactively, hotkeys `w/s/e/...` work
+   too.
+7. **Backend only** (API + static web, without broker/worker/simulator):
+
+   ```powershell
+   & D:\python_file\python.exe services\local_backend\run.py `
+     --port 54321 --dsn postgresql://postgres@127.0.0.1:55432/farmloop_demo --static-dir app/build/web
+   ```
+
+8. **Tests for the local backend:** `python -m pytest services/local_backend/tests -q`
+   (22 tests; creates/drops a scratch DB, real RLS + RPCs, real Dart client
+   smoke covered in `AGENT-A9.md`). Reset/reseed DB only:
+   `python scripts/local_db.py reset --db farmloop_demo --admin-dsn postgresql://postgres@127.0.0.1:55432/postgres`
+   then `DEMO_EMAIL=... DEMO_PASSWORD=... python scripts/seed_h0.py --local-dsn postgresql://postgres@127.0.0.1:55432/farmloop_demo`.
+
+---
+
 ## A. Local verification stack (no cloud required)
 
 Prerequisites: local PostgreSQL 16 running on `127.0.0.1:55432` (trust auth,
@@ -64,11 +153,13 @@ missing + migrations), `local_db.py apply --db farmloop` (migrations only).
 `seed_h0.py` is safe to re-run; it preserves live device state / today's live
 runtime rows.
 
-Note: local DSN mode writes `auth.users` directly (pgcrypto bcrypt). There is
-no GoTrue/PostgREST/Realtime server in the local stack, so the Flutter app
-cannot sign in against local Postgres alone. Use the local stack to verify the
-worker/simulator/DB protocol and SQL/RPC behavior; the app UI needs cloud
-Supabase (or deterministic widget tests/fakes).
+Note: local DSN mode writes `auth.users` directly (pgcrypto bcrypt). Plain
+local Postgres (Section A) has no auth/REST server on its own; for the real
+app UI use Section 0's local backend (`services/local_backend`, which provides
+GoTrue-subset auth, PostgREST-style reads/RPCs with real RLS, and serves the
+Flutter web build). The Section 0 backend has no Realtime websocket (polling
+fallback) and is for local demo use only; cloud Supabase remains the
+production path.
 
 ### A2. Start the local MQTT broker (loopback only)
 
@@ -299,16 +390,21 @@ water-quality alerts **View water test** opens the test detail.
 
 ### What works on the local stack vs what needs cloud credentials
 
-- **Local stack verified:** worker/simulator/Postgres path (telemetry, config
-  sync, 10 s command lifecycle, low-rain alert/block/reject/clear,
-  `DEVICE_OFFLINE` on shutdown), all Python suites, Flutter widget/unit tests
-  including the UI states above against fakes, and golden UI renders.
-- **Needs cloud Supabase + managed broker + Android device/emulator
-  (UNVERIFIED here):** live app sign-in, live Realtime/polling updates from
-  cloud Postgres to the app, 30 s run on a real device UI, cloud TLS MQTT,
-  broker ACLs, live offline/reconnect against Supabase. The gradle/Android
-  APK build status in this environment is recorded in `qa_report.md` (do not
-  assume success without reading it).
+- **Local full stack verified live (Section 0):** browser sign-in; Home with
+  live telemetry + Demo ribbon; Zones/Zone detail; 10 s manual watering
+  request ? worker ? MQTT ? simulator ? state ? completed with updated runtime
+  and Estimated litres; low-rain critical banner + blocked zones + alert
+  resolve after clear; Log water test via RPC saving and raising a pH warning
+  alert (resolving the earlier water alert); Insights trial detail with live
+  today runtime and Estimated labels; English ? Hindi switch; 3-second polling
+  refresh. Protocol-level E2E (`qa/local_e2e.py`) passed 8/8; backend pytest
+  suite 22 passed; all Python suites and 31 Flutter widget/unit tests pass.
+- **Needs cloud Supabase + managed broker + real Android device (UNVERIFIED
+  here):** cloud Supabase deploy/live RLS/Realtime websocket; managed MQTT TLS
+  8883 + broker ACLs; physical-phone install/run of the local-demo APK (built
+  and manifest-checked only); live cloud 30 s run and offline/reconnect
+  against Supabase; abrupt LWT broker timeout E2E. See `qa_report.md` ?9 and
+  the addendum for the exact list.
 - **Needs physical rig + human (UNVERIFIED):** TP-01..TP-13 in
   `firmware_hitl.md`.
 
