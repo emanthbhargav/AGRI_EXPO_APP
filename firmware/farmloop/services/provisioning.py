@@ -16,6 +16,7 @@ SECRET_KEYS = (
     "device_id",
     "site_id",
     "mqtt_ca",
+    "lcd_addr",
 )
 
 

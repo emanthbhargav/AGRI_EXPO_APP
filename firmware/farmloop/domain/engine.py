@@ -1001,7 +1001,7 @@ class FarmEngine:
                 return "COOLDOWN"
         return None
 
-    def snapshot(self, now_ms=None):
+    def snapshot(self, now_ms=None, advance_seq=True):
         if now_ms is None:
             now_ms = self.now_ms
         self._recompute_blocks()
@@ -1115,7 +1115,7 @@ class FarmEngine:
         return build_state(
             device_id=self.device_id,
             boot_id=self.boot_id,
-            seq=self.next_seq(),
+            seq=self.next_seq() if advance_seq else self.seq,
             ts_utc=ts_utc,
             uptime_ms=now_ms,
             clock_synced=self.clock_synced,

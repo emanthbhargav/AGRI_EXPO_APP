@@ -34,6 +34,7 @@ from farmloop.hal.dht11 import Dht11Sensor
 from farmloop.hal.ds18b20 import Ds18b20Sensor
 from farmloop.hal.float_switch import FloatSwitch
 from farmloop.hal.ir import IrSensorBank
+from farmloop.hal.lcd1602 import PCF8574LCD, find_lcd_address
 from farmloop.hal.mcp23017 import MCP23017
 from farmloop.hal.nvs import NvsStore
 from farmloop.hal.outputs import OutputBank
@@ -42,6 +43,7 @@ from farmloop.services.clock_service import ClockService
 from farmloop.services.command_service import CommandService
 from farmloop.services.config_service import ConfigService
 from farmloop.services.control import ControlService
+from farmloop.services.display import DisplayService
 from farmloop.services.mqtt_service import MqttService
 from farmloop.services.provisioning import ProvisioningService
 from farmloop.services.sensors import SensorService
@@ -61,10 +63,48 @@ SECRET_MODULE_ATTRS = (
     ("site_id", "SITE_ID"),
 )
 
+_LCD = None
+
 
 def _boot_id():
     raw = os.urandom(4)
     return "%02x%02x%02x%02x" % (raw[0], raw[1], raw[2], raw[3])
+
+
+def _lcd_show(lcd, line1, line2=""):
+    """Best-effort fixed LCD message; never let a missing LCD stop boot."""
+    if lcd is None:
+        return
+    try:
+        lcd.show_lines(line1, line2)
+    except Exception:
+        pass
+
+
+def _short_error(error):
+    text = str(error).strip() or "SEE SERIAL LOG"
+    return text[:16]
+
+
+def _lcd_address_override(nvs):
+    """Optional LCD_I2C_ADDR from NVS (lcd_addr) or secrets.py."""
+    raw = None
+    try:
+        raw = nvs.get_secret("lcd_addr")
+    except Exception:
+        raw = None
+    if not raw:
+        module = _load_secrets_module()
+        if module is not None:
+            raw = getattr(module, "LCD_I2C_ADDR", None)
+    if raw is None:
+        return None
+    try:
+        if isinstance(raw, str):
+            return int(raw, 0)
+        return int(raw)
+    except (TypeError, ValueError):
+        return None
 
 
 def _load_secrets_module():
@@ -108,17 +148,36 @@ def _load_config_payload(nvs):
 
 
 def _run():
+    global _LCD
+
     # 1. Outputs safe as early as possible.
     init_direct_outputs(True)
 
     nvs = NvsStore()
+
+    # 2. Bring the local LCD up before config, Wi-Fi or provisioning checks.
+    #    It shows a boot message even if the rest of the boot fails.
+    i2c = init_i2c()
+    lcd = None
+    try:
+        lcd_addr = find_lcd_address(i2c, _lcd_address_override(nvs))
+        if lcd_addr is not None:
+            lcd = PCF8574LCD(i2c, lcd_addr)
+            _LCD = lcd
+            _lcd_show(lcd, "FARM LOOP", "BOOTING...")
+            print("lcd: 0x%02X" % lcd_addr)
+        else:
+            print("lcd: none found (0x27/0x3F); continuing without display")
+    except Exception as error:
+        print("lcd: init failed:", repr(error))
+        lcd = None
+
     config, config_version = _load_config_payload(nvs)
     active_high = bool(config["driver"]["active_high"])
     # Re-assert direct outputs using the configured active-high/active-low
     # polarity before touching the expander or enabling control logic.
     init_direct_outputs(active_high)
 
-    i2c = init_i2c()
     mcp = MCP23017(i2c, MCP23017_ADDRESS)
     expander_ok = True
     try:
@@ -127,6 +186,8 @@ def _run():
         expander_ok = False
     output_bank = OutputBank(mcp, active_high=active_high)
     output_bank.safe_boot()
+    if lcd is not None:
+        _lcd_show(lcd, "FARM LOOP", "MCP OK" if expander_ok else "EXP FAULT")
 
     settings = _settings_from_nvs_or_module(nvs)
     device_id = settings.get("device_id") or "fl-esp32-001"
@@ -134,6 +195,7 @@ def _run():
     required = ("wifi_ssid", "mqtt_host", "mqtt_user", "mqtt_pass", "site_id")
     if not site_id or any(not settings.get(key) for key in required):
         output_bank.safe_boot()
+        _lcd_show(lcd, "NOT PROVISIONED", "CHECK SECRETS")
         raise RuntimeError(
             "Device is not provisioned: populate NVS secrets or /secrets.py "
             "from secrets.example.py (see firmware/README.md)"
@@ -204,15 +266,39 @@ def _run():
         mqtt_service=mqtt_service,
         nvs=nvs,
     )
-    return control_service
+    display = DisplayService(lcd, engine, time.ticks_ms())
+    return control_service, display
+
+
+async def _sleep_ms(ms):
+    try:
+        await asyncio.sleep_ms(ms)
+    except AttributeError:
+        await asyncio.sleep(ms / 1000.0)
+
+
+async def _display_loop(display):
+    """Refresh the LCD independently of the control loop."""
+    while True:
+        try:
+            display.poll(time.ticks_ms())
+        except Exception as error:
+            # A display fault must never stop safety/control processing.
+            print("DISPLAY ERROR:", repr(error))
+        await _sleep_ms(50)
 
 
 def main():
     output_bank = None
     try:
-        control_service = _run()
+        control_service, display = _run()
         output_bank = control_service.outputs
         loop = asyncio.get_event_loop()
+        if display is not None and display.lcd is not None:
+            try:
+                loop.create_task(_display_loop(display))
+            except Exception as error:
+                print("DISPLAY TASK ERROR:", repr(error))
         loop.run_until_complete(control_service.run())
     except Exception as error:
         # Last-ditch fail-safe: de-energise direct channels.  The hardware
@@ -231,7 +317,8 @@ def main():
             # reset-looping; the watchdog has not been started yet.
             while True:
                 time.sleep(5)
-        time.sleep(2)
+        _lcd_show(_LCD, "BOOT ERROR", _short_error(error))
+        time.sleep(4)
         machine.reset()
 
 

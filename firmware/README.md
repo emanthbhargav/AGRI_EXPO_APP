@@ -19,11 +19,13 @@ firmware/
   config/defaults.json    # H0 config v1 + config_hash 8a8224ba
   farmloop/
     domain/               # pure logic: constants, config, safety, rules,
-                          # modes, alarms, counters, commands, telemetry, engine
+                          # modes, alarms, counters, commands, telemetry,
+                          # engine, lcd_format, lcd_anim
     hal/                  # board, adc, dht11, ds18b20, float_switch, ir,
-                          # mcp23017, outputs, nvs, watchdog (MicroPython)
+                          # mcp23017, lcd1602, outputs, nvs, watchdog
     services/             # wifi, clock (SNTP), mqtt (TLS/LWT), telemetry,
-                          # command, config, sensors, control, provisioning
+                          # command, config, sensors, display, control,
+                          # provisioning
   tests/                  # CPython pytest suite (UT-01..UT-08, SAFE-01..SAFE-15)
 ```
 
@@ -49,6 +51,12 @@ MicroPython.
   `umqtt.robust` with `clean_session=False` preserves the QoS 1 session.
 - Do not use a WROVER module unless K1-K4 are moved off GPIO16/17 (see
   docs/03 section 4.3).
+- Optional local display: 16x2 HD44780 LCD with a PCF8574/PCF8574A I2C
+  backpack on the shared bus (SDA GPIO21, SCL GPIO22), address 0x27 or 0x3F.
+  The MCP23017 keeps 0x20; the LCD address is auto-detected and never
+  collides with it. If the glass is blank at 3.3 V, power the backpack from
+  5 V (the I2C pull-ups must still reference 3.3 V; never pull SDA/SCL above
+  3.3 V).
 - TLS chain verification is always enabled (`ssl.CERT_REQUIRED`); plaintext
   MQTT is not implemented. Some ESP32 MicroPython builds cannot verify the
   TLS hostname — see Known gaps.
@@ -96,11 +104,43 @@ p.write_secret("mqtt_user", "dev-fl-esp32-001")
 p.write_secret("mqtt_pass", "REPLACE_ME")
 p.write_secret("site_id", "REPLACE_ME")
 p.write_secret("device_id", "fl-esp32-001")
+# optional: p.write_secret("lcd_addr", "0x27")  # 0x27 / 0x3F auto-detected
 # optional: p.write_secret("mqtt_ca", "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n")
 ```
 
 NVS values take precedence over `secrets.py`. Secrets are stored as
 CRC-protected blobs and are never logged or published.
+
+## Local 16x2 LCD (power-on display)
+
+`/main.py` runs automatically when the ESP32 is powered or reset. The LCD is
+initialised near the top of `_run()` — before config validation, Wi-Fi,
+provisioning and MQTT — so it lights as soon as MicroPython starts:
+
+1. `FARM LOOP / BOOTING...`
+2. `MCP OK` / `EXP FAULT` once the expander is probed
+3. the two-plant startup animation
+4. five pages rotating every 3 s:
+
+| Page | Content |
+|---|---|
+| 0 | `FARM LOOP` + mode, alarm summary |
+| 1 | Soil moisture Z1..Z4 |
+| 2 | Air temperature/RH, tank temperature, rain/sump floats |
+| 3 | Zone on/off and AUT/MAN source |
+| 4 | Mist, return pump, aerator (paused + remaining seconds) |
+
+A missing or failed LCD only prints a serial warning; it never blocks the
+control loop or safety logic. I2C errors retry every 10 s. If the device is
+not provisioned, the LCD shows `NOT PROVISIONED / CHECK SECRETS` (the device
+stays safely idle for provisioning). Boot failures show `BOOT ERROR` plus a
+short reason before reset.
+
+Wiring: LCD backpack `VCC` (try 3.3 V first; use 5 V if the glass is blank,
+with 3.3 V-referenced pull-ups), `GND`, `SDA` GPIO21, `SCL` GPIO22. The
+backpack shares the bus with the MCP23017 at 0x20. To override a non-standard
+address, copy `secrets.example.py` to `secrets.py` and set `LCD_I2C_ADDR =
+0x27` (or provision NVS key `lcd_addr` with the same value).
 
 ## Service commands (USB REPL / `mpremote`)
 
@@ -166,6 +206,10 @@ rejected while the clock is unsynchronised (`CLOCK_UNSYNCED`).
   docs/03 section 6.2; `main.py` applies `driver.active_high` as soon as
   config is loaded.
 - **No OTA, no BLE provisioning** in H0 (H1/H2).
+- **LCD integration is not physically verified on this firmware revision.**
+  The driver, page renderer and rotation logic have CPython tests with a fake
+  I2C bus; the real PCF8574 backpack, contrast/backlight and 5 V VCC note
+  still need a bench check.
 - **No airflow/current feedback** for the aerator: `aerator.on` means power
   is supplied via the fail-safe path, not measured airflow.
 - **No live-stock readiness:** live mode only rejects pauses; do not stock

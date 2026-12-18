@@ -20,3 +20,7 @@ MQTT_CA_CERT = None
 
 DEVICE_ID = "fl-esp32-001"
 SITE_ID = "CHANGE_ME_SITE_ID"
+
+# Optional 16x2 I2C LCD backpack address.  Leave as None to auto-detect
+# 0x27/0x3F on the shared SDA21/SCL22 bus (0x20 is the MCP23017).
+LCD_I2C_ADDR = None
