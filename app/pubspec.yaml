@@ -1,0 +1,55 @@
+name: farm_loop
+description: "Farm Loop - calm agri-tech farm monitoring app (H0 vertical slice)."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Official Flutter Material UI library (Flutter 3.50+; replaces the
+  # deprecated package:flutter/material.dart export).
+  material_ui: ^1.14.0
+  # Backend (Auth, PostgREST, RPC, Realtime)
+  supabase_flutter: ^2.8.0
+  # State management (no code generation)
+  flutter_riverpod: ^2.6.1
+  # Routing
+  go_router: ^14.6.2
+  # H0 local cache (SharedPreferences JSON). Drift is deferred; see handoff.
+  shared_preferences: ^2.3.3
+  # Command idempotency keys (UUID v4)
+  uuid: ^4.5.1
+  # Dates, numbers, INR formatting
+  intl: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  fonts:
+    # Variable fonts from Google Fonts (SIL Open Font License 1.1; licences in assets/fonts/).
+    # Weight selection uses the wght axis via TextStyle.fontWeight.
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-Variable.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
+    - family: Noto Sans Devanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Variable.ttf
+    - family: Noto Sans Telugu
+      fonts:
+        - asset: assets/fonts/NotoSansTelugu-Variable.ttf
